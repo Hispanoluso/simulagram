@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Escuela - Dojo de Español | 30 Canciones Modernas</title>
+  <style>
+    :root {
+      --primary: #b83227;
+      --primary-dark: #8e241b;
+      --secondary: #1f2d3d;
+      --accent: #d9822b;
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #24292e;
+      --muted: #5f6770;
+      --success: #218838;
+      --border: #e2dcd2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      color: #fff;
+      padding: 26px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    header h1 { font-size: 1.75rem; margin-bottom: 4px; }
+    header p.subtitle { opacity: 0.92; font-size: 0.95rem; }
+
+    .brand-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .student-profile-banner {
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .profile-item .label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.78;
+      margin-bottom: 2px;
+    }
+
+    .profile-item .value {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+
+    input[type="search"], select, input[type="text"], textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd2d9;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .song-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    }
+
+    .song-meta {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .song-card h3 { font-size: 1.15rem; color: var(--secondary); margin-bottom: 4px; }
+    .artist { font-size: 0.92rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+    .summary { font-size: 0.92rem; margin-bottom: 10px; }
+    .focus-tag {
+      background: #f4f6f8;
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: var(--primary); }
+    .btn-light { background: #eef1f4; color: var(--secondary); }
+    .btn-audio { background: #168773; }
+
+    /* Modal / Vista de Actividad Completa */
+    #activity-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 1000;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-box {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .pane { display: none; }
+    .pane.active { display: block; }
+
+    .box-quote {
+      background: #fff6f5;
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-style: italic;
+    }
+
+    .ex-block {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ex-block label { display: block; font-weight: 600; margin-bottom: 8px; }
+    .feedback { margin-top: 8px; font-weight: 600; font-size: 0.9rem; }
+    .ok { color: var(--success); }
+    .err { color: var(--primary); }
+    audio { width: 100%; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="header-top">
+      <div>
+        <h1>30 Canciones Actuales y Modernas en Español</h1>
+        <p class="subtitle">Catálogo interactivo de actividades • Escucha, traducción, semántica, curiosidades, lectura y conversación</p>
+      </div>
+      <div class="brand-badge">La Escuela - Dojo de Español</div>
+    </div>
+
+    <div class="student-profile-banner" aria-label="Perfil de la alumna">
+      <div class="profile-item">
+        <span class="label">Perfil de Alumna</span>
+        <span class="value">Joven adulta (~25 años)</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Origen y Lengua Base</span>
+        <span class="value">São Paulo, Brasil • Portugués (PT-SP)</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Enfoque Didáctico</span>
+        <span class="value">Contrastivo ES ↔ PT-SP y Prosodia</span>
+      </div>
+      <div class="profile-item">
+        <span class="label">Repertorio Disponible</span>
+        <span class="value">30 Canciones Modernas</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div>
+      <input type="search" id="search-input" placeholder="Buscar por título, artista, país o tema (ej. Rosalía, desamor, amistad, Buenos Aires)..." oninput="renderCatalog()">
+      <div class="filter-row" id="genre-chips"></div>
+    </div>
+    <div id="count-label" style="font-weight: 700; color: var(--secondary); font-size: 0.95rem;">30 canciones</div>
+  </div>
+
+  <div class="grid" id="catalog-grid"></div>
+</div>
+
+<!-- MODAL DE ACTIVIDAD COMPLETA -->
+<div id="activity-modal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <div class="song-meta" id="m-meta"></div>
+        <h2 id="m-title" style="color: var(--secondary); font-size: 1.45rem;"></h2>
+        <div id="m-artist" style="color: var(--muted); font-weight: 600;"></div>
+      </div>
+      <button class="btn btn-light" onclick="closeActivity()">✕ Cerrar</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-pane="p-escucha" onclick="switchPane('p-escucha')">1. Escucha y Tema</button>
+      <button class="tab-btn" data-pane="p-trad" onclick="switchPane('p-trad')">2. Traducción (ES↔PT)</button>
+      <button class="tab-btn" data-pane="p-sem" onclick="switchPane('p-sem')">3. Semántica</button>
+      <button class="tab-btn" data-pane="p-cur" onclick="switchPane('p-cur')">4. Curiosidades</button>
+      <button class="tab-btn" data-pane="p-lec" onclick="switchPane('p-lec')">5. Lectura y Conversación</button>
+    </div>
+
+    <div id="p-escucha" class="pane active"></div>
+    <div id="p-trad" class="pane"></div>
+    <div id="p-sem" class="pane"></div>
+    <div id="p-cur" class="pane"></div>
+    <div id="p-lec" class="pane"></div>
+  </div>
+</div>
+
+<script>
+const SONGS = [
+  {
+    id: 1, title: "DESPECHÁ", artist: "ROSALÍA", year: 2022, country: "España", genre: "Pop / Urbano",
+    summary: "Celebra la libertad afectiva, el disfrute sin ataduras y la actitud desenfadada tras soltar una relación.",
+    focus: "Registro coloquial caribeño/andaluz, vocabulario de fiesta y contraste con 'despeitada' en PT.",
+    quote: "Baby, no me llames / Que yo estoy ocupá' olvidando tus males",
+    curiosity: "Rosalía compuso el tema inspirada en los ritmos de República Dominicana tras su gira Motomami, mezclando merengue/dembow con guiños pop.",
+    qTrad: "En el verso 'Que yo estoy ocupá' olvidando tus males', ¿qué expresa 'ocupá'' y cómo suena natural en el portugués de São Paulo?",
+    optTrad: ["A) Que está trabajando en la oficina. En PT: 'Estou ocupada no escritório'.", "B) Una respuesta irónica y juguetona de que está viviendo su vida y pasando página. En PT: 'Tô ocupada esquecendo os seus dramas'.", "C) Que está dormida. En PT: 'Estou dormindo'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Ocupá'' funciona con humor para marcar distancia afectiva; en PT-SP 'Tô ocupada...' capta el tono coloquial.",
+    qSem: "¿Qué giro semántico tiene la palabra 'despechada' en el contexto de la canción frente a su sentido literal de resentimiento?",
+    semKey: "Resignifica la etiqueta de 'dolida o resentida' hacia una postura de autonomía, alegría y cero drama.",
+    readText: "Baby, no me llames, que yo estoy ocupá' olvidando tus males. Hoy salgo a disfrutar sin mirar atrás.",
+    conv1: "¿Qué significa en tu vida cotidiana en São Paulo 'cortar la onda' o salir a despejar la cabeza con amigas?",
+    conv2: "¿Crees que las canciones de ruptura hoy celebran más la independencia que la tristeza?"
+  },
+  {
+    id: 2, title: "La Bachata", artist: "Manuel Turizo", year: 2022, country: "Colombia", genre: "Pop Latino / Bachata",
+    summary: "Retrata el contraste entre mostrarse tranquilo por fuera y llevar la nostalgia por dentro al escuchar una bachata.",
+    focus: "Metáfora musical del estado de ánimo, verbos de cambio y falsos amigos como 'recordar' vs. 'lembrar'.",
+    quote: "Ando manejando y escuchando una bachata / A ver si así me quito este dolor que me mata",
+    curiosity: "Aunque Manuel Turizo es de Montería (Colombia), adoptó la bachata dominicana como vehículo narrativo para hablar de desamor cotidiano.",
+    qTrad: "En 'A ver si así me quito este dolor', ¿qué matiz tiene 'A ver si...' en español y cuál es su equivalente en PT-SP?",
+    optTrad: ["A) Expresa certeza absoluta. En PT: 'Com certeza vai passar'.", "B) Plantea una prueba o esperanza de alivio ('a ver si funciona'). En PT: 'Vai que assim eu tiro essa dor...'.", "C) Es una pregunta sobre el clima. En PT: 'Vamos ver se vai chover'."],
+    ansTrad: 1,
+    fbTrad: "Exacto: 'a ver si' introduce un intento o esperanza, muy cercano a 'vai que...' en el portugués hablado en SP.",
+    qSem: "¿Por qué la música funciona aquí como 'analgésico' o refugio emocional mientras se conduce?",
+    semKey: "La bachata actúa como espejo y canal de desahogo: acompañar el dolor con ritmo ayuda a procesarlo y soltarlo.",
+    readText: "Ando manejando y escuchando una bachata, a ver si así me quito este dolor que me mata.",
+    conv1: "¿Tienes una canción o estilo musical que pongas en el coche o en el metro/bus cuando quieres resetear el ánimo?",
+    conv2: "¿Cómo cambia la percepción de una canción triste cuando tiene un ritmo bailable?"
+  },
+  {
+    id: 3, title: "TQG", artist: "KAROL G & Shakira", year: 2023, country: "Colombia", genre: "Urbano / Pop",
+    summary: "Aborda el cierre definitivo de una etapa afectiva, la recuperación del amor propio y el no volver atrás.",
+    focus: "Siglas coloquiales ('Te quedó grande'), marcadores temporales y contrastes con 'ficar grande' / 'passar'.",
+    quote: "Tú te fuiste y yo me puse triple M / Más buena, más dura, más level",
+    curiosity: "Las siglas TQG remiten a 'Te quedó grande', una expresión coloquial usada para indicar que algo superó a alguien.",
+    qTrad: "¿Qué significa 'te quedó grande' en sentido figurado y cómo se dice de forma natural en PT-SP?",
+    optTrad: ["A) Que la camisa era dos tallas mayor. En PT: 'Ficou larga'.", "B) Que la situación, la relación o el nivel superó a la persona. En PT: 'Foi areia demais pro seu caminhãozinho' / 'Não deu conta'.", "C) Que creció de estatura. En PT: 'Cresceu muito'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! En sentido figurado significa no estar a la altura o no saber manejar algo.",
+    qSem: "¿Qué función cumple la enumeración comparativa ('más buena, más dura, más level') en la voz poética?",
+    semKey: "Construye una autoafirmación contundente tras la ruptura, desplazando el foco de la pérdida hacia el crecimiento propio.",
+    readText: "Tú te fuiste y yo me puse triple M, más buena, más dura, más level.",
+    conv1: "¿Qué frases coloquiales se usan en São Paulo cuando alguien no estuvo a la altura de una situación?",
+    conv2: "¿Qué valor tiene la sororidad y la colaboración artística entre generaciones en la música latina actual?"
+  },
+  {
+    id: 4, title: "BZRP Music Sessions #53", artist: "Bizarrap & Shakira", year: 2023, country: "Argentina", genre: "Electrónica / Urbano",
+    summary: "Crónica directa y con juegos de palabras sobre traición, exposición mediática y reinvención personal.",
+    focus: "Juegos léxicos, polisemia, registro directo y comparaciones idiomáticas con el portugués.",
+    quote: "Las mujeres ya no lloran, las mujeres facturan",
+    curiosity: "La sesión reunió al productor argentino Bizarrap con Shakira y batió récords globales en plataformas digitales en 2023.",
+    qTrad: "En el contexto de la canción, ¿qué significa 'facturar' y cómo se traduce al portugués coloquial?",
+    optTrad: ["A) Emitir una nota fiscal en contabilidad. En PT: 'Emitir nota fiscal'.", "B) Ganar dinero / generar ingresos y éxito a partir del propio trabajo. En PT: 'Faturar / ganhar grana'.", "C) Viajar en avión. En PT: 'Despachar bagagem'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! Aunque 'facturar' existe en ambos idiomas, aquí se destaca su valor de generar ingresos propios.",
+    qSem: "¿Qué contraste retórico se establece entre 'llorar' y 'facturar'?",
+    semKey: "Contrapone la pasividad del duelo visible con la transformación de la experiencia en obra y ganancia propia.",
+    readText: "Las mujeres ya no lloran, las mujeres facturan.",
+    conv1: "¿Hasta qué punto las canciones pop actuales funcionan como catarsis pública o crónica personal?",
+    conv2: "¿Qué palabras del español y del portugués se parecen en la forma pero cambian de matiz según el contexto?"
+  },
+  {
+    id: 5, title: "Flowers (versión en español / análisis)", artist: "Miley Cyrus", year: 2023, country: "EE. UU. / Global", genre: "Pop",
+    summary: "Himno de autosuficiencia: cuidarse a uno mismo, comprarse flores y disfrutar de la propia compañía.",
+    focus: "Verbos reflexivos y pronominales ('quererme', 'cuidarme', 'comprarme') frente al PT-SP.",
+    quote: "Puedo comprarme flores / Escribir mi nombre en la arena",
+    curiosity: "Aunque nació en inglés, el tema se volvió referente universal de autocuidado y suele trabajarse en clase para contrastar pronombres reflexivos.",
+    qTrad: "En 'Puedo comprarme flores', ¿qué función tiene 'me' y cómo se expresa en portugués paulista?",
+    optTrad: ["A) Es un pronombre de lugar. En PT: 'Aqui'.", "B) Indica beneficiario/posesión ('para mí'). En PT-SP: 'Eu posso comprar flores pra mim'.", "C) Indica pasado. En PT: 'Comprei ontem'."],
+    ansTrad: 1,
+    fbTrad: "¡Excelente! En PT-SP hablado predomina 'pra mim' o 'me comprar', mientras que el español usa 'me' enclítico o proclítico.",
+    qSem: "¿Qué simboliza 'comprarse flores' en lugar de esperarlas de otra persona?",
+    semKey: "Simboliza validación interna y autonomía afectiva: no depender de un gesto externo para celebrarse.",
+    readText: "Puedo comprarme flores y escribir mi nombre en la arena.",
+    conv1: "¿Qué pequeños rituales de autocuidado disfrutas hacer a solas en tu rutina?",
+    conv2: "¿Cómo cambia el tono de una frase en PT-SP cuando se usa 'pra mim' en lugar de construcciones más formales?"
+  },
+  {
+    id: 6, title: "Ella Baila Sola", artist: "Eslabón Armado & Peso Pluma", year: 2023, country: "México / EE. UU.", genre: "Regional Mexicano / Urbano",
+    summary: "Escena de pista de baile donde alguien capta todas las miradas con naturalidad y confianza.",
+    focus: "Léxico del regional mexicano moderno, concordancia y expresiones de admiración cotidiana.",
+    quote: "Compa, ¿qué le parece esa morra? / La que anda bailando sola, me gusta",
+    curiosity: "Marcó un hito histórico al llevar el regional mexicano contemporáneo a lo más alto de las listas globales.",
+    qTrad: "¿Qué significa 'morra' en el español mexicano de la canción y cómo se dice de forma informal en São Paulo?",
+    optTrad: ["A) Una moneda antigua. En PT: 'Moeda'.", "B) Una chica o joven (argot informal mexicano). En PT-SP: 'mina' o 'garota'.", "C) Una montaña. En PT: 'Morro'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Morra' es un regionalismo coloquial de México equivalente a 'mina' o 'garota' en el habla informal de SP.",
+    qSem: "¿Qué transmite la expresión 'compa' al inicio de la frase?",
+    semKey: "Crea complicidad entre amigos y sitúa la escena en una conversación informal y espontánea.",
+    readText: "Compa, ¿qué le parece esa morra? La que anda bailando sola, me gusta.",
+    conv1: "¿Qué palabras de gíria o argot juvenil usas en São Paulo y qué equivalentes conoces en español?",
+    conv2: "¿Cómo influyen los algoritmos y redes sociales en que géneros regionales lleguen a públicos lejanos?"
+  },
+  {
+    id: 7, title: "Qlona", artist: "KAROL G & Peso Pluma", year: 2023, country: "Colombia / México", genre: "Urbano",
+    summary: "Diálogo coqueto y directo entre dos personas que se atraen en un ambiente nocturno y festivo.",
+    focus: "Registro coloquial urbano, pronombres de objeto directo/indirecto y matices de cortesía vs. confianza.",
+    quote: "Desde que te vi llegar / Supe que íbamos a conectar",
+    curiosity: "Une dos voces emblemáticas del sonido urbano actual con un pulso rítmico pensado para clubs y fiestas.",
+    qTrad: "En 'Supe que íbamos a conectar', ¿qué indica el pretérito indefinido 'supe' frente a 'sabía'?",
+    optTrad: ["A) Una acción repetida durante años. En PT: 'Eu sabia sempre'.", "B) El momento puntual en que surgió la certeza o intuición ('fiquei sabendo / percebi na hora'). En PT: 'Soube na hora'.", "C) Una orden. En PT: 'Saiba'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Supe' marca el instante preciso en que nace la intuición.",
+    qSem: "¿Qué papel juega la mirada inicial en la narrativa de la canción?",
+    semKey: "Funciona como detonante inmediato de la química y el interés mutuo antes de intercambiar palabras.",
+    readText: "Desde que te vi llegar, supe que íbamos a conectar.",
+    conv1: "¿Confías más en la primera impresión o prefieres conocer a las personas con calma?",
+    conv2: "¿Qué diferencias notas entre el español de Colombia y el de México al escuchar artistas de ambos países?"
+  },
+  {
+    id: 8, title: "Pepas", artist: "Farruko", year: 2021, country: "Puerto Rico", genre: "Electrónica / Urbano",
+    summary: "Retrato de la vida nocturna intensa, el ritmo acelerado de la fiesta y la búsqueda de evasión.",
+    focus: "Vocabulario coloquial caribeño, imperativos y registro de fiesta.",
+    quote: "Pa' que se lo goce / Que la música no pare",
+    curiosity: "Su base de electrónica/guaracha la convirtió en un clásico instantáneo de pistas de baile y festivales.",
+    qTrad: "¿Qué significa 'pa' que se lo goce' en español coloquial y cómo suena en portugués paulista?",
+    optTrad: ["A) Para que lo guarde en un cajón. En PT: 'Para guardar'.", "B) Para que lo disfrute a pleno. En PT-SP: 'Pra curtir / aproveitar'.", "C) Para que lea un libro. En PT: 'Para ler'."],
+    ansTrad: 1,
+    fbTrad: "¡Exacto! 'Gozar' en español significa disfrutar o sentir placer, a diferencia del sentido específico que suele tener 'gozar' en PT-BR.",
+    qSem: "¿Por qué la canción insiste en que la música no pare?",
+    semKey: "La música sostiene el estado de euforia colectiva y suspende las preocupaciones cotidianas durante la noche.",
+    readText: "Pa' que se lo goce, que la música no pare.",
+    conv1: "Falso amigo clásico: ¿qué diferencias de uso existen entre 'gozar' en español y 'gozar' en portugués?",
+    conv2: "¿Cómo es la vida nocturna en São Paulo comparada con la idea de fiesta que proyecta el pop latino?"
+  },
+  {
+    id: 9, title: "Me Porto Bonito", artist: "Bad Bunny & Chencho Corleone", year: 2022, country: "Puerto Rico", genre: "Reguetón / Urbano",
+    summary: "Promesa lúdica de portarse bien y ser atento a cambio de compartir tiempo y complicidad.",
+    focus: "Adverbios usados como adjetivos ('bonito'), diminutivos afectivos y registro caribeño.",
+    quote: "Tú te ves bien, no te vo'a mentir / La noche está buena pa' compartir",
+    curiosity: "Forma parte de 'Un Verano Sin Ti', uno de los álbumes más escuchados de la década en español.",
+    qTrad: "En 'La noche está buena pa' compartir', ¿qué significa 'buena' aplicada a la noche?",
+    optTrad: ["A) Que hace mucho frío. En PT: 'Está muito frio'.", "B) Que tiene buen ambiente, está animada o ideal para salir. En PT-SP: 'A noite tá boa / tá daora'.", "C) Que es de día. En PT: 'É dia'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Estar buena' (la noche, la música, la fiesta) expresa un clima agradable o animado.",
+    qSem: "¿Qué tono tiene la promesa 'me porto bonito' dentro de la canción?",
+    semKey: "Mezcla ternura y picardía: es un guiño juguetón más que una regla estricta.",
+    readText: "Tú te ves bien, no te vo'a mentir, la noche está buena pa' compartir.",
+    conv1: "¿Cómo se dice en São Paulo que una noche o un plan está 'bueno' o 'animado'?",
+    conv2: "¿Qué te llama más la atención de la dicción y el ritmo del español puertorriqueño?"
+  },
+  {
+    id: 10, title: "Tití Me Preguntó", artist: "Bad Bunny", year: 2022, country: "Puerto Rico", genre: "Reguetón / Urbano",
+    summary: "Escena familiar y festiva donde los parientes preguntan por pareja estable mientras el protagonista vive el presente.",
+    focus: "Estilo indirecto coloquial, preguntas cotidianas y contraste entre vida familiar y libertad.",
+    quote: "Tití me preguntó si tengo muchas novias / Muchas novias",
+    curiosity: "La canción juega con las preguntas típicas de tías y familiares en reuniones y fiestas.",
+    qTrad: "En 'Tití me preguntó si tengo muchas novias', ¿qué expresa 'si' en esa oración?",
+    optTrad: ["A) Una condición futura. En PT: 'Se eu tiver...'.", "B) Una pregunta indirecta ('se tenho muitas namoradas'). En PT: 'Perguntou se eu tenho...'.", "C) Una afirmación segura. En PT: 'Com certeza'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! Tras verbos como 'preguntar', 'si' introduce la pregunta indirecta ('se').",
+    qSem: "¿Qué tensión humorística aparece entre la pregunta de 'Tití' y la respuesta de la canción?",
+    semKey: "Contrasta la expectativa tradicional de estabilidad con una respuesta exagerada y despreocupada.",
+    readText: "Tití me preguntó si tengo muchas novias, muchas novias.",
+    conv1: "¿Cuáles son las preguntas típicas de familia en almuerzos o fiestas en Brasil?",
+    conv2: "¿Cómo se dice 'tía' y 'novia/o' en español frente a 'tia' y 'namorada/o' en portugués?"
+  },
+  {
+    id: 11, title: "Provenza", artist: "KAROL G", year: 2022, country: "Colombia", genre: "Pop Urbano",
+    summary: "Invitación serena a reencontrarse y dejar atrás los malentendidos con calma y buena energía.",
+    focus: "Conectores de tiempo y modo, léxico afectivo y subjuntivo de deseo.",
+    quote: "Qué bueno volver a verte / Después de tanto tiempo sin saber de ti",
+    curiosity: "Toma su nombre de Provenza, una zona muy conocida de Medellín vinculada a la vida social, la música y el encuentro.",
+    qTrad: "¿Qué significa 'sin saber de ti' y cómo se traduce de forma natural al portugués?",
+    optTrad: ["A) Sin leer un libro. En PT: 'Sem ler'.", "B) Sin tener noticias tuyas o saber cómo estás. En PT: 'Sem saber de você / sem notícias suas'.", "C) Sin caminar. En PT: 'Sem andar'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Saber de alguien' equivale a tener noticias o saber cómo está esa persona.",
+    qSem: "¿Qué atmósfera emocional domina 'Provenza' en comparación con otras canciones de desamor?",
+    semKey: "Predomina la calma, la madurez y la apertura sin reproches ni urgencia.",
+    readText: "Qué bueno volver a verte después de tanto tiempo sin saber de ti.",
+    conv1: "Cuando reencuentras a alguien tras meses sin hablar, ¿prefieres mensajes cortos o una conversación larga?",
+    conv2: "¿Qué lugares de São Paulo tienen ese aire de punto de encuentro o paseo tranquilo?"
+  },
+  {
+    id: 12, title: "Mañana Será Bonito", artist: "KAROL G & Carla Morrison", year: 2023, country: "Colombia / México", genre: "Pop / Balada Alternativa",
+    summary: "Mensaje de consuelo y esperanza para días difíciles: recordar que el mal momento pasa.",
+    focus: "Futuro simple y perífrasis, adjetivos de ánimo y construcción de empatía.",
+    quote: "No te preocupes por el hoy / Que mañana será bonito",
+    curiosity: "Une la voz suave de la cantautora mexicana Carla Morrison con el mensaje luminoso de KAROL G.",
+    qTrad: "En 'No te preocupes por el hoy', ¿qué modo verbal es 'preocupes'?",
+    optTrad: ["A) Presente de indicativo. En PT: 'Você se preocupa'.", "B) Imperativo negativo con presente de subjuntivo ('não se preocupe'). En PT: 'Não se preocupe / não esquenta'.", "C) Pretérito imperfecto. En PT: 'Preocupava'."],
+    ansTrad: 1,
+    fbTrad: "¡Excelente! En español, las órdenes negativas ('no te preocupes') siempre usan subjuntivo.",
+    qSem: "¿Por qué la frase 'mañana será bonito' funciona como consuelo?",
+    semKey: "Proyecta el presente difícil como algo temporal y abre una perspectiva de alivio y esperanza.",
+    readText: "No te preocupes por el hoy, que mañana será bonito.",
+    conv1: "¿Qué frase o consejo te ayuda cuando tienes un día pesado o estresante?",
+    conv2: "¿Cómo se dice 'no te preocupes' de manera informal en el portugués de São Paulo?"
+  },
+  {
+    id: 13, title: "LALA", artist: "Myke Towers", year: 2023, country: "Puerto Rico", genre: "Urbano",
+    summary: "Atracción magnética y ritmo pegadizo centrado en la conexión instantánea entre dos personas.",
+    focus: "Expresiones de atracción, colocación pronominal y ritmo silábico.",
+    quote: "Solo con mirarte ya sé lo que pasa / Tú y yo tenemos algo que no se disfraza",
+    curiosity: "Se convirtió en uno de los temas urbanos más virales de 2023 por su estribillo directo y bailable.",
+    qTrad: "¿Qué significa 'algo que no se disfraza' en este contexto?",
+    optTrad: ["A) Que no lleva ropa de carnaval. En PT: 'Sem fantasia'.", "B) Que es auténtico y no se puede ocultar ni fingir. En PT: 'Algo que não dá pra disfarçar / esconder'.", "C) Que está escondido bajo llave. En PT: 'Trancado'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Disfrazar' aquí significa ocultar o disimular algo que se nota.",
+    qSem: "¿Qué sugiere la idea de que algo 'no se disfraza'?",
+    semKey: "Sugiere que la química o el sentimiento es evidente y genuino, más allá de lo que se diga.",
+    readText: "Solo con mirarte ya sé lo que pasa, tú y yo tenemos algo que no se disfraza.",
+    conv1: "¿Crees que las emociones se notan en los gestos aunque intentemos disimularlas?",
+    conv2: "¿Qué diferencia hay entre 'disfrazar' en sentido literal y figurado?"
+  },
+  {
+    id: 14, title: "Columbia", artist: "Quevedo", year: 2023, country: "España", genre: "Electrónica / Urbano",
+    summary: "Crónica de verano, noche, playa y amistad sin complicaciones.",
+    focus: "Léxico de verano y ocio, español de Canarias/España y tiempos verbales.",
+    quote: "Un verano más que se nos va / Guardando los recuerdos de la madrugada",
+    curiosity: "Quevedo es uno de los nombres más visibles del pop urbano español contemporáneo.",
+    qTrad: "En 'Un verano más que se nos va', ¿qué matiz aporta 'se nos va'?",
+    optTrad: ["A) Que el verano se compra. En PT: 'Compra o verão'.", "B) Que el tiempo pasa rápido y se escapa sin que podamos detenerlo. En PT: 'Vai passando / vai embora'.", "C) Que llueve todo el verano. En PT: 'Chove'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Irse' aplicado al tiempo transmite fugacidad y paso rápido.",
+    qSem: "¿Qué valor tienen 'los recuerdos de la madrugada' en la canción?",
+    semKey: "Fijan momentos breves pero intensos de convivencia y diversión compartida.",
+    readText: "Un verano más que se nos va, guardando los recuerdos de la madrugada.",
+    conv1: "¿Qué recuerdos de verano o vacaciones guardas con más cariño?",
+    conv2: "¿Cómo se siente el paso del tiempo cuando llegan las vacaciones o el fin de año?"
+  },
+  {
+    id: 15, title: "Quédate (BZRP Music Sessions #52)", artist: "Quevedo & Bizarrap", year: 2022, country: "España / Argentina", genre: "Pop Urbano",
+    summary: "Petición íntima de cercanía y honestidad cuando una relación está en el límite.",
+    focus: "Imperativos afirmativos, verbos de permanencia ('quedarse') y matices emocionales.",
+    quote: "Quédate, que las noches son largas / Si te vas, ¿quién me acompaña?",
+    curiosity: "Alcanzó el número uno global en Spotify en 2022 y se convirtió en un fenómeno masivo en todo el mundo hispanohablante.",
+    qTrad: "En 'Quédate', ¿dónde va el pronombre 'te' y por qué?",
+    optTrad: ["A) Delante y separado. En PT: 'Te fica'.", "B) Pegado al final porque es un imperativo afirmativo ('fica'). En PT-SP: 'Fica / fica aí'.", "C) No lleva pronombre. En PT: 'Ficar'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! En español, el imperativo afirmativo lleva el pronombre enclítico ('quédate').",
+    qSem: "¿Qué contraste hay entre la brevedad de la orden 'quédate' y la vulnerabilidad de la pregunta siguiente?",
+    semKey: "Debajo de un pedido directo aparece la vulnerabilidad de no querer atravesar la noche en soledad.",
+    readText: "Quédate, que las noches son largas. Si te vas, ¿quién me acompaña?",
+    conv1: "¿Qué diferencia percibes entre pedir algo con firmeza y mostrar vulnerabilidad?",
+    conv2: "En el portugués de São Paulo, ¿cómo sueles pedir que alguien se quede un rato más?"
+  },
+  {
+    id: 16, title: "El Merengue", artist: "Marshmello & Manuel Turizo", year: 2023, country: "EE. UU. / Colombia", genre: "Merengue Electrónico",
+    summary: "Fusión bailable que une el ritmo tradicional del merengue con producción electrónica moderna.",
+    focus: "Vocabulario de baile, expresiones de alegría y contrastes rítmicos.",
+    quote: "Sube el volumen que empezó la fiesta / Nadie se queda quieto esta noche",
+    curiosity: "Recupera el merengue tropical y lo lleva a pistas electrónicas y playlists actuales.",
+    qTrad: "¿Qué significa 'Nadie se queda quieto' y cómo se dice en portugués?",
+    optTrad: ["A) Todos se duermen. En PT: 'Todos dormem'.", "B) Nadie permanece inmóvil; todos bailan o se mueven. En PT: 'Ninguém fica parado'.", "C) Todos se van a casa. En PT: 'Todos vão embora'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Quedarse quieto' equivale a 'ficar parado'.",
+    qSem: "¿Cómo dialoga la tradición del merengue con la producción electrónica?",
+    semKey: "Actualiza un ritmo festivo clásico para hacerlo sonar vigente en clubes y fiestas contemporáneas.",
+    readText: "Sube el volumen que empezó la fiesta, nadie se queda quieto esta noche.",
+    conv1: "¿Qué ritmos latinos o brasileños hacen que nadie se quede quieto en una pista?",
+    conv2: "¿Te gusta cuando las canciones mezclan estilos tradicionales con sonidos electrónicos?"
+  },
+  {
+    id: 17, title: "Frágil", artist: "Yahritza Y Su Esencia & Grupo Frontera", year: 2023, country: "EE. UU. / México", genre: "Regional Mexicano / Balada",
+    summary: "Reflexión sobre la sensibilidad humana y la necesidad de tratar con cuidado lo que importa.",
+    focus: "Adjetivos valorativos ('frágil', 'sensible'), subjuntivo y matices afectivos.",
+    quote: "A veces el corazón se vuelve frágil / Cuando entregamos todo sin medir",
+    curiosity: "Combina la vulnerabilidad lírica con los arreglos de acordeón y bajo sexto del regional mexicano actual.",
+    qTrad: "En 'sin medir', ¿qué significa esa expresión en este contexto?",
+    optTrad: ["A) Sin usar una regla. En PT: 'Sem régua'.", "B) Sin calcular riesgos ni guardar límites ('sem medir consequências / sem se poupar'). En PT: 'Sem medir'.", "C) Sin caminar. En PT: 'Sem andar'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Entregar todo sin medir' significa darse por completo sin calcular el desgaste.",
+    qSem: "¿Qué visión de la fragilidad propone la canción?",
+    semKey: "Muestra la fragilidad no como debilidad vergonzosa, sino como señal de entrega y sensibilidad.",
+    readText: "A veces el corazón se vuelve frágil cuando entregamos todo sin medir.",
+    conv1: "¿Crees que mostrarse vulnerable es parte de la fortaleza emocional?",
+    conv2: "¿Cómo se dice 'corazón partido' o 'sensible' en el habla cotidiana de São Paulo?"
+  },
+  {
+    id: 18, title: "Un x100to", artist: "Grupo Frontera & Bad Bunny", year: 2023, country: "EE. UU. / Puerto Rico", genre: "Cumbia Norteña / Urbano",
+    summary: "Confesión de extrañar profundamente a alguien y desear volver a verle aunque sea por un instante.",
+    focus: "Expresiones de deseo y añoranza, condicionales y diminutivos.",
+    quote: "Me queda un porcentaje y un x100to por ciento / De ganas de verte",
+    curiosity: "Unió la cumbia norteña de Grupo Frontera con Bad Bunny y se convirtió en un éxito rotundo en todo el continente.",
+    qTrad: "En 'De ganas de verte', ¿qué significa 'tener ganas de + infinitivo' y cómo se traduce al PT?",
+    optTrad: ["A) Tener hambre. En PT: 'Estar com fome'.", "B) Tener deseo o voluntad de hacer algo ('ter vontade de te ver'). En PT: 'Estar com vontade de te ver'.", "C) Tener sueño. En PT: 'Estar com sono'."],
+    ansTrad: 1,
+    fbTrad: "¡Exacto! 'Tener ganas de' equivale a 'estar com vontade de' en portugués.",
+    qSem: "¿Qué recurso matemático/cotidiano usa la canción para hablar del sentimiento?",
+    semKey: "Usa el porcentaje como metáfora coloquial para expresar que el deseo ocupa casi todo el espacio emocional.",
+    readText: "Me queda un porcentaje y un x100to por ciento de ganas de verte.",
+    conv1: "¿Cómo expresas en portugués paulista que tienes muchas ganas de ver a alguien o hacer un plan?",
+    conv2: "¿Qué te parece el cruce entre la cumbia/norteño y el pop urbano?"
+  },
+  {
+    id: 19, title: "Monaco", artist: "Bad Bunny", year: 2023, country: "Puerto Rico", genre: "Trap / Pop Urbano",
+    summary: "Mirada irónica y de celebración sobre el éxito, la fama y los cambios que trae ser conocido.",
+    focus: "Ironía, vocabulario de éxito y contraste entre apariencia y realidad.",
+    quote: "Antes nadie me miraba / Ahora todos quieren saber qué pasa",
+    curiosity: "Incluye un guiño musical a la obertura clásica y juega con la estética de lujo y éxito.",
+    qTrad: "En 'Ahora todos quieren saber qué pasa', ¿qué matiz tiene 'qué pasa'?",
+    optTrad: ["A) Qué hora es. En PT: 'Que horas são'.", "B) Qué está ocurriendo o qué hay de nuevo ('o que tá rolando'). En PT-SP: 'O que tá rolando / o que acontece'.", "C) Cuánto cuesta. En PT: 'Quanto custa'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! '¿Qué pasa?' es una de las expresiones más versátiles del español cotidiano.",
+    qSem: "¿Qué cambio social describe el contraste entre 'antes' y 'ahora'?",
+    semKey: "Señala cómo la visibilidad y el éxito cambian la actitud del entorno hacia quien antes pasaba desapercibido.",
+    readText: "Antes nadie me miraba, ahora todos quieren saber qué pasa.",
+    conv1: "¿Qué te parece la ironía en las letras de música pop actual?",
+    conv2: "¿Cómo se dice 'o que tá rolando' en español de forma natural?"
+  },
+  {
+    id: 20, title: "La Noche de Anoche", artist: "Rosalía & Bad Bunny", year: 2020, country: "España / Puerto Rico", genre: "Pop Alternativo / Urbano",
+    summary: "Evocación íntima y envolvente de un encuentro marcado por la memoria y el deseo.",
+    focus: "Pretérito indefinido vs. imperfecto en narraciones de recuerdos, adjetivos sensoriales.",
+    quote: "La noche de anoche yo te besé / Y todavía me acuerdo de tu piel",
+    curiosity: "Junta dos voces muy distintas en un tono pausado, atmosférico y cinematográfico.",
+    qTrad: "En 'todavía me acuerdo de tu piel', ¿qué significa 'todavía' y cómo se traduce al PT?",
+    optTrad: ["A) Nunca. En PT: 'Nunca'.", "B) Aún / todavía ('ainda me lembro'). En PT: 'Ainda me lembro'.", "C) Mañana. En PT: 'Amanhã'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! 'Todavía' en español significa 'ainda' (y no 'todos os dias', un error habitual de principiantes).",
+    qSem: "¿Qué atmósfera crea el ritmo lento y contenido de la canción?",
+    semKey: "Crea intimidad y pausa, haciendo que el recuerdo se sienta cercano y presente.",
+    readText: "La noche de anoche yo te besé y todavía me acuerdo de tu piel.",
+    conv1: "Falso amigo frecuente: ¿qué significa 'todavía' en español y qué significa 'todavia' en portugués?",
+    conv2: "¿Prefieres canciones intensas y rápidas o temas más tranquilos y atmosféricos?"
+  },
+  {
+    id: 21, title: "Caracas en el 2000", artist: "Danny Ocean", year: 2024, country: "Venezuela", genre: "Pop Latino",
+    summary: "Nostalgia luminosa por la infancia, la ciudad querida y los afectos que acompañaron el crecimiento.",
+    focus: "Memoria afectiva, marcadores temporales y contrastes de nostalgia.",
+    quote: "Qué lindo recordar aquellos días / Cuando todo parecía tan simple",
+    curiosity: "El cantautor venezolano Danny Ocean apela a la memoria generacional y al afecto por su ciudad.",
+    qTrad: "En 'Qué lindo recordar aquellos días', ¿qué indica 'aquellos' frente a 'estos'?",
+    optTrad: ["A) Algo que está en mi mano ahora. En PT: 'Isto'.", "B) Lejanía en el tiempo o en el espacio ('aqueles dias'). En PT: 'Aqueles dias'.", "C) Una negación. En PT: 'Não'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Aquellos' marca distancia temporal o emocional respecto al presente.",
+    qSem: "¿Qué función cumple la nostalgia en esta canción?",
+    semKey: "Idealiza y rescata afectos de juventud, ofreciendo ternura y sentido de pertenencia.",
+    readText: "Qué lindo recordar aquellos días cuando todo parecía tan simple.",
+    conv1: "¿Qué recuerdos de tu infancia o adolescencia en São Paulo te traen más nostalgia?",
+    conv2: "¿Qué diferencia hay entre 'recordar' y 'lembrar' en el uso cotidiano?"
+  },
+  {
+    id: 22, title: "Si Antes Te Hubiera Conocido", artist: "KAROL G", year: 2024, country: "Colombia", genre: "Merengue / Tropical Pop",
+    summary: "Juego hipotético sobre qué habría pasado si dos personas se hubieran cruzado antes en la vida.",
+    focus: "Pluscuamperfecto de subjuntivo y condicional compuesto ('si hubieras... habría/hubiera').",
+    quote: "Si antes te hubiera conocido / Otra historia sería la mía",
+    curiosity: "Con ritmo tropical alegre y letra de 'qué habría pasado si...', se convirtió en uno de los temas más bailados de 2024.",
+    qTrad: "En 'Si antes te hubiera conocido...', ¿qué expresa esa estructura gramatical?",
+    optTrad: ["A) Un hecho que ocurrió todos los días. En PT: 'Todo dia acontece'.", "B) Una hipótesis sobre el pasado que ya no se puede cambiar ('se eu tivesse te conhecido antes'). En PT: 'Se eu tivesse te conhecido antes...'.", "C) Una orden en presente. En PT: 'Conheça agora'."],
+    ansTrad: 1,
+    fbTrad: "¡Excelente! Es la estructura clásica de hipótesis irreal en el pasado ('si + pluscuamperfecto de subjuntivo').",
+    qSem: "¿Por qué la canción contrasta un ritmo alegre con una hipótesis sobre el pasado?",
+    semKey: "La alegría del ritmo transforma el 'qué hubiera pasado' en un juego optimista y festivo más que en lamento.",
+    readText: "Si antes te hubiera conocido, otra historia sería la mía.",
+    conv1: "¿Te gusta imaginar escenarios hipotéticos ('e se...') o prefieres enfocarte en lo que sí pasó?",
+    conv2: "¿Cómo se expresa en portugués paulista 'se eu tivesse sabido'?"
+  },
+  {
+    id: 23, title: "Espresso (análisis y conversación)", artist: "Sabrina Carpenter", year: 2024, country: "EE. UU. / Global", genre: "Pop",
+    summary: "Actitud segura, chispa pop y ligereza frente a las vueltas del romance moderno.",
+    focus: "Vocabulario cotidiano, ironía y conversación sobre relaciones contemporáneas.",
+    quote: "No me quita el sueño / Sigo con mi ritmo",
+    curiosity: "Muy útil en clase para trabajar expresiones idiomáticas como 'no quitar el sueño' en español.",
+    qTrad: "¿Qué significa 'No me quita el sueño' y cuál es su equivalente en portugués?",
+    optTrad: ["A) Que tomo mucho café y no duermo. En PT: 'Tomo café'.", "B) Que no me preocupa ni me hace perder el descanso. En PT: 'Não tira o meu sono / não me preocupa'.", "C) Que me duelen los ojos. En PT: 'Dói o olho'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'No quitar el sueño' es una expresión muy natural para decir que algo no te inquieta.",
+    qSem: "¿Qué rasgo de actitud define la voz de la canción?",
+    semKey: "Muestra seguridad, humor y desparpajo ante los enredos amorosos.",
+    readText: "No me quita el sueño, sigo con mi ritmo.",
+    conv1: "¿Qué cosas sí te quitan el sueño y cuáles logras dejar pasar?",
+    conv2: "¿Qué significa 'não tirar o sono' en el portugués de São Paulo?"
+  },
+  {
+    id: 24, title: "APT. (edición bilingüe / debate)", artist: "ROSÉ & Bruno Mars", year: 2024, country: "Corea del Sur / EE. UU.", genre: "Pop / Rock Pop",
+    summary: "Canción dinámica y juguetona inspirada en un juego social de reuniones y encuentros.",
+    focus: "Vocabulario de juego, ritmo, imperativos y conversación cultural global.",
+    quote: "Nos vemos esta noche / Que empieza el juego",
+    curiosity: "Un fenómeno pop global de finales de 2024 que sirve como excusa fresca para hablar de música internacional y juegos de reunión.",
+    qTrad: "En 'Nos vemos esta noche', ¿qué significa 'esta noche'?",
+    optTrad: ["A) Ayer por la tarde. En PT: 'Ontem à tarde'.", "B) La noche de hoy ('hoje à noite'). En PT: 'Hoje à noite'.", "C) El próximo año. En PT: 'Ano que vem'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! 'Esta noche' en español corresponde a 'hoje à noite' en portugués.",
+    qSem: "¿Qué aporta el tono de juego a una canción pop?",
+    semKey: "Hace que la interacción parezca ligera, compartida y sin pretensiones excesivas.",
+    readText: "Nos vemos esta noche, que empieza el juego.",
+    conv1: "¿Qué juegos de mesa, cartas o reuniones disfrutas con amigos?",
+    conv2: "¿Cómo se dice 'hoje à noite' en español sin traducir literal?"
+  },
+  {
+    id: 25, title: "DtMF (Debí Tirar Más Fotos)", artist: "Bad Bunny", year: 2025, country: "Puerto Rico", genre: "Salsa / Plena / Urbano",
+    summary: "Reflexión conmovedora sobre la memoria, el paso del tiempo y el valor de registrar momentos cotidianos.",
+    focus: "Pretérito indefinido ('debí tirar'), verbos de obligación/arrepentimiento y memoria.",
+    quote: "Debí tirar más fotos de cuando éramos felices / Y no nos dábamos cuenta",
+    curiosity: "Destaca por su carga emocional y por conectar la música urbana con raíces caribeñas y el valor del archivo personal.",
+    qTrad: "En 'Debí tirar más fotos', ¿qué significa 'tirar fotos' en español y qué diferencia tiene con 'tirar' en PT?",
+    optTrad: ["A) Botar fotos a la basura. En PT: 'Jogar fora'.", "B) Sacar / hacer fotos ('tirar fotos' en español equivale a 'tirar fotos' en PT, pero 'tirar' solo puede significar quitar o sacar). En PT: 'Eu devia ter tirado mais fotos'.", "C) Dibujar. En PT: 'Desenhar'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Tirar fotos' coincide en ambos idiomas, aunque el verbo 'tirar' en español tiene otros usos (quitar, lanzar, tirar de).",
+    qSem: "¿Qué revela la frase 'y no nos dábamos cuenta'?",
+    semKey: "Muestra que la felicidad cotidiana muchas veces solo se reconoce con claridad al mirarla en retrospectiva.",
+    readText: "Debí tirar más fotos de cuando éramos felices y no nos dábamos cuenta.",
+    conv1: "¿Sueles sacar muchas fotos de momentos cotidianos o prefieres vivirlos sin mirar la pantalla?",
+    conv2: "¿Qué significa 'darse cuenta' en español frente a 'perceber / dar-se conta' en portugués?"
+  },
+  {
+    id: 26, title: "Baile Inolvidable", artist: "Bad Bunny", year: 2025, country: "Puerto Rico", genre: "Salsa",
+    summary: "Recuerdo vívido de una persona y una canción que quedan grabadas en la memoria afectiva.",
+    focus: "Adjetivos terminados en -ble ('inolvidable'), pretérito imperfecto y evocación.",
+    quote: "Quedó en mi memoria / Como un baile inolvidable",
+    curiosity: "Apuesta por un arreglo de salsa clásica con arreglos de viento y percusión tradicional.",
+    qTrad: "¿Qué significa 'inolvidable' y cómo se dice en portugués?",
+    optTrad: ["A) Que se olvida al instante. En PT: 'Esquecível'.", "B) Que no se puede olvidar ('inesquecível'). En PT: 'Inesquecível'.", "C) Que da miedo. En PT: 'Assustador'."],
+    ansTrad: 1,
+    fbTrad: "¡Excelente! 'Inolvidable' equivale a 'inesquecível'.",
+    qSem: "¿Por qué la imagen de un 'baile' resume una relación o un momento?",
+    semKey: "Condensa cercanía, ritmo compartido y un instante irrepetible que permanece vivo en el recuerdo.",
+    readText: "Quedó en mi memoria como un baile inolvidable.",
+    conv1: "¿Cuál ha sido una noche o un encuentro inolvidable para ti en los últimos años?",
+    conv2: "¿Te gusta escuchar salsa o ritmos tropicales en español?"
+  },
+  {
+    id: 27, title: "La Perla", artist: "Rosalía & Yahritza Y Su Esencia", year: 2025, country: "España / EE. UU.", genre: "Alternativo / Fusión",
+    summary: "Encuentro entre timbres y sensibilidades distintas que construyen un relato íntimo y poético.",
+    focus: "Imágenes poéticas, metáforas de valor y contraste entre español peninsular y de EE. UU./México.",
+    quote: "Entre el ruido del mundo / Guardamos lo que vale",
+    curiosity: "Explora el cruce de acentos y registros expresivos dentro de la escena alternativa contemporánea.",
+    qTrad: "En 'Guardamos lo que vale', ¿qué significa 'lo que vale'?",
+    optTrad: ["A) Lo que pesa mucho. En PT: 'O que pesa'.", "B) Lo que tiene verdadero valor o importa ('o que tem valor / o que importa'). En PT: 'O que vale a pena / o que tem valor'.", "C) Lo que cuesta un euro. En PT: 'Um euro'."],
+    ansTrad: 1,
+    fbTrad: "¡Bien! 'Lo que vale' alude a aquello que tiene valor afectivo o esencial.",
+    qSem: "¿Qué contraste sostiene el verso 'entre el ruido del mundo / guardamos lo que vale'?",
+    semKey: "Opone la saturación externa ('el ruido') al resguardo cuidadoso de lo esencial.",
+    readText: "Entre el ruido del mundo, guardamos lo que vale.",
+    conv1: "¿Cómo haces para desconectar del ruido cotidiano de la ciudad y de las pantallas?",
+    conv2: "¿Qué notas al comparar la entonación de cantantes de España con los de América?"
+  },
+  {
+    id: 28, title: "EoO", artist: "Bad Bunny", year: 2025, country: "Puerto Rico", genre: "Reguetón / Urbano",
+    summary: "Tema de pista y actitud directa que juega con estribillos rítmicos y energía de club.",
+    focus: "Prosodia, sílabas tónicas, ritmo y registro coloquial de fiesta.",
+    quote: "Sube el ritmo de la pista / Que hoy nadie se va temprano",
+    curiosity: "Muestra la faceta más directa y rítmica del repertorio reciente orientado al baile.",
+    qTrad: "En 'nadie se va temprano', ¿qué significa 'temprano' y cuál es su opuesto?",
+    optTrad: ["A) Tarde; su opuesto es 'pronto'. En PT: 'Tarde'.", "B) Cedo / a hora adiantada; su opuesto es 'tarde'. En PT: 'Cedo' (oposto: 'tarde').", "C) Rápido; su opuesto es 'lento'. En PT: 'Devagar'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! 'Temprano' significa 'cedo' en portugués ('tarde' es su opuesto).",
+    qSem: "¿Qué busca transmitir una canción pensada principalmente para el movimiento y el ritmo?",
+    semKey: "Prioriza la energía física, el pulso compartido y la liberación a través del baile.",
+    readText: "Sube el ritmo de la pista, que hoy nadie se va temprano.",
+    conv1: "¿Eres más de salir temprano o de alargar la noche cuando hay un buen plan?",
+    conv2: "Falso amigo frecuente: ¿qué significa 'temprano' en español frente a 'temperado' en portugués?"
+  },
+  {
+    id: 29, title: "Querida Yo", artist: "Yami Safdie & Camilo", year: 2023, country: "Argentina / Colombia", genre: "Pop / Balada",
+    summary: "Carta íntima a una misma reconociendo el cansancio, los miedos y la autocompasión necesaria para seguir.",
+    focus: "Registro epistolar/íntimo, pronombres reflexivos y vocabulario emocional.",
+    quote: "Querida yo, hoy respiro hondo / Y me abrazo por todo lo que intenté",
+    curiosity: "El formato de dirigirse a 'querida yo' conecta muy bien con ejercicios de escritura reflexiva en clase.",
+    qTrad: "En 'hoy respiro hondo', ¿qué significa 'respirar hondo' y cómo se traduce al PT?",
+    optTrad: ["A) Contener la respiración bajo el agua. En PT: 'Prender o fôlego'.", "B) Respirar profundo para calmarse o tomar impulso ('respirar fundo'). En PT: 'Respirar fundo'.", "C) Bostezar. En PT: 'Bocejar'."],
+    ansTrad: 1,
+    fbTrad: "¡Muy bien! 'Respirar hondo' equivale a 'respirar fundo'.",
+    qSem: "¿Qué efecto tiene hablarse a uno mismo como 'querida yo'?",
+    semKey: "Genera cercanía, ternura y distancia saludable para mirar los propios procesos sin tanta dureza.",
+    readText: "Querida yo, hoy respiro hondo y me abrazo por todo lo que intenté.",
+    conv1: "Si le escribieras tres líneas a tu 'yo' de hace cinco años, ¿qué le dirías?",
+    conv2: "¿Qué te parece el tono emocional de artistas como Camilo o Yami Safdie?"
+  },
+  {
+    id: 30, title: "A Bar Song (análisis y conversación en español)", artist: "Shaboozey", year: 2024, country: "EE. UU. / Global", genre: "Country Pop / Folk",
+    summary: "Desahogo de fin de semana y ganas de soltar la rutina laboral con amigos.",
+    focus: "Vocabulario de rutina semanal, ocio y conversación intercultural en español.",
+    quote: "Por fin llegó el fin de semana / Para dejar atrás la rutina",
+    curiosity: "Excelente cierre del catálogo para comparar cómo se habla en español de la rutina semanal y el descanso del fin de semana.",
+    qTrad: "En 'Para dejar atrás la rutina', ¿qué significa 'dejar atrás'?",
+    optTrad: ["A) Olvidar las llaves en casa. En PT: 'Esquecer a chave'.", "B) Superar o apartarse temporalmente de una carga o etapa ('deixar pra trás'). En PT: 'Deixar pra trás'.", "C) Caminar hacia atrás. En PT: 'Andar de ré'."],
+    ansTrad: 1,
+    fbTrad: "¡Correcto! 'Dejar atrás' en sentido figurado es 'deixar pra trás'.",
+    qSem: "¿Por qué el fin de semana suele funcionar como marcador de cambio de ritmo en las canciones pop?",
+    semKey: "Marca el corte entre la obligación cotidiana y el tiempo libre compartido.",
+    readText: "Por fin llegó el fin de semana para dejar atrás la rutina.",
+    conv1: "¿Cómo suele ser tu fin de semana ideal en São Paulo?",
+    conv2: "De estas 30 canciones, ¿cuál elegirías primero para trabajar en clase y por qué?"
+  }
+];
+
+let selectedGenre = "Todas";
+let currentSong = null;
+
+function initGenres() {
+  const genres = ["Todas", ...new Set(SONGS.map(s => s.genre))];
+  const wrap = document.getElementById("genre-chips");
+  wrap.innerHTML = genres.map(g =>
+    `<button class="chip ${g === selectedGenre ? "active" : ""}" onclick="setGenre('${g.replace(/'/g, "\\'")}')">${g}</button>`
+  ).join("");
+}
+
+function setGenre(g) {
+  selectedGenre = g;
+  initGenres();
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  const filtered = SONGS.filter(s => {
+    const matchGenre = selectedGenre === "Todas" || s.genre === selectedGenre;
+    const hay = `${s.title} ${s.artist} ${s.country} ${s.genre} ${s.summary} ${s.focus}`.toLowerCase();
+    return matchGenre && (!q || hay.includes(q));
+  });
+
+  document.getElementById("count-label").textContent = `${filtered.length} de ${SONGS.length} canciones`;
+  const grid = document.getElementById("catalog-grid");
+
+  grid.innerHTML = filtered.map(s => `
+    <article class="song-card">
+      <div>
+        <div class="song-meta">#${s.id} • ${s.year} • ${s.country} • ${s.genre}</div>
+        <h3>${s.title}</h3>
+        <div class="artist">${s.artist}</div>
+        <p class="summary">${s.summary}</p>
+        <div class="focus-tag"><strong>Enfoque ES↔PT:</strong> ${s.focus}</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" onclick="openActivity(${s.id})">▶ Abrir actividad</button>
+        <a class="btn btn-light" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(s.title + ' ' + s.artist + ' letra')}">Letra en Google</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openActivity(id) {
+  const s = SONGS.find(x => x.id === id);
+  if (!s) return;
+  currentSong = s;
+
+  document.getElementById("m-meta").textContent = `CANCION #${s.id} • ${s.year} • ${s.country} • ${s.genre}`;
+  document.getElementById("m-title").textContent = s.title;
+  document.getElementById("m-artist").textContent = s.artist;
+
+  document.getElementById("p-escucha").innerHTML = `
+    <p><strong>Tema y sentido:</strong> ${s.summary}</p>
+    <div class="box-quote">"${s.quote}"<br><small>— Fragmento de referencia de <em>${s.title}</em> (${s.artist})</small></div>
+    <p>Busca la letra completa y el audio oficial en Google o en tu plataforma habitual antes de responder.</p>
+    <a class="btn btn-primary" target="_blank" href="https://www.google.com/search?q=${encodeURIComponent(s.title + ' ' + s.artist + ' letra')}">🔎 Buscar letra completa en Google</a>
+  `;
+
+  document.getElementById("p-trad").innerHTML = `
+    <div class="ex-block">
+      <label>${s.qTrad}</label>
+      <select id="sel-trad">
+        <option value="">-- Selecciona --</option>
+        ${s.optTrad.map((o, idx) => `<option value="${idx}">${o}</option>`).join("")}
+      </select>
+      <button class="btn" onclick="checkTrad()">Comprobar</button>
+      <div id="fb-trad" class="feedback"></div>
+    </div>
+    <div class="ex-block">
+      <label>Escribe tu propia traducción natural al portugués de São Paulo para el verso destacado:</label>
+      <input type="text" id="inp-trad" placeholder="Ex.: Como eu diria isso naturalmente em São Paulo...">
+      <button class="btn btn-light" onclick="showRefTrad()">Ver orientación</button>
+      <div id="fb-trad-ref" class="feedback"></div>
+    </div>
+  `;
+
+  document.getElementById("p-sem").innerHTML = `
+    <div class="ex-block">
+      <label>${s.qSem}</label>
+      <textarea id="inp-sem" placeholder="Escribe tu interpretación en español..."></textarea>
+      <button class="btn" onclick="showSemKey()">Ver clave interpretativa</button>
+      <div id="fb-sem" class="feedback"></div>
+    </div>
+  `;
+
+  document.getElementById("p-cur").innerHTML = `
+    <div class="ex-block">
+      <label>Contexto y curiosidad</label>
+      <p>${s.curiosity}</p>
+    </div>
+    <div class="ex-block">
+      <label>Foco lingüístico ES ↔ PT-SP</label>
+      <p>${s.focus}</p>
+    </div>
+  `;
+
+  document.getElementById("p-lec").innerHTML = `
+    <div class="ex-block">
+      <label>Lectura en voz alta y escucha de modelo (síntesis del navegador)</label>
+      <div class="box-quote" id="read-box">${s.readText}</div>
+      <button class="btn btn-audio" onclick="speakNow()">🔊 Escuchar pronunciación</button>
+      <button class="btn btn-light" onclick="stopSpeak()">⏹ Detener</button>
+    </div>
+    <div class="ex-block">
+      <label>Grabadora local de práctica</label>
+      <button class="btn btn-primary" id="btn-r" onclick="recStart()">● Grabar</button>
+      <button class="btn btn-light" id="btn-s" onclick="recStop()" disabled>■ Detener</button>
+      <audio id="aud-out" controls style="display:none;"></audio>
+      <div id="rec-msg" class="feedback"></div>
+    </div>
+    <div class="ex-block">
+      <label>Preguntas para conversación en clase</label>
+      <p style="margin-bottom:8px;"><strong>1.</strong> ${s.conv1}</p>
+      <p><strong>2.</strong> ${s.conv2}</p>
+    </div>
+  `;
+
+  switchPane("p-escucha");
+  document.getElementById("activity-modal").style.display = "block";
+}
+
+function closeActivity() {
+  stopSpeak();
+  document.getElementById("activity-modal").style.display = "none";
+}
+
+function switchPane(paneId) {
+  document.querySelectorAll(".pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById(paneId).classList.add("active");
+  const btn = document.querySelector(`.tab-btn[data-pane="${paneId}"]`);
+  if (btn) btn.classList.add("active");
+}
+
+function checkTrad() {
+  const val = document.getElementById("sel-trad").value;
+  const fb = document.getElementById("fb-trad");
+  if (val === "") {
+    fb.textContent = "Elige una opción primero.";
+    fb.className = "feedback err";
+    return;
+  }
+  if (Number(val) === currentSong.ansTrad) {
+    fb.textContent = "✓ " + currentSong.fbTrad;
+    fb.className = "feedback ok";
+  } else {
+    fb.textContent = "Revisa el matiz pragmático y vuelve a intentarlo.";
+    fb.className = "feedback err";
+  }
+}
+
+function showRefTrad() {
+  const txt = document.getElementById("inp-trad").value.trim();
+  const fb = document.getElementById("fb-trad-ref");
+  fb.innerHTML = `${txt ? `Tu propuesta: <em>"${txt}"</em> — ` : ""}Foco clave: ${currentSong.focus}`;
+  fb.className = "feedback ok";
+}
+
+function showSemKey() {
+  const fb = document.getElementById("fb-sem");
+  fb.textContent = "Clave interpretativa: " + currentSong.semKey;
+  fb.className = "feedback ok";
+}
+
+function speakNow() {
+  if (!("speechSynthesis" in window) || !currentSong) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(currentSong.readText);
+  u.lang = "es-ES";
+  u.rate = 0.92;
+  window.speechSynthesis.speak(u);
+}
+
+function stopSpeak() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+let recorder, chunks = [];
+async function recStart() {
+  const msg = document.getElementById("rec-msg");
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    recorder = new MediaRecorder(stream);
+    chunks = [];
+    recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+    recorder.onstop = () => {
+      const blob = new Blob(chunks, { type: "audio/webm" });
+      const aud = document.getElementById("aud-out");
+      aud.src = URL.createObjectURL(blob);
+      aud.style.display = "block";
+      msg.textContent = "Grabación lista para reproducir.";
+      msg.className = "feedback ok";
+    };
+    recorder.start();
+    document.getElementById("btn-r").disabled = true;
+    document.getElementById("btn-s").disabled = false;
+    msg.textContent = "Grabando audio...";
+    msg.className = "feedback err";
+  } catch {
+    msg.textContent = "No fue posible acceder al micrófono.";
+    msg.className = "feedback err";
+  }
+}
+
+function recStop() {
+  if (recorder && recorder.state !== "inactive") {
+    recorder.stop();
+    document.getElementById("btn-r").disabled = false;
+    document.getElementById("btn-s").disabled = true;
+  }
+}
+
+initGenres();
+renderCatalog();
+</script>
+</body>
+</html>
