@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminário Linguística Textual | Equipe 4 – Geração Alpha (6º Ano)</title>
+  <style>
+    :root {
+      --bg-dark: #111827;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --alpha-red: #b91c1c;     /* Identidade visual Geração Alpha / SM */
+      --alpha-dark: #7f1d1d;
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --accent: #d97706;
+      --teal: #0f766e;
+      --rose: #be123c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.32);
+      --lilian-color: #7c3aed;
+      --lucas-color: #0284c7;
+      --claudio-color: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #29151a, #0f172a 65%);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* BARRA SUPERIOR */
+    .topbar {
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+
+    .course-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .course-badge span.tag {
+      background: var(--alpha-red);
+      color: #fff;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .speaker-pills {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .speaker-pill {
+      padding: 0.28rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speaker-pill.active[data-speaker="todos"] { background: #334155; color: #fff; border-color: #94a3b8; }
+    .speaker-pill.active[data-speaker="lilian"] { background: var(--lilian-color); color: #fff; }
+    .speaker-pill.active[data-speaker="lucas"] { background: var(--lucas-color); color: #fff; }
+    .speaker-pill.active[data-speaker="claudio"] { background: var(--claudio-color); color: #fff; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: rgba(30, 41, 59, 0.92);
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-display { font-size: 1rem; font-weight: 800; color: #38bdf8; }
+    .timer-display.warning { color: #fbbf24; }
+    .timer-display.danger { color: #f87171; animation: pulse 1s infinite; }
+
+    .timer-sub {
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      border-left: 1px solid #475569;
+      padding-left: 0.55rem;
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #f8fafc;
+      padding: 0.32rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-icon:hover { background: rgba(255, 255, 255, 0.22); }
+    .btn-icon.active-btn { background: var(--accent); color: #fff; }
+
+    /* PALCO */
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.4rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1260px;
+      height: 100%;
+      max-height: 775px;
+      background: var(--bg-card);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.85rem 2.35rem;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      animation: fadeSlide 0.3s ease-out;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .slide-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--alpha-red);
+      margin-bottom: 0.22rem;
+    }
+
+    .slide-title {
+      font-size: 1.58rem;
+      font-weight: 800;
+      color: var(--bg-dark);
+      line-height: 1.2;
+    }
+
+    .presenter-badge {
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .bg-lilian { background: var(--lilian-color); }
+    .bg-lucas { background: var(--lucas-color); }
+    .bg-claudio { background: var(--claudio-color); }
+    .bg-todos { background: var(--alpha-red); }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .grid-2-equal {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.05rem;
+    }
+
+    .card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+    }
+
+    .card-alpha { background: #fef2f2; border-left: 5px solid var(--alpha-red); }
+    .card-highlight { background: #eff6ff; border-left: 5px solid var(--primary); }
+    .card-amber { background: #fffbeb; border-left: 5px solid var(--accent); }
+    .card-teal { background: #f0fdfa; border-left: 5px solid var(--teal); }
+    .card-rose { background: #fff1f2; border-left: 5px solid var(--rose); }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--bg-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .card p, .card li {
+      font-size: 0.9rem;
+      line-height: 1.48;
+      color: var(--text-main);
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    ul.clean-list li {
+      padding-left: 1.15rem;
+      position: relative;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--alpha-red);
+      font-weight: bold;
+    }
+
+    .book-excerpt {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .book-excerpt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 0.38rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .book-tag {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 800;
+    }
+
+    .activity-box {
+      background: #f1f5f9;
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border-left: 3px solid var(--accent);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    table.data-table th {
+      background: #1e293b;
+      color: #fff;
+      text-align: left;
+      padding: 0.58rem 0.8rem;
+      font-weight: 700;
+    }
+
+    table.data-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    table.data-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .code-bncc {
+      display: inline-block;
+      background: #1e293b;
+      color: #38bdf8;
+      font-family: monospace;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    /* CAPA COM IDENTIDADE VISUAL GERAÇÃO ALPHA (VERMELHO SM) */
+    .cover-layout {
+      background: linear-gradient(135deg, #450a0a 0%, #991b1b 55%, #1e293b 100%);
+      color: #fff;
+      border: none;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.72fr;
+      gap: 1.85rem;
+      align-items: center;
+      height: 100%;
+    }
+
+    .cover-title {
+      font-size: 2.25rem;
+      font-weight: 900;
+      line-height: 1.14;
+      margin: 0.65rem 0 0.85rem;
+    }
+
+    .cover-subtitle {
+      font-size: 1.02rem;
+      color: #fecaca;
+      line-height: 1.48;
+      margin-bottom: 1.25rem;
+    }
+
+    .team-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .team-member {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 0.7rem;
+    }
+
+    .team-member strong { display: block; font-size: 0.88rem; color: #fff; }
+    .team-member span { font-size: 0.74rem; color: #fde68a; font-weight: 700; }
+
+    .book-cover-mockup {
+      background: linear-gradient(165deg, #dc2626 0%, #991b1b 60%, #450a0a 100%);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      text-align: center;
+      color: #fff;
+    }
+
+    /* ROTEIRO / TELEPROMPTER */
+    .notes-drawer {
+      display: none;
+      background: #0f172a;
+      color: #f1f5f9;
+      border-top: 2px solid var(--alpha-red);
+      padding: 0.8rem 1.75rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .notes-drawer.visible { display: block; }
+
+    .notes-label {
+      color: #fbbf24;
+      font-weight: 700;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.22rem;
+      display: block;
+    }
+
+    /* RODAPÉ */
+    .footer-nav {
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.5rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      max-width: 400px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0 1rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f59e0b);
+      width: 10%;
+      transition: width 0.3s ease;
+    }
+
+    .nav-buttons { display: flex; gap: 0.5rem; align-items: center; }
+
+    .nav-btn {
+      background: var(--alpha-red);
+      color: #fff;
+      border: none;
+      padding: 0.38rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .nav-btn:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+
+    .img-dropzone {
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      padding: 0.45rem;
+      text-align: center;
+      font-size: 0.74rem;
+      color: #475569;
+      cursor: pointer;
+      margin-top: 0.45rem;
+      background: #f8fafc;
+      transition: all 0.2s;
+    }
+    .img-dropzone:hover { border-color: var(--alpha-red); color: var(--alpha-red); }
+    .custom-preview-img {
+      max-width: 100%;
+      max-height: 175px;
+      border-radius: 8px;
+      margin-top: 0.35rem;
+      display: none;
+      object-fit: contain;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2, .grid-2-equal, .grid-3, .cover-grid { grid-template-columns: 1fr; }
+      .slide { padding: 1.2rem; }
+      .slide-title { font-size: 1.28rem; }
+    }
+
+    @media print {
+      body { background: #fff; height: auto; overflow: visible; }
+      .topbar, .footer-nav, .notes-drawer, .img-dropzone { display: none !important; }
+      .stage { display: block; padding: 0; }
+      .slide {
+        display: flex !important;
+        page-break-after: always;
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        max-height: none;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR: EQUIPE 4, TURNOS DE FALA E CRONÔMETRO -->
+  <header class="topbar">
+    <div class="course-badge">
+      <span class="tag">UFSC 2026-2</span>
+      <span>Linguística Textual • Equipe 4 (04/12 • 09h35–10h00)</span>
+    </div>
+
+    <div class="speaker-pills" title="Clique para saltar para a seção de cada apresentador">
+      <button class="speaker-pill active" data-speaker="todos" onclick="jumpToSlide(0)">Abertura</button>
+      <button class="speaker-pill" data-speaker="lilian" onclick="jumpToSlide(1)">1. Lilian (~6m40)</button>
+      <button class="speaker-pill" data-speaker="lucas" onclick="jumpToSlide(4)">2. Lucas (~6m40)</button>
+      <button class="speaker-pill" data-speaker="claudio" onclick="jumpToSlide(7)">3. Claudio (~6m40)</button>
+    </div>
+
+    <div class="timer-box">
+      <span id="timerDisplay" class="timer-display">00:00</span>
+      <span class="timer-sub" id="speakerTimer">Meta: 20:00 (Máx 25:00)</span>
+      <button class="btn-icon" id="btnTimerToggle" onclick="toggleTimer()">▶ Iniciar</button>
+      <button class="btn-icon" onclick="resetTimer()" title="Zerar cronômetro">↺</button>
+      <button class="btn-icon" id="btnNotes" onclick="toggleNotes()" title="Atalho: Tecla N">📝 Roteiro</button>
+      <button class="btn-icon" onclick="window.print()" title="Exportar slides em PDF">🖨 PDF</button>
+    </div>
+  </header>
+
+  <!-- PALCO DOS SLIDES -->
+  <main class="stage">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide cover-layout active" data-speaker="todos" data-notes="<strong>Abertura conjunta (30s):</strong> Apresentar a Equipe 4 (Lilian Loschiavo Ribeiro, Lucas Sommer e Claudio Marcelo Budnikar) na disciplina de Linguística Textual (UFSC 2026-2). Destacar os dados bibliográficos da obra analisada (Geração Alpha Língua Portuguesa – 6º ano, Cibele Lopresti Costa e Greta Marchetti, Edições SM, 4ª ed., 2022, PNLD 2024–2027) e a divisão equitativa dos 20 minutos em três blocos focados estritamente nos itens obrigatórios do seminário.">
+      <div class="cover-grid">
+        <div>
+          <span style="background: rgba(255,255,255,0.16); padding: 0.32rem 0.78rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;">
+            SEMINÁRIO: LIVROS DIDÁTICOS DE LÍNGUA PORTUGUESA • PNLD 2024–2027
+          </span>
+          <h1 class="cover-title">Geração Alpha Língua Portuguesa (6º Ano)</h1>
+          <p class="cover-subtitle">
+            Cibele Lopresti Costa &amp; Greta Marchetti • Ed. resp. Isadora Pileggi Perassollo • SM Educação (4ª ed., 2022).<br/>
+            <strong>Foco:</strong> Ensino de leitura na Unidade 1 e desenvolvimento de EF67LP04 a EF67LP07 no volume.
+          </p>
+
+          <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #fde68a; font-weight: 700;">
+            Equipe 4 • Divisão Equitativa (20 minutos totais)
+          </div>
+          <div class="team-cards">
+            <div class="team-member">
+              <strong>Lilian Loschiavo Ribeiro</strong>
+              <span>Bloco 1 (00:00 – 06:40)</span>
+              <div style="font-size: 0.74rem; color: #f1f5f9; margin-top: 0.25rem;">Unidade 1 (Narrativa de aventura) e ensino da leitura</div>
+            </div>
+            <div class="team-member">
+              <strong>Lucas Sommer</strong>
+              <span>Bloco 2 (06:40 – 13:20)</span>
+              <div style="font-size: 0.74rem; color: #f1f5f9; margin-top: 0.25rem;">BNCC (Campos/Eixos) e mapeamento de EF67LP04 e EF67LP05</div>
+            </div>
+            <div class="team-member">
+              <strong>Claudio Marcelo Budnikar</strong>
+              <span>Bloco 3 (13:20 – 20:00)</span>
+              <div style="font-size: 0.74rem; color: #f1f5f9; margin-top: 0.25rem;">Habilidades EF67LP06 e EF67LP07 + Avaliação crítica</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAPA INSPIRADA NA IDENTIDADE VISUAL DA OBRA -->
+        <div class="book-cover-mockup">
+          <div style="font-size: 0.74rem; font-weight: 800; letter-spacing: 0.1em; opacity: 0.92;">PNLD 2024–2027 • SM EDUCAÇÃO</div>
+          <svg viewBox="0 0 220 145" style="width: 175px; margin: 0.7rem auto; display: block;">
+            <!-- Símbolo Alfa estilizado -->
+            <path d="M145,45 C125,45 105,105 75,105 C52,105 42,88 42,72 C42,56 54,42 75,42 C105,42 125,105 148,105 C158,105 166,98 170,90"
+                  fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="172" cy="44" r="14" fill="rgba(255,255,255,0.2)" stroke="#fde68a" stroke-width="2"/>
+            <text x="172" y="49" fill="#fde68a" font-size="13" font-weight="900" text-anchor="middle">6º</text>
+          </svg>
+          <div style="font-size: 0.85rem; font-weight: 700; letter-spacing: 0.28em; color: #fecaca;">G E R A Ç Ã O</div>
+          <div style="font-size: 1.65rem; font-weight: 900; letter-spacing: 0.04em;">ALPHA</div>
+          <div style="font-size: 0.95rem; font-weight: 600; color: #fde68a;">Língua Portuguesa • 6º Ano</div>
+          <div style="margin-top: 0.75rem; font-size: 0.74rem; background: rgba(0,0,0,0.32); padding: 0.42rem; border-radius: 6px;">
+            8 Unidades • 16 Capítulos • 2 Projetos Interação
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: LILIAN - ESTRUTURA DA UNIDADE 1 E TEXTOS ESCOLHIDOS -->
+    <section class="slide" data-speaker="lilian" data-notes="<strong>Fala de Lilian (Slide 2 – ~2 min 15 s):</strong> Apresentar a Unidade 1 ('Narrativa de aventura', p. 9A–40A), dividida nos Capítulos 1 ('Espaço de desafios', p. XXXI) e 2 ('Personagens em ação', p. XXXI). Explicar como a unidade abre com a seção 'Primeiras ideias' (3 perguntas sobre o gênero e 2 sobre conteúdos linguísticos) e 'Leitura da imagem' + questão de valor. Detalhar os textos selecionados: excerto de 'A Ilha do Tesouro' (Robert Louis Stevenson) no Cap. 1 e 'Robinson Crusoé' (Daniel Defoe) no Cap. 2, articulados à seção 'Uma coisa puxa outra' (conto fantástico) para ampliar o repertório literário.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 3 • Ensino da Leitura na Unidade 1 (p. 9A–40A)</div>
+          <h2 class="slide-title">Unidade 1 (Narrativa de Aventura): Estrutura e Textos Escolhidos</h2>
+        </div>
+        <span class="presenter-badge bg-lilian">Apresentadora: Lilian Loschiavo</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card card-alpha">
+            <h3>📖 Arquitetura Didática da Unidade 1</h3>
+            <ul class="clean-list">
+              <li><strong>Abertura (Primeiras ideias &amp; Leitura da imagem):</strong> 3 questões diagnósticas sobre o gênero discursivo + 2 sobre língua + 1 <em>Questão de valor</em> (coragem, cooperação e respeito).</li>
+              <li><strong>Capítulo 1 – Espaço de desafios:</strong> Explora cenário hostil, protagonismo/antagonismo, tempo/espaço e pontuação expressiva.</li>
+              <li><strong>Capítulo 2 – Personagens em ação:</strong> Aprofunda a estrutura narrativa, ações do herói e o papel descritivo de adjetivos e advérbios.</li>
+            </ul>
+          </div>
+
+          <div class="card card-highlight">
+            <h3>🧭 Textos Escolhidos e Gêneros Mobilizados</h3>
+            <ul class="clean-list">
+              <li><strong>Gênero nuclear:</strong> <em>Narrativa de aventura</em> (campo artístico-literário — habilidades <code>EF67LP28</code>, <code>EF69LP44</code> e <code>EF69LP47</code>).</li>
+              <li><strong>Leitura Cap. 1:</strong> Fragmento de <em>A Ilha do Tesouro</em> (Robert Louis Stevenson) — foco no mistério, ambiente marítimo e tensão.</li>
+              <li><strong>Leitura Cap. 2:</strong> Fragmento de <em>Robinson Crusoé</em> (Daniel Defoe) — foco nos desafios de sobrevivência e superação.</li>
+              <li><strong>Seção "Uma coisa puxa outra" (Cap. 1):</strong> <em>Conto fantástico</em> — diálogo intertextual entre narrativa de aventura e fantástico (<code>EF67LP27</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Mapa Oficial da Unidade 1 (Manual p. XXXI–XXXII)</span>
+            <span class="book-tag">6º Ano • 1º Bimestre</span>
+          </div>
+
+          <svg viewBox="0 0 360 155" style="width: 100%; border-radius: 8px; background: linear-gradient(180deg, #fee2e2 0%, #fef3c7 100%); border: 1px solid #fca5a5;">
+            <path d="M0,115 Q90,100 180,115 T360,115 L360,155 L0,155 Z" fill="#1e3a8a"/>
+            <path d="M70,115 Q145,52 230,115 Z" fill="#b45309"/>
+            <circle cx="298" cy="44" r="23" fill="#fff" stroke="#b91c1c" stroke-width="2.5"/>
+            <polygon points="298,25 303,44 298,63 293,44" fill="#b91c1c"/>
+            <text x="16" y="28" fill="#7f1d1d" font-size="12.5" font-weight="900">UNIDADE 1: NARRATIVA DE AVENTURA</text>
+            <text x="16" y="46" fill="#1e293b" font-size="10" font-weight="700">• Cap. 1: Espaço de desafios (A Ilha do Tesouro)</text>
+            <text x="16" y="62" fill="#1e293b" font-size="10" font-weight="700">• Uma coisa puxa outra: Conto fantástico</text>
+            <text x="16" y="78" fill="#1e293b" font-size="10" font-weight="700">• Cap. 2: Personagens em ação (Robinson Crusoé)</text>
+          </svg>
+
+          <div class="activity-box">
+            <strong>Habilidades de Leitura do Mapa da Unidade 1:</strong><br/>
+            <code>EF67LP28</code> (estratégias de leitura e apreciação de narrativas de aventura), <code>EF69LP44</code> (valores sociais e culturais) e <code>EF69LP47</code> (composição, foco narrativo, tempo/espaço e pontuação expressiva).
+          </div>
+
+          <label class="img-dropzone">
+            📎 Clique aqui para anexar print real da Unidade 1 (PDF), se desejar
+            <input type="file" accept="image/*" style="display:none" onchange="previewUpload(this, 'imgU1')" />
+            <img id="imgU1" class="custom-preview-img" alt="Preview Unidade 1" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LILIAN - RELAÇÃO TEXTO-GÊNERO E SEQUÊNCIA DE ATIVIDADES -->
+    <section class="slide" data-speaker="lilian" data-notes="<strong>Fala de Lilian (Slide 3 – ~2 min 30 s):</strong> Responder diretamente às duas questões finais do Quesito 3: (1) A coleção faz relação explícita entre esses textos particulares e o gênero? Sim! Por meio das subseções de 'Texto em estudo' ('Para entender o texto', 'O contexto de produção', 'A linguagem do texto' e 'Comparação entre os textos' no Cap. 2) e do boxe 'Anote aí!', a obra sistematiza as marcas composicionais e estilísticas da narrativa de aventura a partir dos excertos lidos. (2) Quais atividades de ensino de leitura são desenvolvidas? Apresentar as etapas de pré-leitura ('O que vem a seguir'), leitura compartilhada/expressiva e pós-leitura analítica.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 3 • Didática da Leitura na Unidade 1</div>
+          <h2 class="slide-title">Relação Texto–Gênero e Etapas das Atividades de Leitura</h2>
+        </div>
+        <span class="presenter-badge bg-lilian">Apresentadora: Lilian Loschiavo</span>
+      </div>
+
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card-alpha">
+            <h3>1️⃣ Pré-leitura (O que vem a seguir)</h3>
+            <ul class="clean-list">
+              <li>Contextualiza o autor, a época e a obra original (suporte e circulação).</li>
+              <li>Formula <strong>pergunta de levantamento de hipótese</strong> retomada após a leitura (comportamento leitor antecipatório).</li>
+            </ul>
+          </div>
+
+          <div class="card card-amber">
+            <h3>2️⃣ Texto em Estudo (3 Eixos)</h3>
+            <ul class="clean-list">
+              <li><strong>Para entender o texto:</strong> Informações explícitas, inferências e etapas do enredo (situação inicial → conflito → clímax).</li>
+              <li><strong>O contexto de produção:</strong> Finalidade social, suporte e público leitor.</li>
+              <li><strong>A linguagem do texto:</strong> Pontuação expressiva e recursos de suspense.</li>
+            </ul>
+          </div>
+
+          <div class="card card-teal">
+            <h3>3️⃣ Comparação &amp; Sistematização</h3>
+            <ul class="clean-list">
+              <li><strong>Comparação entre os textos (Cap. 2):</strong> Contrasta os dois excertos quanto ao espaço e perfil dos protagonistas.</li>
+              <li><strong>Boxe "Anote aí!":</strong> Consolida a definição formal do gênero <em>Narrativa de aventura</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Vínculo Texto Particular ↔ Gênero Discursivo (Manual p. XXVI &amp; XXXI)</span>
+            <span class="book-tag">Análise Crítica da Unidade 1</span>
+          </div>
+          <div class="grid-2-equal" style="gap: 1rem;">
+            <div>
+              <p style="font-size: 0.88rem; line-height: 1.5;">
+                <strong>Como o gênero é construído na unidade?</strong> A coleção evita definições apriorísticas: primeiro o aluno vivencia a leitura dos episódios de perigo e superação; depois, as questões conduzem à abstração das regularidades composicionais (protagonista vs. antagonista, espaço desafiador, progressão de tensão) e estilísticas (adjetivos e advérbios na caracterização do espaço — Cap. 2).
+              </p>
+            </div>
+            <div class="activity-box" style="margin-top: 0;">
+              <strong>Síntese Avaliativa do Ensino de Leitura (Unidade 1):</strong><br/>
+              • <strong>Ponto forte:</strong> Articulação orgânica entre leitura inferencial, análise linguística contextualizada (pontuação, adjetivos/advérbios) e produção final (continuação de narrativa de aventura).<br/>
+              • <strong>Limitação:</strong> Trabalho exclusivo com fragmentos adaptados; o acesso à obra integral depende de mediação docente complementar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: LILIAN -> LUCAS (PANORAMA DO 6º ANO E ACHADO ESTRUTURAL) -->
+    <section class="slide" data-speaker="lilian" data-notes="<strong>Fala de Lilian (Slide 4 – ~1 min 55 s):</strong> Apresentar o quadro completo das 8 unidades do 6º ano extraído do sumário (p. 6 e p. XXXI–XL) para mostrar onde a coleção aloca os gêneros do Campo Jornalístico-Midiático (Unidade 4: Notícia; Unidade 7: Biografia e Anúncio de propaganda; Unidade 8: Entrevista) e preparar o terreno para a análise das 4 habilidades solicitadas (EF67LP04 a EF67LP07) por Lucas e Claudio. Passar a palavra para Lucas.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Visão Panorâmica do 6º Ano • Transição para o Quesito 4</div>
+          <h2 class="slide-title">Distribuição das Unidades no 6º Ano e Campo Jornalístico-Midiático</h2>
+        </div>
+        <span class="presenter-badge bg-lilian">Lilian → Lucas</span>
+      </div>
+
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 17%;">Unidade (Pág.)</th>
+              <th style="width: 27%;">Gênero(s) Estudado(s)</th>
+              <th style="width: 25%;">Campo de Atuação</th>
+              <th style="width: 31%;">Habilidades Jornalístico-Midiáticas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Unidade 1</strong> (9A)</td>
+              <td>Narrativa de aventura</td>
+              <td>Artístico-literário</td>
+              <td>Corpus do Quesito 3 (<code>EF67LP28</code>, <code>EF69LP47</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Unidade 2</strong> (41A)</td>
+              <td>Conto popular</td>
+              <td>Artístico-literário</td>
+              <td>Oralidade e variação linguística</td>
+            </tr>
+            <tr>
+              <td><strong>Unidade 3</strong> (73A)</td>
+              <td>História em quadrinhos</td>
+              <td>Artístico-literário</td>
+              <td>Multissemiose (<code>EF69LP03</code>, <code>EF69LP05</code>)</td>
+            </tr>
+            <tr style="background: #fef2f2;">
+              <td><strong>Unidade 4</strong> (105A)</td>
+              <td><strong>Notícia</strong> (+ Infográfico)</td>
+              <td><strong>Jornalístico-midiático</strong></td>
+              <td><code>EF06LP01</code>, <code>EF06LP02</code>, <code>EF67LP01</code>, <code>EF67LP03</code>, <strong><code>EF67LP06</code></strong>, <code>EF67LP08</code></td>
+            </tr>
+            <tr>
+              <td><strong>Unidades 5 e 6</strong></td>
+              <td>Relato de viagem / Poema</td>
+              <td>Práticas de estudo / Literário</td>
+              <td>Relação entre textos e figuras de linguagem</td>
+            </tr>
+            <tr style="background: #fef2f2;">
+              <td><strong>Unidade 7</strong> (201A)</td>
+              <td>Biografia e <strong>Anúncio de propaganda</strong></td>
+              <td><strong>Jornalístico-midiático</strong></td>
+              <td><code>EF67LP01</code>, <strong><code>EF67LP06</code></strong>, <strong><code>EF67LP07</code></strong>, <code>EF69LP02</code>, <code>EF69LP04</code></td>
+            </tr>
+            <tr style="background: #fef2f2;">
+              <td><strong>Unidade 8</strong> (235A)</td>
+              <td><strong>Entrevista</strong> (+ Grêmio, p. 267)</td>
+              <td><strong>Jornalístico-midiático</strong></td>
+              <td><strong><code>EF67LP05</code></strong>, <strong><code>EF67LP06</code></strong>, <code>EF69LP03</code>, <code>EF69LP16</code>, <code>EF69LP19</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: LUCAS - BNCC (CAMPOS E EIXOS) + EF67LP04 -->
+    <section class="slide" data-speaker="lucas" data-notes="<strong>Fala de Lucas (Slide 5 – ~3 min 20 s):</strong> Explicar como o Manual do Professor (p. X–XIV) incorpora a BNCC: os 4 Eixos (Leitura, Produção de textos, Oralidade e Análise linguística/semiótica) e os 4 Campos de Atuação (Artístico-literário, Práticas de estudo e pesquisa, Atuação na vida pública e Jornalístico-midiático). Em seguida, apresentar o <strong>achado crucial sobre a habilidade EF67LP04</strong> ('Distinguir, em segmentos descontínuos de textos, fato da opinião enunciada em relação a esse mesmo fato'): no quadro oficial da coleção (p. XXXI–XL), <strong>EF67LP04 NÃO é trabalhada no 6º ano!</strong> Ela é alocada apenas no <strong>7º ano (Unidade 8, Cap. 1 – Artigo de opinião, p. XLVIII)</strong>. No 6º ano, a Unidade 4 (Notícia) prepara o terreno trabalhando <code>EF06LP01</code> (graus de parcialidade/imparcialidade no relato de fatos) e o uso de adjetivos na notícia.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 4 • BNCC e Campo Jornalístico-Midiático</div>
+          <h2 class="slide-title">Campos/Eixos da BNCC e a Lacuna da Habilidade EF67LP04 no 6º Ano</h2>
+        </div>
+        <span class="presenter-badge bg-lucas">Apresentador: Lucas Sommer</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card card-highlight">
+            <h3>🧭 Organização da BNCC no Manual (p. X–XIV)</h3>
+            <ul class="clean-list">
+              <li><strong>4 Eixos (Práticas de Linguagem):</strong> Leitura, Produção de textos, Oralidade e Análise linguística/semiótica.</li>
+              <li><strong>4 Campos de Atuação (Esferas Sociais):</strong> Artístico-literário, Práticas de estudo e pesquisa, Atuação na vida pública e <strong>Jornalístico-midiático</strong>.</li>
+              <li><strong>Posição das 4 habilidades:</strong> Pertencem ao <em>Campo Jornalístico-Midiático</em> (bloco 6º e 7º anos — códigos <code>EF67LP04</code> a <code>EF67LP07</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card card-rose">
+            <h3><span class="code-bncc">EF67LP04</span> Achado da Pesquisa: Ausente no 6º Ano!</h3>
+            <p style="font-size: 0.86rem; margin-bottom: 0.4rem;">
+              <em>"Distinguir, em segmentos descontínuos de textos, fato da opinião enunciada em relação a esse mesmo fato."</em>
+            </p>
+            <ul class="clean-list" style="font-size: 0.85rem;">
+              <li><strong>Mapeamento na coleção (p. XXXI–L):</strong> A habilidade <code>EF67LP04</code> <strong>não aparece em nenhuma unidade do 6º ano</strong>; foi reservada para o <strong>7º ano, Unidade 8, Cap. 1 (Artigo de opinião, p. XLVIII)</strong>.</li>
+              <li><strong>O que há no 6º ano como pré-requisito:</strong> Na <strong>Unidade 4 (Notícia)</strong>, trabalha-se <code>EF06LP01</code> (identificar graus de parcialidade/imparcialidade e escolhas do autor) e o efeito valorativo dos adjetivos.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Evidência Documental • Quadro de Conteúdos</span>
+            <span class="book-tag">Págs. XXXIV–XXXV vs. XLVIII</span>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.8rem; font-size: 0.85rem;">
+            <div style="font-weight: 800; color: #0f172a; margin-bottom: 0.45rem;">
+              📊 Comparativo na Coleção Geração Alpha:
+            </div>
+            <p style="margin-bottom: 0.5rem;">
+              <strong>6º Ano – Unidade 4 (Notícia):</strong> Focaliza o relato informativo (<em>seis perguntas básicas: o quê, quem, quando, onde, como, por quê</em>), a relação com infográfico e a parcialidade/imparcialidade (<code>EF06LP01</code>), <u>sem sistematizar segmentos descontínuos fato/opinião</u>.
+            </p>
+            <p>
+              <strong>7º Ano – Unidade 8 (Artigo de opinião):</strong> Só aí a obra introduz formalmente <code>EF67LP04</code> junto ao estudo da modalização e dos tipos de argumento.
+            </p>
+          </div>
+
+          <div class="activity-box">
+            <strong>Conclusão parcial (EF67LP04):</strong> No 6º ano isoladamente, o estudante <strong>não desenvolve plenamente</strong> <code>EF67LP04</code>, pois a editora distribuiu o ciclo <code>EF67</code> deixando essa habilidade para o 7º ano.
+          </div>
+
+          <label class="img-dropzone">
+            📎 Clique para anexar print da Unidade 4 (Notícia), se desejar
+            <input type="file" accept="image/*" style="display:none" onchange="previewUpload(this, 'imgU4')" />
+            <img id="imgU4" class="custom-preview-img" alt="Preview Unidade 4" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: LUCAS - HABILIDADE EF67LP05 -->
+    <section class="slide" data-speaker="lucas" data-notes="<strong>Fala de Lucas (Slide 6 – ~3 min 20 s):</strong> Apresentar o mapeamento da habilidade EF67LP05 ('Identificar e avaliar teses/opiniões/posicionamentos explícitos e argumentos em textos argumentativos — carta de leitor, comentário, artigo de opinião, resenha crítica etc. —, manifestando concordância ou discordância'). Mostrar um achado muito interessante: no 6º ano, nenhum dos gêneros citados entre parênteses na BNCC (carta de leitor, artigo de opinião, resenha crítica) é unidade principal — eles ficam para o 7º ano (Unidades 7 e 8). Em vez disso, a coleção mobiliza <strong>EF67LP05 no 6º ano exclusivamente na Unidade 8, Cap. 2 ('Conversa com escritor', p. XLI)</strong>, através do gênero <strong>Entrevista</strong> (identificando pontos de vista, argumentos e intencionalidade do entrevistador), complementado pelos debates de posicionamento na seção <em>Interação – Grêmio Estudantil</em> (p. 267). Passar a palavra para Claudio.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 4 • Identificação de Teses e Argumentos</div>
+          <h2 class="slide-title">Habilidade EF67LP05: Deslocamento de Gênero no 6º Ano</h2>
+        </div>
+        <span class="presenter-badge bg-lucas">Apresentador: Lucas Sommer</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div class="card card-highlight" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3><span class="code-bncc">EF67LP05</span> O que pede a BNCC vs. O que traz o Livro</h3>
+            <p style="font-size: 0.87rem; margin-bottom: 0.55rem;">
+              <em>"Identificar e avaliar teses/opiniões/posicionamentos explícitos e argumentos em textos argumentativos (carta de leitor, comentário, artigo de opinião, resenha crítica etc.), manifestando concordância ou discordância."</em>
+            </p>
+            <ul class="clean-list">
+              <li><strong>Onde EF67LP05 está registrada no 6º ano (p. XLI):</strong> Apenas na <strong>Unidade 8, Cap. 2 (Conversa com escritor)</strong>, no trabalho com o gênero <strong>Entrevista</strong> (conteúdos: <em>Pontos de vista, Argumentos e Intencionalidade do entrevistador</em>).</li>
+              <li><strong>Onde estão os gêneros argumentativos típicos da habilidade?</strong> Deslocados para o <strong>7º ano</strong>: <em>Carta do leitor e Carta de reclamação</em> (7º ano, Unid. 7, p. XLIX) e <em>Artigo de opinião</em> (7º ano, Unid. 8, p. L–LI).</li>
+            </ul>
+          </div>
+
+          <div class="activity-box">
+            <strong>Avaliação crítica (EF67LP05):</strong> O desenvolvimento no 6º ano é <strong>parcial/indireto</strong> — o aluno aprende a reconhecer opiniões e justificativas na fala de entrevistados e em assembleias escolares (<em>Grêmio Estudantil</em>, p. 267), mas não analisa artigos de opinião ou resenhas críticas neste volume.
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Atividades Mobilizadas no 6º Ano • Unidade 8 &amp; Interação</span>
+            <span class="book-tag">Pág. XLI &amp; Pág. 267</span>
+          </div>
+
+          <div class="card card-amber" style="margin-bottom: 0.7rem;">
+            <h3>🎙️ Unidade 8 – Cap. 2: Entrevista (Conversa com escritor)</h3>
+            <ul class="clean-list" style="font-size: 0.85rem;">
+              <li><strong>Texto em estudo:</strong> Identificação dos pontos de vista defendidos pelo escritor entrevistado e dos argumentos que sustentam suas opiniões.</li>
+              <li><strong>A língua na real (p. XLI):</strong> Uso do <em>modo subjuntivo</em> para reforçar opinião e formular argumentos (<code>EF06LP05</code>).</li>
+            </ul>
+          </div>
+
+          <div class="card card-teal">
+            <h3>🏛️ Interação: Grêmio Estudantil (p. 267–272)</h3>
+            <p style="font-size: 0.85rem;">
+              Propõe leitura de estatuto, campanha eleitoral e debate oral (<code>EF69LP13</code>, <code>EF69LP15</code>), exigindo que os alunos avaliem propostas e manifestem concordância ou discordância fundamentada.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CLAUDIO - HABILIDADE EF67LP06 -->
+    <section class="slide" data-speaker="claudio" data-notes="<strong>Fala de Claudio (Slide 7 – ~2 min 25 s):</strong> Iniciar o Bloco 3 destacando que, ao contrário de EF67LP04 e EF67LP05, a habilidade <strong>EF67LP06</strong> ('Identificar os efeitos de sentido provocados pela seleção lexical, topicalização de elementos e seleção e hierarquização de informações, uso de 3ª pessoa etc.') é a <strong>mais amplamente trabalhada no volume do 6º ano</strong>, aparecendo em três unidades distintas: <strong>Unidade 4 (Cap. 1 – Notícia, p. XXXIV)</strong>, <strong>Unidade 7 (Cap. 2 – Anúncio de propaganda, p. XL)</strong> e <strong>Unidade 8 (Caps. 1 e 2 – Entrevista, p. XL–XLI)</strong>. Mostrar como a Unidade 4 sistematiza a estrutura composicional da notícia (título/manchete, linha fina, lide e pirâmide invertida = hierarquização/topicalização), as escolhas lexicais e o efeito de objetividade produzido pelo uso da 3ª pessoa.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 4 • Efeitos de Sentido e Construção Composicional</div>
+          <h2 class="slide-title">Habilidade EF67LP06: O Pilar Mais Consolidado no 6º Ano</h2>
+        </div>
+        <span class="presenter-badge bg-claudio">Apresentador: Claudio Budnikar</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card card-highlight">
+            <h3><span class="code-bncc">EF67LP06</span> Escopo e Presença no Volume (3 Unidades)</h3>
+            <p style="font-size: 0.86rem; margin-bottom: 0.45rem;">
+              <em>"Identificar os efeitos de sentido provocados pela seleção lexical, topicalização de elementos e seleção e hierarquização de informações, uso de 3ª pessoa etc."</em>
+            </p>
+            <ul class="clean-list" style="font-size: 0.86rem;">
+              <li><strong>Unidade 4 (Cap. 1 – Giro da informação, p. XXXIV):</strong> Elementos básicos da notícia (título, linha fina, imagens, informações) e <em>escolhas lexicais na notícia</em>.</li>
+              <li><strong>Unidade 7 (Cap. 2 – Anúncio de propaganda, p. XL):</strong> Seleção lexical e destaque visual para engajamento.</li>
+              <li><strong>Unidade 8 (Caps. 1 e 2 – Entrevista, p. XL–XLI):</strong> Estrutura do gênero, topicalização na apresentação do entrevistado e registro de linguagem.</li>
+            </ul>
+          </div>
+
+          <div class="card card-teal">
+            <h3>🔎 Como as Atividades Ensinam os Efeitos de Sentido</h3>
+            <ul class="clean-list" style="font-size: 0.86rem;">
+              <li><strong>Hierarquização e Topicalização:</strong> Análise do título e da linha fina (o que é posto em primeiro plano) e da ordem decrescente de relevância no lide (<em>seis perguntas básicas</em>).</li>
+              <li><strong>Seleção Lexical &amp; 3ª Pessoa:</strong> Reflexão sobre como palavras precisas e o relato em 3ª pessoa criam efeito de <em>imparcialidade e credibilidade</em> (articulado a <code>EF06LP01</code> e <code>EF69LP16/17</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Hierarquização e Efeitos de Sentido • Unidade 4</span>
+            <span class="book-tag">Págs. XXXIV–XXXV</span>
+          </div>
+
+          <svg viewBox="0 0 360 172" style="width: 100%; display: block;">
+            <polygon points="25,14 335,14 282,60 78,60" fill="#991b1b"/>
+            <text x="180" y="34" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">TÍTULO / MANCHETE + LINHA FINA</text>
+            <text x="180" y="50" fill="#fecaca" font-size="9.5" text-anchor="middle">Topicalização e seleção lexical de destaque</text>
+
+            <polygon points="80,65 280,65 235,112 125,112" fill="#1e3a8a"/>
+            <text x="180" y="86" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">LIDE (1º Parágrafo • 6 Perguntas Básicas)</text>
+            <text x="180" y="102" fill="#bfdbfe" font-size="9.5" text-anchor="middle">Hierarquização das informações centrais (3ª pessoa)</text>
+
+            <polygon points="127,117 233,117 195,162 165,162" fill="#0f766e"/>
+            <text x="180" y="137" fill="#fff" font-size="10.5" font-weight="bold" text-anchor="middle">CORPO DA NOTÍCIA</text>
+            <text x="180" y="152" fill="#ccfbf1" font-size="9" text-anchor="middle">Desdobramentos, detalhes e vozes citadas</text>
+          </svg>
+
+          <div class="activity-box">
+            <strong>Conclusão parcial (EF67LP06):</strong> Habilidade <strong>plenamente desenvolvida</strong> no 6º ano graças à recorrência em três unidades e à integração entre estrutura composicional (<code>EF69LP16</code>) e estilo jornalístico (<code>EF69LP17</code>).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CLAUDIO - HABILIDADE EF67LP07 -->
+    <section class="slide" data-speaker="claudio" data-notes="<strong>Fala de Claudio (Slide 8 – ~2 min 20 s):</strong> Analisar a quarta habilidade: <strong>EF67LP07</strong> ('Identificar o uso de recursos persuasivos em textos argumentativos diversos — como a elaboração do título, escolhas lexicais, construções metafóricas, a explicitação ou a ocultação de fontes de informação — e perceber seus efeitos de sentido'). Apontar sua localização exata no quadro da coleção (p. XL): <strong>Unidade 7, Cap. 2 ('A arte de engajar-se', gênero Anúncio de propaganda)</strong>, articulada a <code>EF69LP02</code> e <code>EF69LP04</code>. Mostrar que as atividades exploram muito bem títulos/slogans, escolhas lexicais, metáforas verbo-visuais e o uso do modo indicativo/imperativo para convencimento, mas deixam a análise de recursos persuasivos em <em>textos argumentativos verbais</em> (artigo de opinião/carta de leitor) e a <em>ocultação de fontes</em> para o 7º ano (Unidades 7 e 8, p. XLIX–LI).">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Quesito 4 • Persuasão e Multissemiose</div>
+          <h2 class="slide-title">Habilidade EF67LP07: Recursos Persuasivos na Unidade 7</h2>
+        </div>
+        <span class="presenter-badge bg-claudio">Apresentador: Claudio Budnikar</span>
+      </div>
+
+      <div class="slide-body grid-2">
+        <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+          <div class="card card-highlight">
+            <h3><span class="code-bncc">EF67LP07</span> Descrição na BNCC e Ancoragem no Livro</h3>
+            <p style="font-size: 0.86rem; margin-bottom: 0.45rem;">
+              <em>"Identificar o uso de recursos persuasivos em textos argumentativos diversos (como a elaboração do título, escolhas lexicais, construções metafóricas, a explicitação ou a ocultação de fontes de informação) e perceber seus efeitos de sentido."</em>
+            </p>
+            <ul class="clean-list" style="font-size: 0.86rem;">
+              <li><strong>Localização exata no 6º ano (p. XL):</strong> Exclusivamente na <strong>Unidade 7, Cap. 2 (A arte de engajar-se)</strong>, dedicada ao gênero <strong>Anúncio de propaganda</strong>.</li>
+              <li><strong>Habilidades associadas na seção:</strong> <code>EF67LP01</code>, <code>EF67LP06</code>, <code>EF69LP02</code> (peças publicitárias e público-alvo) e <code>EF69LP04</code> (efeitos de sentido persuasivos).</li>
+            </ul>
+          </div>
+
+          <div class="card card-amber">
+            <h3>🎯 O que as Atividades da Unidade 7 Trabalham</h3>
+            <ul class="clean-list" style="font-size: 0.86rem;">
+              <li><strong>Título / Slogan e Léxico:</strong> Frases de impacto, jogos de palavras e apelo direto ao leitor.</li>
+              <li><strong>Construções Metafóricas &amp; Imagem:</strong> Articulação verbo-visual como estratégia central de convencimento em campanhas sociais/engajamento.</li>
+              <li><strong>Gramática Contextualizada (p. XL):</strong> Uso do <em>modo indicativo</em> para apresentar fatos como certezas que reforçam a persuasão no anúncio (<code>EF06LP05</code>).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="book-excerpt">
+          <div class="book-excerpt-header">
+            <span>Análise Verbo-Visual • Unidade 7, Cap. 2</span>
+            <span class="book-tag">Pág. XL • Anúncio de Propaganda</span>
+          </div>
+
+          <div style="background: linear-gradient(135deg, #fef2f2, #fef3c7); border: 2px solid #b91c1c; border-radius: 10px; padding: 0.85rem; text-align: center;">
+            <div style="font-size: 0.72rem; font-weight: 800; color: #991b1b; text-transform: uppercase;">Gênero: Anúncio de Propaganda (A Arte de Engajar-se)</div>
+            <div style="font-size: 1.02rem; font-weight: 900; color: #1e293b; margin: 0.3rem 0;">
+              “Slogan + Metáfora Visual + Certeza no Indicativo”
+            </div>
+            <div style="display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; font-size: 0.76rem; margin-top: 0.4rem;">
+              <span style="background:#fff; padding:0.18rem 0.48rem; border-radius:5px; font-weight:700;">Elaboração do título</span>
+              <span style="background:#fff; padding:0.18rem 0.48rem; border-radius:5px; font-weight:700;">Metáfora verbo-visual</span>
+              <span style="background:#fff; padding:0.18rem 0.48rem; border-radius:5px; font-weight:700;">Emissor / Assinatura</span>
+            </div>
+          </div>
+
+          <div class="activity-box">
+            <strong>Recorte Curricular Observado:</strong> No 6º ano, <code>EF67LP07</code> foca a <em>persuasão publicitária/campanha</em>. Já a análise de persuasão em <em>artigos de opinião</em> e a <em>ocultação de fontes</em> são retomadas apenas no <strong>7º ano (Unidades 7 e 8)</strong>.
+          </div>
+
+          <label class="img-dropzone">
+            📎 Clique para anexar print da Unidade 7 (Anúncio), se desejar
+            <input type="file" accept="image/*" style="display:none" onchange="previewUpload(this, 'imgU7')" />
+            <img id="imgU7" class="custom-preview-img" alt="Preview Unidade 7" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: CLAUDIO - SÍNTESE FINAL E VEREDITO DA EQUIPE 4 -->
+    <section class="slide" data-speaker="claudio" data-notes="<strong>Fala de Claudio (Slide 9 – ~1 min 55 s):</strong> Encerrar respondendo à questão central do edital: 'A partir dos textos e atividades propostos no volume do 6º ano, o estudante desenvolverá essas quatro habilidades?' Apresentar a síntese rigorosa da Equipe 4: (1) A coleção concebe o código EF67 como um ciclo bianual (6º e 7º anos), distribuindo progressivamente as habilidades; (2) No 6º ano isoladamente, EF67LP06 é plenamente desenvolvida, EF67LP07 é bem desenvolvida no âmbito publicitário, EF67LP05 aparece apenas na entrevista/debate oral e EF67LP04 não consta no quadro do 6º ano (ficando para o 7º ano); (3) Cabe ao professor do 6º ano complementar o trabalho na Unidade 4 (Notícia) para antecipar a distinção explícita entre fato e opinião em segmentos descontínuos. Agradecer à turma e abrir para debate.">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">Veredito Final da Pesquisa • Equipe 4</div>
+          <h2 class="slide-title">O Estudante Desenvolve as 4 Habilidades no 6º Ano? Síntese Crítica</h2>
+        </div>
+        <span class="presenter-badge bg-todos">Conclusão • Equipe 4</span>
+      </div>
+
+      <div class="slide-body">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Habilidade</th>
+              <th style="width: 28%;">Mapeamento no Volume (6º Ano)</th>
+              <th style="width: 21%;">Status no 6º Ano</th>
+              <th style="width: 36%;">Análise Crítica (Textos e Atividades)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="code-bncc">EF67LP04</span><br/><small>Fato vs. Opinião</small></td>
+              <td><strong>Ausente no quadro do 6º ano</strong> (alocada no 7º ano, Unid. 8)</td>
+              <td><strong style="color: #be123c;">✘ Não contemplada</strong><br/><small>(só pré-requisito EF06LP01)</small></td>
+              <td>A Unidade 4 trata de parcialidade/imparcialidade na notícia, mas não exercita segmentos descontínuos fato/opinião.</td>
+            </tr>
+            <tr>
+              <td><span class="code-bncc">EF67LP05</span><br/><small>Teses e Argumentos</small></td>
+              <td>Unidade 8, Cap. 2 (Entrevista) + Interação (Grêmio, p. 267)</td>
+              <td><strong style="color: #d97706;">◐ Parcial / Indireto</strong></td>
+              <td>Trabalha pontos de vista em entrevista e debate oral; exclui carta de leitor, artigo de opinião e resenha crítica (7º ano).</td>
+            </tr>
+            <tr>
+              <td><span class="code-bncc">EF67LP06</span><br/><small>Léxico, Hierarquia, 3ª p.</small></td>
+              <td>Unidade 4 (Notícia), Unidade 7 (Anúncio) e Unidade 8 (Entrevista)</td>
+              <td><strong style="color: #059669;">✔ Pleno / Consolidado</strong></td>
+              <td>Forte sistematização da estrutura da notícia (título, linha fina, lide), seleção lexical e efeito de objetividade da 3ª pessoa.</td>
+            </tr>
+            <tr>
+              <td><span class="code-bncc">EF67LP07</span><br/><small>Recursos Persuasivos</small></td>
+              <td>Unidade 7, Cap. 2 (Anúncio de propaganda, p. XL)</td>
+              <td><strong style="color: #0284c7;">✔ Bom (recorte midiático)</strong></td>
+              <td>Excelente análise de título/slogan, metáfora verbo-visual e modo indicativo; sem foco na ocultação de fontes opinativas.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="grid-2-equal" style="margin-top: 0.25rem;">
+          <div class="card card-teal">
+            <h3>✅ Lógica Editorial da Coleção (Ciclo EF67)</h3>
+            <p style="font-size: 0.86rem;">
+              A obra opera pela <strong>progressão espiralada bianual</strong>: concentra no 6º ano os gêneros do <em>relatar/informar</em> (notícia, entrevista) e o <em>anúncio</em>, deixando os gêneros estritamente <em>argumentativos</em> (carta de leitor, artigo de opinião) para o 7º ano.
+            </p>
+          </div>
+          <div class="card card-alpha">
+            <h3>🎓 Implicação para a Prática Docente (UFSC)</h3>
+            <p style="font-size: 0.86rem;">
+              Caso o professor utilize apenas o 6º ano, precisa <strong>suplementar a Unidade 4</strong> com exercícios explícitos de separação entre fato e opinião (<code>EF67LP04</code>) e leitura de comentários/cartas de leitor (<code>EF67LP05</code>).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GAVETA DE ROTEIRO / TELEPROMPTER -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <span class="notes-label">🎙 Roteiro de Fala do Slide Atual (Tecla "N" para ocultar/exibir)</span>
+    <div id="notesContent"></div>
+  </aside>
+
+  <!-- RODAPÉ -->
+  <footer class="footer-nav">
+    <div>
+      <strong>Geração Alpha LP – 6º Ano (SM Educação)</strong> • Lilian, Lucas &amp; Claudio
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <span id="slideCounter" style="margin-right: 0.5rem; font-weight: 700; color: #e2e8f0;">Slide 1 / 9</span>
+      <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Anterior</button>
+      <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Próximo →</button>
+    </div>
+  </footer>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const pills = document.querySelectorAll('.speaker-pill');
+    const notesDrawer = document.getElementById('notesDrawer');
+    const notesContent = document.getElementById('notesContent');
+    const slideCounter = document.getElementById('slideCounter');
+    const progressFill = document.getElementById('progressFill');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    let currentSlide = 0;
+
+    function updateSlide() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+
+      const activeSlideEl = slides[currentSlide];
+      const speaker = activeSlideEl.getAttribute('data-speaker');
+      pills.forEach(p => p.classList.toggle('active', p.getAttribute('data-speaker') === speaker));
+
+      notesContent.innerHTML = activeSlideEl.getAttribute('data-notes') || '';
+      slideCounter.textContent = `Slide ${currentSlide + 1} / ${slides.length}`;
+      progressFill.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === slides.length - 1;
+    }
+
+    function changeSlide(dir) {
+      const target = currentSlide + dir;
+      if (target >= 0 && target < slides.length) {
+        currentSlide = target;
+        updateSlide();
+      }
+    }
+
+    function jumpToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlide = index;
+        updateSlide();
+      }
+    }
+
+    function toggleNotes() {
+      notesDrawer.classList.toggle('visible');
+      document.getElementById('btnNotes').classList.toggle('active-btn');
+    }
+
+    function previewUpload(input, imgId) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = document.getElementById(imgId);
+          img.src = e.target.result;
+          img.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    // Cronômetro de 20 minutos (Meta: 20:00 | Máx: 25:00)
+    let secondsElapsed = 0;
+    let timerInterval = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const speakerTimer = document.getElementById('speakerTimer');
+    const btnTimerToggle = document.getElementById('btnTimerToggle');
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      timerDisplay.textContent = formatTime(secondsElapsed);
+      timerDisplay.classList.remove('warning', 'danger');
+
+      if (secondsElapsed >= 1500) {
+        timerDisplay.classList.add('danger');
+        speakerTimer.textContent = '⚠ Limite de 25 min atingido!';
+      } else if (secondsElapsed >= 1200) {
+        timerDisplay.classList.add('warning');
+        speakerTimer.textContent = 'Meta 20 min concluída (restam até 5 min)';
+      } else if (secondsElapsed < 400) {
+        speakerTimer.textContent = 'Turno 1: Lilian (00:00–06:40)';
+      } else if (secondsElapsed < 800) {
+        speakerTimer.textContent = 'Turno 2: Lucas (06:40–13:20)';
+      } else {
+        speakerTimer.textContent = 'Turno 3: Claudio (13:20–20:00)';
+      }
+    }
+
+    function toggleTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btnTimerToggle.textContent = '▶ Retomar';
+      } else {
+        timerInterval = setInterval(() => {
+          secondsElapsed++;
+          updateTimerUI();
+        }, 1000);
+        btnTimerToggle.textContent = '⏸ Pausar';
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      secondsElapsed = 0;
+      btnTimerToggle.textContent = '▶ Iniciar';
+      speakerTimer.textContent = 'Meta: 20:00 (Máx 25:00)';
+      updateTimerUI();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        changeSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        changeSlide(-1);
+      } else if (e.key.toLowerCase() === 'n') {
+        toggleNotes();
+      }
+    });
+
+    updateSlide();
+  </script>
+</body>
+</html>
