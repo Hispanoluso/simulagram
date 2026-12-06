@@ -632,62 +632,43 @@
     .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
 
     /* ==========================================================================
-       AUTONOMOUS STUDENT IDENTIFICATION & SESSION MANAGER OVERLAY
+       PDF IDENTIFICATION MODAL (OPENED ONLY WHEN GENERATING PDF REPORT)
        ========================================================================== */
-    .auth-screen {
+    .pdf-modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #7f1d1d 100%);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1.25rem;
-      overflow-y: auto;
     }
 
-    .auth-screen.hidden { display: none !important; }
+    .pdf-modal-overlay.hidden { display: none !important; }
 
-    .auth-card {
+    .pdf-modal-card {
       background: #ffffff;
       width: 100%;
-      max-width: 560px;
+      max-width: 480px;
       border-radius: var(--radius-lg);
-      padding: 2.1rem 2rem;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      max-height: 92vh;
-      overflow-y: auto;
+      padding: 1.85rem 1.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
     }
 
-    .auth-logo {
-      width: 54px;
-      height: 54px;
-      background: linear-gradient(135deg, #b91c1c, #d97706);
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.4rem;
-      margin: 0 auto 0.85rem;
-      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
-    }
-
-    .auth-title {
+    .pdf-modal-title {
       font-family: var(--font-serif);
-      font-size: 1.45rem;
-      text-align: center;
+      font-size: 1.3rem;
       color: #0f172a;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.3rem;
     }
 
-    .auth-subtitle {
-      text-align: center;
-      font-size: 0.85rem;
+    .pdf-modal-subtitle {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.2rem;
     }
 
     .auth-name-grid {
@@ -729,25 +710,11 @@
       border-color: var(--primary);
     }
 
-    .auth-submit {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      background: linear-gradient(135deg, #b91c1c, #991b1b);
-      color: #fff;
-      border: none;
-      border-radius: var(--radius-sm);
-      font-size: 0.94rem;
-      font-weight: 800;
-      font-family: var(--font-sans);
-      cursor: pointer;
-      margin-top: 0.25rem;
-      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
-      transition: transform 0.15s, background 0.15s;
-    }
-
-    .auth-submit:hover {
-      background: linear-gradient(135deg, #991b1b, #7f1d1d);
-      transform: translateY(-1px);
+    .pdf-modal-actions {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: flex-end;
+      margin-top: 0.6rem;
     }
 
     .auth-error {
@@ -764,86 +731,7 @@
 
     .auth-error.show { display: block; }
 
-    .saved-profiles-box {
-      margin-top: 1.35rem;
-      padding-top: 1.15rem;
-      border-top: 1.5px dashed var(--border);
-    }
-
-    .saved-profiles-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 0.65rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .profile-card-item {
-      background: var(--bg-app);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.9rem;
-      margin-bottom: 0.55rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .profile-card-info strong {
-      font-size: 0.92rem;
-      color: #0f172a;
-      display: block;
-    }
-
-    .profile-card-info span {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .profile-card-actions {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-
-    .btn-mini-action {
-      font-size: 0.74rem;
-      padding: 0.32rem 0.65rem;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text-main);
-      font-weight: 700;
-      cursor: pointer;
-      font-family: var(--font-sans);
-      transition: all 0.15s;
-    }
-
-    .btn-mini-action.resume { background: var(--secondary-light); color: var(--secondary); border-color: var(--secondary-border); }
-    .btn-mini-action.resume:hover { background: var(--secondary); color: #fff; }
-    .btn-mini-action.fresh { background: var(--success-light); color: var(--success); border-color: var(--success-border); }
-    .btn-mini-action.fresh:hover { background: var(--success); color: #fff; }
-    .btn-mini-action.del { background: var(--primary-light); color: var(--primary); border-color: var(--primary-border); }
-    .btn-mini-action.del:hover { background: var(--primary); color: #fff; }
-
-    .auth-footer-status {
-      margin-top: 1.15rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    /* User Session Pill in Topbar */
+    /* Session Pill in Topbar */
     .user-session-bar {
       display: flex;
       align-items: center;
@@ -892,14 +780,6 @@
     }
 
     .btn-pdf-export:hover { background: #15803d; color: #fff; }
-
-    .btn-logout {
-      background: #fee2e2;
-      color: #991b1b;
-      border-color: #fecaca;
-    }
-
-    .btn-logout:hover { background: #b91c1c; color: #fff; }
 
     /* Session Panel & Granular Reset Grid */
     .session-kpi-grid {
@@ -977,7 +857,7 @@
 
     @media print {
       body { background: #ffffff !important; display: block !important; }
-      .auth-screen, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav, .ff-search-bar, .conj-controls, .prosody-input-row, .clitic-controls {
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav, .ff-search-bar, .conj-controls, .prosody-input-row, .clitic-controls {
         display: none !important;
       }
       body.printing-session-report .main-wrapper {
@@ -999,42 +879,31 @@
 <body>
 
   <!-- ==========================================================================
-       AUTONOMOUS STUDENT IDENTIFICATION & SESSION MANAGER OVERLAY
+       PDF IDENTIFICATION MODAL (ONLY TRIGGERED WHEN EXPORTING PDF REPORT)
        ========================================================================== -->
-  <div class="auth-screen" id="authScreen" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <div class="auth-card">
-      <div class="auth-logo">EÑ</div>
-      <h1 class="auth-title" id="authTitle">Elefante BR + Simulagram</h1>
-      <p class="auth-subtitle">Manual Autônomo de Gramática Espanhola • Identificação do Estudante</p>
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title" id="pdfModalTitle">📄 Identificação para o Relatório PDF</h2>
+      <p class="pdf-modal-subtitle">Informe seu <strong>Nome</strong> e <strong>Sobrenome</strong> para incluir no cabeçalho oficial do relatório juntamente com a data, hora de início e hora de finalização.</p>
 
-      <div class="auth-error" id="authErrorMsg"></div>
+      <div class="auth-error" id="pdfModalErrorMsg"></div>
 
-      <form id="studentEntryForm" onsubmit="handleStudentEntry(event)">
+      <form id="pdfIdentForm" onsubmit="confirmPdfIdentification(event)">
         <div class="auth-name-grid">
           <div class="auth-field">
-            <label for="stuFirstName">Nome (Obrigatório) *</label>
-            <input type="text" id="stuFirstName" required placeholder="Ex: Mariana" autocomplete="given-name" />
+            <label for="pdfFirstName">Nome (Obrigatório) *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ex: Antônio" autocomplete="given-name" />
           </div>
           <div class="auth-field">
-            <label for="stuLastName">Sobrenome (Obrigatório) *</label>
-            <input type="text" id="stuLastName" required placeholder="Ex: Oliveira" autocomplete="family-name" />
+            <label for="pdfLastName">Sobrenome (Obrigatório) *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ex: da Silva" autocomplete="family-name" />
           </div>
         </div>
-        <button type="submit" class="auth-submit">Iniciar / Continuar Sessão de Estudo →</button>
-      </form>
-
-      <div class="saved-profiles-box" id="savedProfilesBox">
-        <div class="saved-profiles-title">
-          <span>📂 Sessões Salvas Neste Computador</span>
-          <span id="savedProfilesCount">0 perfil(is)</span>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Gerar PDF Agora →</button>
         </div>
-        <div id="savedProfilesList"></div>
-      </div>
-
-      <div class="auth-footer-status">
-        <span>💻 100% Autônomo & Offline (HTML Único)</span>
-        <span>📄 Relatório PDF com Horário</span>
-      </div>
+      </form>
     </div>
   </div>
 
@@ -1125,16 +994,13 @@
           🖨️ Ficha
         </button>
         <div class="user-session-bar" id="userSessionBar">
-          <span id="loggedUserDisplay">🎓 Estudante</span>
-          <span class="timer-pill" id="sessionTimerDisplay" title="Tempo ativo nesta sessão">00:00</span>
-          <button type="button" class="topbar-action-btn btn-session-panel" onclick="openSessionManagerView()" title="Acompanhar sessão e limpar progresso por partes">
-            📋 Sessão & Limpar
+          <span>⏱️ Tempo ativo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay" title="Tempo ativo desde a abertura do manual">00:00</span>
+          <button type="button" class="topbar-action-btn btn-session-panel" onclick="openSessionManagerView()" title="Acompanhar progresso e limpar por partes">
+            📋 Progresso & Limpar
           </button>
-          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="finalizeAndExportSessionPDF()" title="Finalizar sessão e gerar relatório completo em PDF">
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()" title="Identificar-se e gerar relatório completo em PDF">
             📄 Gerar PDF
-          </button>
-          <button type="button" class="topbar-action-btn btn-logout" onclick="SessionManager.switchStudent()" title="Trocar de estudante ou iniciar nova sessão">
-            Trocar / Sair
           </button>
         </div>
       </div>
@@ -1147,9 +1013,9 @@
 
   <script>
     /* ==========================================================================
-       0. AUTONOMOUS OFFLINE STUDENT SESSION & PROFILE ENGINE (LOCALSTORAGE)
+       0. AUTONOMOUS LOCAL STUDY PROGRESS ENGINE (NO LOGIN / NO PASSWORDS)
        ========================================================================== */
-    const STORAGE_KEY_PROFILES = 'elefante_br_autonomous_profiles_v5';
+    const STORAGE_KEY_PROGRESS = 'elefante_br_autonomous_local_v6';
 
     function formatDateBR(isoStr) {
       if (!isoStr) return '—';
@@ -1174,293 +1040,98 @@
       return `${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
     }
 
-    const SessionManager = {
-      currentProfileId: null,
-      activeSessionStartIso: null,
-      activeSessionStartMs: null,
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      lastEndIso: null,
       timerInterval: null,
+      data: {
+        currentModuleId: 1,
+        visitedModules: [1],
+        completedModules: [],
+        quizCorrect: {},
+        quizHistory: []
+      },
 
-      getAllProfiles() {
+      load() {
         try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY_PROFILES) || '{}');
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || 'null');
+          if (saved && typeof saved === 'object') {
+            this.data = {
+              currentModuleId: saved.currentModuleId || 1,
+              visitedModules: Array.isArray(saved.visitedModules) ? saved.visitedModules : [1],
+              completedModules: Array.isArray(saved.completedModules) ? saved.completedModules : [],
+              quizCorrect: saved.quizCorrect && typeof saved.quizCorrect === 'object' ? saved.quizCorrect : {},
+              quizHistory: Array.isArray(saved.quizHistory) ? saved.quizHistory : []
+            };
+          }
         } catch (e) {
-          return {};
+          // Fallback to clean state
         }
       },
 
-      saveAllProfiles(map) {
-        localStorage.setItem(STORAGE_KEY_PROFILES, JSON.stringify(map));
-      },
-
-      makeProfileId(firstName, lastName) {
-        const clean = `${firstName.trim()} ${lastName.trim()}`
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-z0-9]+/g, '_');
-        return clean;
-      },
-
-      getCurrentProfile() {
-        if (!this.currentProfileId) return null;
-        const all = this.getAllProfiles();
-        return all[this.currentProfileId] || null;
-      },
-
-      updateCurrentProfile(mutatorFn) {
-        if (!this.currentProfileId) return;
-        const all = this.getAllProfiles();
-        const prof = all[this.currentProfileId];
-        if (!prof) return;
-        mutatorFn(prof);
-        prof.ultimaAtualizacao = new Date().toISOString();
-        all[this.currentProfileId] = prof;
-        this.saveAllProfiles(all);
+      save() {
+        try {
+          localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(this.data));
+        } catch (e) {
+          // Ignore storage quota errors
+        }
       },
 
       init() {
-        this.renderSavedProfilesList();
-        const activeId = sessionStorage.getItem('elefante_active_profile_id');
-        const all = this.getAllProfiles();
-        if (activeId && all[activeId]) {
-          this.startOrResumeProfile(all[activeId].firstName, all[activeId].lastName, 'resume');
-        } else {
-          document.getElementById('authScreen').classList.remove('hidden');
-        }
-      },
-
-      renderSavedProfilesList() {
-        const listEl = document.getElementById('savedProfilesList');
-        const countEl = document.getElementById('savedProfilesCount');
-        if (!listEl) return;
-
-        const all = this.getAllProfiles();
-        const profiles = Object.values(all).sort((a, b) =>
-          new Date(b.ultimaAtualizacao || b.criadoEm) - new Date(a.ultimaAtualizacao || a.criadoEm)
-        );
-
-        if (countEl) countEl.textContent = `${profiles.length} perfil(is)`;
-
-        if (profiles.length === 0) {
-          listEl.innerHTML = `<p style="font-size:0.81rem; color:var(--text-muted); margin:0;">Nenhuma sessão anterior encontrada neste computador. Preencha seu <strong>Nome</strong> e <strong>Sobrenome</strong> acima para começar.</p>`;
-          return;
-        }
-
-        listEl.innerHTML = profiles.map(p => {
-          const compCount = (p.completedModules || []).length;
-          const correctCount = Object.keys(p.quizCorrect || {}).length;
-          const totalAttempts = (p.quizHistory || []).length;
-          const lastDate = formatDateBR(p.ultimaAtualizacao || p.criadoEm);
-          const lastTime = formatTimeBR(p.ultimaAtualizacao || p.criadoEm);
-
-          return `
-            <div class="profile-card-item">
-              <div class="profile-card-info">
-                <strong>🎓 ${p.fullName}</strong>
-                <span>Último acesso: ${lastDate} às ${lastTime} • ${compCount}/26 módulos • ${correctCount} acertos (${totalAttempts} resp.)</span>
-              </div>
-              <div class="profile-card-actions">
-                <button type="button" class="btn-mini-action resume" onclick="resumeSavedProfile('${p.id}')" title="Continuar de onde parou">
-                  ▶ Continuar
-                </button>
-                <button type="button" class="btn-mini-action fresh" onclick="startFreshForProfile('${p.id}')" title="Iniciar nova sessão zerando progresso anterior">
-                  ↺ Nova Sessão
-                </button>
-                <button type="button" class="btn-mini-action del" onclick="deleteSavedProfile('${p.id}')" title="Excluir este perfil do computador">
-                  🗑️
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      },
-
-      startOrResumeProfile(firstName, lastName, mode = 'resume') {
-        const fName = firstName.trim();
-        const lName = lastName.trim();
-        if (!fName || !lName) {
-          throw new Error('Por favor, informe obrigatoriamente seu Nome e seu Sobrenome.');
-        }
-
-        const id = this.makeProfileId(fName, lName);
-        const all = this.getAllProfiles();
+        this.load();
         const nowIso = new Date().toISOString();
+        this.sessionStartIso = nowIso;
+        this.sessionStartMs = Date.now();
 
-        if (!all[id] || mode === 'fresh') {
-          all[id] = {
-            id,
-            firstName: fName,
-            lastName: lName,
-            fullName: `${fName} ${lName}`,
-            criadoEm: all[id]?.criadoEm || nowIso,
-            ultimaAtualizacao: nowIso,
-            totalSecondsAccumulated: 0,
-            currentModuleId: 1,
-            visitedModules: [1],
-            completedModules: [],
-            quizCorrect: {},
-            quizHistory: [],
-            sessionsLog: all[id]?.sessionsLog || []
-          };
-        } else {
-          // Update casing of name if re-entered
-          all[id].firstName = fName;
-          all[id].lastName = lName;
-          all[id].fullName = `${fName} ${lName}`;
-          all[id].ultimaAtualizacao = nowIso;
-        }
-
-        // Register this session start timestamp
-        this.currentProfileId = id;
-        this.activeSessionStartIso = nowIso;
-        this.activeSessionStartMs = Date.now();
-
-        all[id].sessionsLog.unshift({
-          sessionId: `sess_${this.activeSessionStartMs}`,
-          data: formatDateBR(nowIso),
-          inicioIso: nowIso,
-          fimIso: null,
-          duracaoSegundos: 0
-        });
-
-        this.saveAllProfiles(all);
-        sessionStorage.setItem('elefante_active_profile_id', id);
-
-        // Sync global State object
-        State.loadFromProfile(all[id]);
-
-        // Update UI
-        document.getElementById('authScreen').classList.add('hidden');
-        document.getElementById('loggedUserDisplay').textContent = `🎓 ${all[id].fullName}`;
+        State.currentId = this.data.currentModuleId || 1;
+        State.completed = [...this.data.completedModules];
+        State.quizCorrect = { ...this.data.quizCorrect };
 
         renderSidebar();
         renderModule(State.currentId);
 
-        // Start live session timer
         if (this.timerInterval) clearInterval(this.timerInterval);
         this.timerInterval = setInterval(() => {
-          const elapsedSec = Math.floor((Date.now() - this.activeSessionStartMs) / 1000);
+          const elapsedSec = Math.floor((Date.now() - this.sessionStartMs) / 1000);
           const mins = String(Math.floor(elapsedSec / 60)).padStart(2, '0');
           const secs = String(elapsedSec % 60).padStart(2, '0');
           const timerEl = document.getElementById('sessionTimerDisplay');
           if (timerEl) timerEl.textContent = `${mins}:${secs}`;
-
-          // Persist heartbeat every 15 seconds
-          if (elapsedSec > 0 && elapsedSec % 15 === 0) {
-            this.checkpointCurrentSession();
-          }
         }, 1000);
       },
 
-      checkpointCurrentSession(finalize = false) {
-        if (!this.currentProfileId || !this.activeSessionStartMs) return;
-        const nowIso = new Date().toISOString();
-        const elapsedSec = Math.max(1, Math.floor((Date.now() - this.activeSessionStartMs) / 1000));
-
-        this.updateCurrentProfile(prof => {
-          if (prof.sessionsLog && prof.sessionsLog.length > 0) {
-            const currentLog = prof.sessionsLog[0];
-            const prevSec = currentLog.duracaoSegundos || 0;
-            prof.totalSecondsAccumulated = (prof.totalSecondsAccumulated || 0) + (elapsedSec - prevSec);
-            currentLog.duracaoSegundos = elapsedSec;
-            if (finalize) {
-              currentLog.fimIso = nowIso;
-            }
-          }
-        });
-        return nowIso;
-      },
-
       recordModuleVisit(modId) {
-        this.updateCurrentProfile(prof => {
-          prof.currentModuleId = modId;
-          if (!prof.visitedModules) prof.visitedModules = [];
-          if (!prof.visitedModules.includes(modId)) {
-            prof.visitedModules.push(modId);
-          }
-        });
+        this.data.currentModuleId = modId;
+        if (!this.data.visitedModules.includes(modId)) {
+          this.data.visitedModules.push(modId);
+        }
+        this.save();
       },
 
       recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, explanation) {
-        this.updateCurrentProfile(prof => {
-          if (!prof.quizCorrect) prof.quizCorrect = {};
-          if (!prof.quizHistory) prof.quizHistory = [];
-
-          const key = `${modId}-${qIdx}`;
-          if (isCorrect) {
-            prof.quizCorrect[key] = true;
-          }
-
-          // Replace previous attempt on the same question or append
-          const existingIdx = prof.quizHistory.findIndex(h => h.key === key);
-          const entry = {
-            key,
-            modId,
-            modTitle,
-            qIdx,
-            qText,
-            chosenOpt,
-            correctOpt,
-            isCorrect,
-            explanation,
-            timestamp: new Date().toISOString()
-          };
-          if (existingIdx >= 0) prof.quizHistory[existingIdx] = entry;
-          else prof.quizHistory.push(entry);
-        });
-      },
-
-      switchStudent() {
-        this.checkpointCurrentSession(true);
-        if (this.timerInterval) clearInterval(this.timerInterval);
-        sessionStorage.removeItem('elefante_active_profile_id');
-        this.currentProfileId = null;
-        this.renderSavedProfilesList();
-        document.getElementById('authErrorMsg').classList.remove('show');
-        document.getElementById('authScreen').classList.remove('hidden');
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) {
+          this.data.quizCorrect[key] = true;
+        }
+        const existingIdx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = {
+          key,
+          modId,
+          modTitle,
+          qIdx,
+          qText,
+          chosenOpt,
+          correctOpt,
+          isCorrect,
+          explanation,
+          timestamp: new Date().toISOString()
+        };
+        if (existingIdx >= 0) this.data.quizHistory[existingIdx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
       }
     };
-
-    function handleStudentEntry(e) {
-      e.preventDefault();
-      const errBox = document.getElementById('authErrorMsg');
-      errBox.classList.remove('show');
-      try {
-        const fName = document.getElementById('stuFirstName').value;
-        const lName = document.getElementById('stuLastName').value;
-        SessionManager.startOrResumeProfile(fName, lName, 'resume');
-      } catch (err) {
-        errBox.textContent = `⚠️ ${err.message}`;
-        errBox.classList.add('show');
-      }
-    }
-
-    function resumeSavedProfile(profileId) {
-      const all = SessionManager.getAllProfiles();
-      const prof = all[profileId];
-      if (!prof) return;
-      SessionManager.startOrResumeProfile(prof.firstName, prof.lastName, 'resume');
-    }
-
-    function startFreshForProfile(profileId) {
-      const all = SessionManager.getAllProfiles();
-      const prof = all[profileId];
-      if (!prof) return;
-      if (!confirm(`Iniciar uma NOVA SESSÃO para ${prof.fullName}? Isso zerará os módulos concluídos e respostas anteriores deste perfil para um novo ciclo de estudos.`)) {
-        return;
-      }
-      SessionManager.startOrResumeProfile(prof.firstName, prof.lastName, 'fresh');
-    }
-
-    function deleteSavedProfile(profileId) {
-      const all = SessionManager.getAllProfiles();
-      const prof = all[profileId];
-      if (!prof) return;
-      if (!confirm(`Excluir permanentemente o histórico local de "${prof.fullName}" deste computador?`)) return;
-      delete all[profileId];
-      SessionManager.saveAllProfiles(all);
-      SessionManager.renderSavedProfilesList();
-    }
 
     /* ==========================================================================
        1. NATIVE SPANISH SPEECH ENGINE (Web Speech API - Multi-Dialect)
@@ -4062,18 +3733,11 @@
       quizCorrect: {},
       searchQuery: '',
 
-      loadFromProfile(prof) {
-        this.currentId = prof.currentModuleId || 1;
-        this.completed = [...(prof.completedModules || [])];
-        this.quizCorrect = { ...(prof.quizCorrect || {}) };
-      },
-
       save() {
-        SessionManager.updateCurrentProfile(prof => {
-          prof.currentModuleId = this.currentId;
-          prof.completedModules = [...this.completed];
-          prof.quizCorrect = { ...this.quizCorrect };
-        });
+        StudyTracker.data.currentModuleId = this.currentId;
+        StudyTracker.data.completedModules = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
       },
 
       toggleComplete(id) {
@@ -4100,10 +3764,9 @@
       clearQuizzesOnly() {
         if (!confirm('Limpar APENAS as respostas e acertos dos exercícios/simulados (mantendo os módulos marcados como concluídos)?')) return;
         this.quizCorrect = {};
-        SessionManager.updateCurrentProfile(prof => {
-          prof.quizCorrect = {};
-          prof.quizHistory = [];
-        });
+        StudyTracker.data.quizCorrect = {};
+        StudyTracker.data.quizHistory = [];
+        StudyTracker.save();
         renderSidebar();
         openSessionManagerView();
       },
@@ -4111,10 +3774,9 @@
       clearCompletedModulesOnly() {
         if (!confirm('Limpar APENAS a marcação de módulos concluídos e visitados (mantendo seus acertos nos quizzes)?')) return;
         this.completed = [];
-        SessionManager.updateCurrentProfile(prof => {
-          prof.completedModules = [];
-          prof.visitedModules = [this.currentId];
-        });
+        StudyTracker.data.completedModules = [];
+        StudyTracker.data.visitedModules = [this.currentId];
+        StudyTracker.save();
         renderSidebar();
         openSessionManagerView();
       },
@@ -4132,12 +3794,11 @@
           if (modIdsInAxis.includes(mId)) delete this.quizCorrect[k];
         });
 
-        SessionManager.updateCurrentProfile(prof => {
-          prof.completedModules = [...this.completed];
-          prof.quizCorrect = { ...this.quizCorrect };
-          prof.visitedModules = (prof.visitedModules || []).filter(id => !modIdsInAxis.includes(id));
-          prof.quizHistory = (prof.quizHistory || []).filter(h => !modIdsInAxis.includes(h.modId));
-        });
+        StudyTracker.data.completedModules = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.data.visitedModules = StudyTracker.data.visitedModules.filter(id => !modIdsInAxis.includes(id));
+        StudyTracker.data.quizHistory = StudyTracker.data.quizHistory.filter(h => !modIdsInAxis.includes(h.modId));
+        StudyTracker.save();
 
         renderSidebar();
         openSessionManagerView();
@@ -4154,39 +3815,32 @@
           if (Number(k.split('-')[0]) === mId) delete this.quizCorrect[k];
         });
 
-        SessionManager.updateCurrentProfile(prof => {
-          prof.completedModules = [...this.completed];
-          prof.quizCorrect = { ...this.quizCorrect };
-          prof.visitedModules = (prof.visitedModules || []).filter(id => id !== mId);
-          prof.quizHistory = (prof.quizHistory || []).filter(h => h.modId !== mId);
-        });
+        StudyTracker.data.completedModules = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.data.visitedModules = StudyTracker.data.visitedModules.filter(id => id !== mId);
+        StudyTracker.data.quizHistory = StudyTracker.data.quizHistory.filter(h => h.modId !== mId);
+        StudyTracker.save();
 
         renderSidebar();
         openSessionManagerView();
       },
 
       resetAllSessionData() {
-        if (!confirm('ATENÇÃO: Deseja LIMPAR TUDO (todos os módulos estudados, acertos, histórico de questões e cronômetro) da sua sessão atual?')) return;
+        if (!confirm('ATENÇÃO: Deseja LIMPAR TUDO (todos os módulos estudados, acertos, histórico de questões e cronômetro)?')) return;
         this.completed = [];
         this.quizCorrect = {};
         this.currentId = 1;
-        SessionManager.activeSessionStartIso = new Date().toISOString();
-        SessionManager.activeSessionStartMs = Date.now();
-        SessionManager.updateCurrentProfile(prof => {
-          prof.currentModuleId = 1;
-          prof.visitedModules = [1];
-          prof.completedModules = [];
-          prof.quizCorrect = {};
-          prof.quizHistory = [];
-          prof.totalSecondsAccumulated = 0;
-          prof.sessionsLog = [{
-            sessionId: `sess_${SessionManager.activeSessionStartMs}`,
-            data: formatDateBR(SessionManager.activeSessionStartIso),
-            inicioIso: SessionManager.activeSessionStartIso,
-            fimIso: null,
-            duracaoSegundos: 0
-          }];
-        });
+        StudyTracker.sessionStartIso = new Date().toISOString();
+        StudyTracker.sessionStartMs = Date.now();
+        StudyTracker.lastEndIso = null;
+        StudyTracker.data = {
+          currentModuleId: 1,
+          visitedModules: [1],
+          completedModules: [],
+          quizCorrect: {},
+          quizHistory: []
+        };
+        StudyTracker.save();
         renderSidebar();
         openSessionManagerView();
       }
@@ -4262,7 +3916,7 @@
       State.simuladoMode = false;
       State.sessionViewMode = false;
       State.currentId = id;
-      SessionManager.recordModuleVisit(id);
+      StudyTracker.recordModuleVisit(id);
       window.speechSynthesis && window.speechSynthesis.cancel();
       renderSidebar();
       renderModule(id);
@@ -4424,7 +4078,7 @@
 
       const isCorrect = chosenIdx === qData.ans;
       State.recordQuiz(qData.modId, qData.qIdx, isCorrect);
-      SessionManager.recordQuizAttempt(
+      StudyTracker.recordQuizAttempt(
         qData.modId,
         qData.modTitle,
         qData.qIdx,
@@ -4453,7 +4107,7 @@
 
       const isCorrect = chosenIdx === qData.ans;
       State.recordQuiz(modId, qIdx, isCorrect);
-      SessionManager.recordQuizAttempt(
+      StudyTracker.recordQuizAttempt(
         modId,
         mod.title,
         qIdx,
@@ -4468,45 +4122,36 @@
     }
 
     /* ==========================================================================
-       8. STUDENT SESSION DASHBOARD, GRANULAR RESET & COMPLETE PDF REPORT ENGINE
+       8. STUDY DASHBOARD, GRANULAR RESET & ON-DEMAND PDF IDENTIFICATION ENGINE
        ========================================================================== */
     function openSessionManagerView() {
       State.sessionViewMode = true;
       State.simuladoMode = false;
-      SessionManager.checkpointCurrentSession(false);
       renderSidebar();
       closeMobileSidebar();
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      const prof = SessionManager.getCurrentProfile();
-      if (!prof) return;
+      breadcrumbEl.textContent = `Progresso de Estudo & Relatório PDF`;
 
-      breadcrumbEl.textContent = `Minha Sessão • ${prof.fullName}`;
-
-      const startDate = formatDateBR(SessionManager.activeSessionStartIso);
-      const startTime = formatTimeBR(SessionManager.activeSessionStartIso);
+      const startDate = formatDateBR(StudyTracker.sessionStartIso);
+      const startTime = formatTimeBR(StudyTracker.sessionStartIso);
       const nowTime = formatTimeBR(new Date().toISOString());
-      const elapsedSec = Math.max(1, Math.floor((Date.now() - SessionManager.activeSessionStartMs) / 1000));
-      const history = prof.quizHistory || [];
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000));
+      const history = StudyTracker.data.quizHistory || [];
       const correctCount = history.filter(h => h.isCorrect).length;
-      const wrongCount = history.filter(h => !h.isCorrect).length;
       const pct = history.length > 0 ? Math.round((correctCount / history.length) * 100) : 0;
 
       contentEl.innerHTML = `
         <article>
           <header class="module-header">
-            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Acompanhamento Individual</span>
-            <h2 class="module-title">Minha Sessão de Estudo — ${prof.fullName}</h2>
-            <p class="module-lead">Acompanhe seu tempo ativo, revise questões respondidas, limpe seu progresso por partes ou gere seu relatório completo em PDF para enviar ao professor.</p>
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Acompanhamento Autônomo</span>
+            <h2 class="module-title">Progresso de Estudo & Relatório em PDF</h2>
+            <p class="module-lead">Acompanhe seu tempo ativo, revise questões respondidas, limpe seu progresso por partes ou gere seu relatório completo em PDF.</p>
           </header>
 
           <div class="session-kpi-grid">
             <div class="session-kpi">
-              <div class="session-kpi-label">Estudante Identificado</div>
-              <div class="session-kpi-value" style="font-size:1.05rem;">${prof.fullName}</div>
-            </div>
-            <div class="session-kpi">
-              <div class="session-kpi-label">Data & Início da Sessão</div>
+              <div class="session-kpi-label">Data & Início</div>
               <div class="session-kpi-value" style="font-size:1.02rem;">${startDate} • ${startTime}</div>
             </div>
             <div class="session-kpi">
@@ -4515,7 +4160,7 @@
             </div>
             <div class="session-kpi">
               <div class="session-kpi-label">Módulos Concluídos</div>
-              <div class="session-kpi-value">${(prof.completedModules || []).length} / 26</div>
+              <div class="session-kpi-value">${StudyTracker.data.completedModules.length} / 26</div>
             </div>
             <div class="session-kpi">
               <div class="session-kpi-label">Aproveitamento Quiz</div>
@@ -4524,11 +4169,11 @@
           </div>
 
           <section class="section-card" style="border-color:var(--success-border); background:linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);">
-            <h3>📄 Gerar Relatório Oficial da Sessão em PDF</h3>
-            <p>Ao clicar no botão abaixo, o sistema registrará automaticamente a <strong>hora exata de finalização</strong> e abrirá a janela de impressão/PDF contendo seu <strong>Nome e Sobrenome</strong>, <strong>Data</strong>, <strong>Hora de Início</strong>, <strong>Hora de Finalização</strong>, progresso nos 6 eixos e detalhamento de todas as questões respondidas.</p>
+            <h3>📄 Gerar Relatório Oficial em PDF</h3>
+            <p>Ao clicar no botão abaixo, você informará seu <strong>Nome e Sobrenome</strong>, e o sistema carimbará automaticamente a <strong>hora exata de finalização</strong> para gerar o PDF completo com seu desempenho.</p>
             <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
-              <button type="button" class="btn-nav btn-complete" onclick="finalizeAndExportSessionPDF()">
-                📄 Finalizar Sessão e Gerar PDF Completo
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">
+                📄 Identificar-se e Gerar PDF Completo
               </button>
               <button type="button" class="btn-nav" onclick="selectModule(State.currentId)">
                 ← Continuar Estudando (Módulo ${State.currentId})
@@ -4538,7 +4183,7 @@
 
           <section class="section-card">
             <h3>🧹 Limpar Progresso (Por Partes ou Tudo)</h3>
-            <p>Escolha exatamente o que deseja limpar na sua sessão atual sem perder seu cadastro:</p>
+            <p>Escolha exatamente o que deseja limpar neste computador:</p>
             <div class="granular-reset-grid">
               <div class="reset-option-card">
                 <div>
@@ -4580,15 +4225,15 @@
             </div>
 
             <div style="margin-top:1rem; padding-top:0.9rem; border-top:1px dashed var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-              <span style="font-size:0.82rem; color:var(--text-muted);">Deseja recomeçar toda a sessão do zero?</span>
+              <span style="font-size:0.82rem; color:var(--text-muted);">Deseja recomeçar todo o manual do zero?</span>
               <button type="button" class="btn-nav" style="background:var(--primary-light); color:var(--primary); border-color:var(--primary-border);" onclick="State.resetAllSessionData()">
-                🗑️ Limpar Tudo da Sessão Atual
+                🗑️ Limpar Tudo
               </button>
             </div>
           </section>
 
           <section class="section-card">
-            <h3>📝 Histórico de Questões Respondidas Nesta Sessão (${history.length})</h3>
+            <h3>📝 Histórico de Questões Respondidas (${history.length})</h3>
             ${history.length === 0 ? `<p style="color:var(--text-muted);">Nenhuma questão respondida ainda. Acesse qualquer módulo ou o Simulado Geral para praticar.</p>` : `
               <div class="table-wrapper">
                 <table>
@@ -4628,18 +4273,52 @@
       window.print();
     }
 
-    function finalizeAndExportSessionPDF() {
-      const prof = SessionManager.getCurrentProfile();
-      if (!prof) return;
+    function requestPdfReportGeneration() {
+      const modal = document.getElementById('pdfIdentModal');
+      const errBox = document.getElementById('pdfModalErrorMsg');
+      const fInp = document.getElementById('pdfFirstName');
+      const lInp = document.getElementById('pdfLastName');
+      if (errBox) errBox.classList.remove('show');
+      if (fInp) fInp.value = '';
+      if (lInp) lInp.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        setTimeout(() => fInp && fInp.focus(), 50);
+      }
+    }
 
-      // Stamp exact end time of session
-      const endIso = SessionManager.checkpointCurrentSession(true);
-      const startIso = SessionManager.activeSessionStartIso;
-      const elapsedSec = Math.max(1, Math.floor((Date.now() - SessionManager.activeSessionStartMs) / 1000));
+    function closePdfIdentModal() {
+      const modal = document.getElementById('pdfIdentModal');
+      if (modal) modal.classList.add('hidden');
+    }
 
-      const completedIds = prof.completedModules || [];
-      const visitedIds = prof.visitedModules || [];
-      const history = prof.quizHistory || [];
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('pdfModalErrorMsg');
+      const fName = (document.getElementById('pdfFirstName').value || '').trim();
+      const lName = (document.getElementById('pdfLastName').value || '').trim();
+
+      if (!fName || !lName) {
+        if (errBox) {
+          errBox.textContent = '⚠️ Por favor, preencha obrigatoriamente seu Nome e seu Sobrenome antes de gerar o PDF.';
+          errBox.classList.add('show');
+        }
+        return;
+      }
+
+      closePdfIdentModal();
+      generateSessionPDFWithStudent(`${fName} ${lName}`);
+    }
+
+    function generateSessionPDFWithStudent(studentFullName) {
+      const endIso = new Date().toISOString();
+      StudyTracker.lastEndIso = endIso;
+      const startIso = StudyTracker.sessionStartIso;
+      const elapsedSec = Math.max(1, Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000));
+
+      const completedIds = StudyTracker.data.completedModules || [];
+      const visitedIds = StudyTracker.data.visitedModules || [];
+      const history = StudyTracker.data.quizHistory || [];
       const correctCount = history.filter(h => h.isCorrect).length;
       const wrongCount = history.filter(h => !h.isCorrect).length;
       const pct = history.length > 0 ? Math.round((correctCount / history.length) * 100) : 0;
@@ -4678,7 +4357,7 @@
               <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #b91c1c; letter-spacing: 0.06em;">
                 Elefante BR + Simulagram • Relatório Individual de Estudo
               </div>
-              <h1 style="font-size: 22px; margin: 4px 0 0; color: #0f172a;">Comprovante de Sessão e Desempenho em Espanhol</h1>
+              <h1 style="font-size: 22px; margin: 4px 0 0; color: #0f172a;">Comprovante de Estudo e Desempenho em Espanhol</h1>
             </div>
             <div style="text-align: right; font-size: 11px; color: #475569;">
               Documento gerado localmente<br>Manual Autônomo (26 Módulos)
@@ -4689,12 +4368,12 @@
             <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
               <tr>
                 <td style="padding: 5px 8px; border: none;"><strong>Estudante (Nome e Sobrenome):</strong></td>
-                <td style="padding: 5px 8px; border: none; font-size: 15px; color: #b91c1c;"><strong>${prof.fullName}</strong></td>
-                <td style="padding: 5px 8px; border: none;"><strong>Data da Sessão:</strong></td>
+                <td style="padding: 5px 8px; border: none; font-size: 15px; color: #b91c1c;"><strong>${studentFullName}</strong></td>
+                <td style="padding: 5px 8px; border: none;"><strong>Data:</strong></td>
                 <td style="padding: 5px 8px; border: none;"><strong>${formatDateBR(startIso)}</strong></td>
               </tr>
               <tr>
-                <td style="padding: 5px 8px; border: none;"><strong>Hora de Início da Sessão:</strong></td>
+                <td style="padding: 5px 8px; border: none;"><strong>Hora de Início:</strong></td>
                 <td style="padding: 5px 8px; border: none;"><strong>${formatTimeBR(startIso)}</strong></td>
                 <td style="padding: 5px 8px; border: none;"><strong>Hora de Finalização:</strong></td>
                 <td style="padding: 5px 8px; border: none;"><strong>${formatTimeBR(endIso)}</strong></td>
@@ -4731,14 +4410,14 @@
               2. Módulos Estudados (${completedIds.length} concluídos / ${visitedIds.length} acessados)
             </h2>
             <p style="margin-bottom: 6px;"><strong>Módulos Concluídos:</strong><br>${completedTitles || 'Nenhum módulo marcado como concluído ainda.'}</p>
-            <p style="color: #475569;"><strong>Módulos Visitados na Sessão:</strong> ${visitedTitles || '—'}</p>
+            <p style="color: #475569;"><strong>Módulos Visitados:</strong> ${visitedTitles || '—'}</p>
           </div>
 
           <div class="report-block">
             <h2 style="font-size: 15px; color: #0f172a; border-left: 4px solid #15803d; padding-left: 8px; margin-bottom: 8px;">
               3. Detalhamento das Questões Respondidas (${history.length} total • ${correctCount} acertos • ${wrongCount} erros)
             </h2>
-            ${history.length === 0 ? `<p style="font-size: 12px; color: #475569;">Nenhuma questão foi respondida durante esta sessão.</p>` : `
+            ${history.length === 0 ? `<p style="font-size: 12px; color: #475569;">Nenhuma questão foi respondida durante este estudo.</p>` : `
               <table style="width: 100%; border-collapse: collapse; font-size: 11.5px;">
                 <thead>
                   <tr style="background: #f1f5f9;">
@@ -4768,11 +4447,6 @@
           </div>
         </div>
       `;
-
-      // Update on-screen session view if open so the student also sees the finalized timestamp
-      if (State.sessionViewMode) {
-        openSessionManagerView();
-      }
 
       document.body.classList.add('printing-session-report');
       setTimeout(() => {
@@ -4814,8 +4488,8 @@
     document.getElementById('menuToggle').addEventListener('click', openMobileSidebar);
     overlayEl.addEventListener('click', closeMobileSidebar);
 
-    // Initialize Autonomous Student Session Manager
-    SessionManager.init();
+    // Initialize Autonomous Manual Immediately
+    StudyTracker.init();
   </script>
 </body>
 </html>
