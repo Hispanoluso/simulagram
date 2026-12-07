@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clase Interactiva: Esos locos bajitos – Joan Manuel Serrat</title>
+<style>
+  :root {
+    --primary: #1e3a5f;
+    --secondary: #c85a32;
+    --accent: #2a7b88;
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --text: #222629;
+    --muted: #5c6670;
+    --ok: #237a4b;
+    --ok-bg: #e7f6ee;
+    --err: #b83232;
+    --err-bg: #fdeaea;
+    --border: #dcd8ce;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), #13263f);
+    color: #fff;
+    padding: 28px 20px 22px;
+    border-bottom: 4px solid var(--secondary);
+  }
+  .container {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    margin: 4px 0 6px;
+    font-size: 1.85rem;
+  }
+  header p {
+    margin: 0 0 14px;
+    color: #d9e2ec;
+    font-size: 0.98rem;
+  }
+  .song-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--secondary);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.92rem;
+    padding: 10px 16px;
+    border-radius: 7px;
+    transition: background 0.2s, transform 0.1s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .song-link-btn:hover {
+    background: #b14b26;
+    transform: translateY(-1px);
+  }
+  .inline-song-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--secondary);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 2px;
+  }
+  .inline-song-link:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  nav.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 22px 0 18px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--primary);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+  }
+  .tab-btn:hover {
+    border-color: var(--primary);
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  section.panel {
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  section.panel.active {
+    display: block;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    margin-top: 0;
+    color: var(--primary);
+    font-size: 1.3rem;
+    border-bottom: 2px solid #eeeae0;
+    padding-bottom: 8px;
+  }
+  .card h3 {
+    color: var(--secondary);
+    margin-bottom: 6px;
+    font-size: 1.08rem;
+  }
+  blockquote.verse-ref {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background: #f9f7f2;
+    border-left: 4px solid var(--secondary);
+    font-style: italic;
+    color: #333;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 16px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #eef2f6;
+    color: var(--primary);
+  }
+  .tag-es {
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .tag-pt {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .quiz-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+  }
+  .score-box {
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1rem;
+  }
+  .btn-action {
+    background: var(--secondary);
+    color: #fff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .btn-action.secondary {
+    background: var(--primary);
+  }
+  .btn-action.outline {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+  .q-meta {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .q-title {
+    font-weight: 700;
+    font-size: 1.03rem;
+    margin: 0 0 12px;
+    color: var(--text);
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .opt-label:hover {
+    background: #f8f9fa;
+    border-color: #b8c2cc;
+  }
+  .opt-label input {
+    margin-top: 4px;
+  }
+  .opt-label.correct {
+    background: var(--ok-bg);
+    border-color: var(--ok);
+    color: #144d2e;
+    font-weight: 600;
+  }
+  .opt-label.incorrect {
+    background: var(--err-bg);
+    border-color: var(--err);
+    color: #7c1d1d;
+  }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 13px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    display: none;
+  }
+  .feedback.show {
+    display: block;
+  }
+  .feedback.ok {
+    background: var(--ok-bg);
+    border-left: 4px solid var(--ok);
+    color: #144d2e;
+  }
+  .feedback.err {
+    background: var(--err-bg);
+    border-left: 4px solid var(--err);
+    color: #7c1d1d;
+  }
+  footer {
+    text-align: center;
+    padding: 26px 16px 40px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  footer a {
+    color: var(--primary);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <span class="badge">Español para Lusohablantes • Nivel B1–B2 • Canción y Pragmática</span>
+    <h1>"Esos locos bajitos" — Joan Manuel Serrat</h1>
+    <p>Análisis poético, léxico-cultural y gramática contrastiva Español–Portugués con cuestionario interactivo de 30 preguntas.</p>
+    <a class="song-link-btn" href="https://www.letras.mus.br/joan-manuel-serrat/512882/" target="_blank" rel="noopener noreferrer">
+      Abrir letra y audio de la canción en Letras.mus.br ↗
+    </a>
+  </div>
+</header>
+
+<main class="container">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="openTab('tab-aula', this)">1. Guía y Análisis de la Obra</button>
+    <button class="tab-btn" onclick="openTab('tab-contrastiva', this)">2. Léxico y Gramática Contrastiva</button>
+    <button class="tab-btn" onclick="openTab('tab-quiz', this)">3. Cuestionario Interactivo (30 Preguntas)</button>
+  </nav>
+
+  <section id="tab-aula" class="panel active">
+    <div class="card">
+      <h2>Contexto Artístico y Visión General</h2>
+      <p>Publicada en 1981 dentro del álbum <em>En tránsito</em>, <strong>"Esos locos bajitos"</strong> es una de las crónicas musicales más emblemáticas del cantautor catalán <strong>Joan Manuel Serrat</strong>. La canción retrata con ternura, humor y lúcida autocrítica el vínculo entre padres e hijos: desde el encantamiento inicial ante los primeros gestos hasta el conflicto inevitable entre el deseo adulto de controlar y la necesidad vital de que el niño crezca libre.</p>
+      <blockquote class="verse-ref">
+        “A menudo, los hijos se nos parecen / Así nos dan la primera satisfacción”<br>
+        <small>— Joan Manuel Serrat, <em>Esos locos bajitos</em> (1981)</small>
+      </blockquote>
+      <p><strong>Nota didáctica:</strong> Escucha la grabación de la canción con la letra oficial a la vista mientras analizas los cuatro movimientos poéticos que estructuran el texto.<br>
+      <a class="inline-song-link" href="https://www.letras.mus.br/joan-manuel-serrat/512882/" target="_blank" rel="noopener noreferrer">
+        Ver letra completa y escuchar en Letras.mus.br (https://www.letras.mus.br/joan-manuel-serrat/512882/) ↗
+      </a></p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Movimiento 1: El Espejo Narcisista y el Caos</h3>
+        <p>En los primeros versos, los adultos celebran el parecido físico y gestual de los hijos (<em>se nos parecen</em>), pero enseguida se enfrentan a la vitalidad indómita de la infancia: niños que exploran todo lo que los rodea (<em>echando mano</em>), ignoran horarios y costumbres sociales y despiertan en los padres el impulso de «domesticarlos» supuestamente «por su bien».</p>
+      </div>
+      <div class="card">
+        <h3>Movimiento 2: El Estribillo de la Prohibición</h3>
+        <p>El estribillo irrumpe rompiendo el lirismo melodioso con la voz cotidiana, impaciente e imperativa del adulto que repite fórmulas automáticas de censura: dejar de molestar con la pelota (<em>deja ya de joder con la pelota</em>) y una secuencia de tres negaciones impersonales sobre lo que no se dice, no se hace y no se toca.</p>
+      </div>
+      <div class="card">
+        <h3>Movimiento 3: La Herencia Invisible</h3>
+        <p>En la parte central, Serrat profundiza su crítica: los hijos cargan con el peso de las creencias, el idioma, los rencores y las expectativas de futuro de los padres. Engañados por la aparente elasticidad infantil (<em>nos parece que son de goma</em>), los adultos se empeñan en dirigir sus vidas sin vocación ni oficio, transmitiendo frustraciones junto con el alimento y las nanas.</p>
+      </div>
+      <div class="card">
+        <h3>Movimiento 4: La Aceptación de la Libertad</h3>
+        <p>Tras repetir el estribillo, la estrofa final cambia radicalmente el tono y el modo verbal. La voz poética reconoce la impotencia humana frente al paso del tiempo (<em>las agujas en el reloj</em>) y acepta que nada ni nadie puede impedir que los hijos sufran, decidan por sí mismos, se equivoquen, crezcan y, finalmente, se despidan.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Guía de Conversación en Clase (Debate Dirigido)</h2>
+      <ol>
+        <li><strong>La metáfora del título:</strong> ¿Por qué Serrat llama a los niños <em>«locos bajitos»</em>? ¿Qué rasgos positivos y desafiantes combina esta expresión?</li>
+        <li><strong>Narcisismo parental:</strong> En la primera estrofa, ¿por qué el parecido de los hijos produce a los padres «la primera satisfacción»?</li>
+        <li><strong>El discurso de la prohibición:</strong> Compara las órdenes del estribillo con las frases típicas que escuchabas en tu infancia en portugués. ¿Qué cambia en la prosodia y en el registro?</li>
+        <li><strong>El giro final:</strong> ¿Qué efecto emocional provoca cerrar la canción con la expresión <em>«nos digan adiós»</em>?</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tab-contrastiva" class="panel">
+    <div class="card">
+      <h2>Léxico, Modismos y Pragmática</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Expresión en el Texto</th>
+            <th>Equivalente en Portugués</th>
+            <th>Nota Contrastiva y Uso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="tag-es">A menudo</td>
+            <td class="tag-pt">Frequentemente / Muitas vezes</td>
+            <td>Locución adverbial de frecuencia. Atención: no significa <em>a miúdo</em> en el sentido de «pequeño», aunque compartan etimología.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Locos bajitos</td>
+            <td class="tag-pt">Louquinhos baixinhos / Pequenos malucos</td>
+            <td><em>Bajito</em> es el diminutivo afectivo de <em>bajo</em> (de poca estatura). En español, el sufijo <em>-ito</em> aporta una fuerte carga de ternura.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Menearse</td>
+            <td class="tag-pt">Mexer-se / Agitar-se</td>
+            <td>Verbo pronominal que indica movimiento ágil y constante, propio de la inquietud corporal de los niños.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Echar mano (a algo)</td>
+            <td class="tag-pt">Pôr a mão em / Pegar / Agarrar</td>
+            <td>Locución verbal muy habitual para expresar el acto de alcanzar, tomar o apoderarse de lo que está al alcance.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">De par en par</td>
+            <td class="tag-pt">De par em par / Totalmente abertos</td>
+            <td>Se aplica tanto a puertas y ventanas abiertas por completo como a los ojos muy abiertos por el asombro y la curiosidad.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Deja ya de joder con...</td>
+            <td class="tag-pt">Para logo de encher o saco / perturbar com...</td>
+            <td>En el español peninsular, <em>joder</em> en registro coloquial equivale a «molestar, fastidiar, dar la lata» (sin el sentido sexual primario que predomina en portugués), aunque sigue siendo coloquial malsonante.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Ser de goma</td>
+            <td class="tag-pt">Ser de borracha / Inquebrável</td>
+            <td>Metáfora de la creencia adulta de que los niños son elásticos, invulnerables y no absorben impactos emocionales.</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Leche templada</td>
+            <td class="tag-pt">Leite morno</td>
+            <td><strong>Falso amigo:</strong> <em>Templado</em> significa «tibio / morno» (ni frío ni caliente), no «temperado» con sal o especias (<em>condimentado / sazonado</em>).</td>
+          </tr>
+          <tr>
+            <td class="tag-es">Las agujas en el reloj</td>
+            <td class="tag-pt">Os ponteiros do relógio</td>
+            <td>En español, las piezas móviles que marcan las horas y los minutos se denominan <em>las agujas</em> o <em>las manecillas</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Aspectos Gramaticales Destacados</h2>
+      <div class="grid-2">
+        <div>
+          <h3>1. Pronombres Dobles y Valor Afectivo</h3>
+          <p>Observa la estructura <span class="tag-es">se nos parecen</span> (<em>parecem-se conosco / parecem com a gente</em>). El pronombre <em>nos</em> funciona como dativo de interés o implicación afectiva, muy frecuente en español para involucrar emocionalmente al hablante.</p>
+          <h3>2. Pasiva Refleja e Impersonalidad Normativa</h3>
+          <p>En el estribillo, la serie <span class="tag-es">eso no se dice / no se hace / no se toca</span> enuncia normas sociales impersonales. El demostrativo neutro <em>eso</em> retoma cualquier conducta reprobada por el adulto.</p>
+        </div>
+        <div>
+          <h3>3. Perífrasis Durativa: <em>Ir + Gerundio</em></h3>
+          <p>En <span class="tag-es">les vamos transmitiendo</span>, la perífrasis <em>ir + gerundio</em> expresa una acción gradual, acumulativa y progresiva a lo largo del tiempo.</p>
+          <h3>4. El Subjuntivo en la Estrofa Final</h3>
+          <p>La estructura <span class="tag-es">impedir que...</span> rige el <strong>Presente de Subjuntivo</strong> en las seis proposiciones subordinadas siguientes: <em>sufran, avancen, decidan, se equivoquen, crezcan, digan</em>. Esta cadena verbal plasma gramaticalmente un futuro abierto e incontrolable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-quiz" class="panel">
+    <div class="quiz-toolbar">
+      <div class="score-box" id="score-display">Respondidas: 0 / 30 • Puntuación: 0</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-action secondary" onclick="gradeAll()">Corregir Todo</button>
+        <button class="btn-action outline" onclick="resetQuiz()">Reiniciar Cuestionario</button>
+      </div>
+    </div>
+
+    <div id="quiz-container"></div>
+  </section>
+</main>
+
+<footer>
+  Material didáctico autónomo elaborado para la enseñanza de Español como Lengua Extranjera (ELE) • Basado en la obra de Joan Manuel Serrat (1981).<br>
+  Recurso de referencia: <a href="https://www.letras.mus.br/joan-manuel-serrat/512882/" target="_blank" rel="noopener noreferrer">https://www.letras.mus.br/joan-manuel-serrat/512882/</a>
+</footer>
+
+<script>
+const quizData = [
+  {
+    cat: "Comprensión y Tema",
+    q: "1. ¿Cuál es el conflicto central que plantea la letra de 'Esos locos bajitos'?",
+    opts: [
+      "Un litigio judicial entre padres divorciados por la custodia de sus hijos.",
+      "La tensión entre el afán adulto de controlar y moldear a los hijos y la inevitable autonomía de estos al crecer.",
+      "La nostalgia de un anciano que lamenta no haber formado una familia.",
+      "Una crítica directa al sistema educativo español del siglo XIX.",
+      "Las dificultades económicas de mantener una familia numerosa en la ciudad."
+    ],
+    ans: 1,
+    exp: "La canción contrapone el intento de los padres de dirigir la vida de sus hijos con la aceptación final de que nadie puede impedir que crezcan, se equivoquen y sigan su propio camino."
+  },
+  {
+    cat: "Interpretación Poética",
+    q: "2. En la primera estrofa, ¿por qué los hijos brindan a los padres 'la primera satisfacción'?",
+    opts: [
+      "Porque aprenden a leer y escribir a muy temprana edad.",
+      "Porque obedecen sin rechistar todas las normas del hogar.",
+      "Porque se parecen a ellos, alimentando el espejo afectivo y narcisista de los adultos.",
+      "Porque colaboran en las tareas domésticas desde pequeños.",
+      "Porque jamás lloran ni interrumpen el sueño nocturno."
+    ],
+    ans: 2,
+    exp: "Los versos 'A menudo, los hijos se nos parecen / Así nos dan la primera satisfacción' reflejan el orgullo inicial de los padres al reconocerse en sus hijos."
+  },
+  {
+    cat: "Léxico",
+    q: "3. ¿Qué significa la locución adverbial 'a menudo' al comienzo de la canción?",
+    opts: [
+      "Rara vez o casi nunca.",
+      "En voz muy baja y con sigilo.",
+      "Frecuentemente, muchas veces.",
+      "De forma apresurada y torpe.",
+      "En trozos muy pequeños."
+    ],
+    ans: 2,
+    exp: "'A menudo' es una locución adverbial de frecuencia que equivale a 'frecuentemente' o 'muchas veces' (en portugués: 'frequentemente')."
+  },
+  {
+    cat: "Léxico y Morfología",
+    q: "4. En la expresión 'esos locos bajitos', el sufijo '-ito' en 'bajitos' aporta principalmente un matiz:",
+    opts: [
+      "Despectivo y abiertamente hostil.",
+      "De tamaño descomunal y fuerza física.",
+      "Afectivo y cariñoso unido a la poca estatura de los niños.",
+      "De diagnóstico médico especializado.",
+      "De solemnidad jurídica."
+    ],
+    ans: 2,
+    exp: "En español, el diminutivo '-ito' en 'bajitos' transmite ternura y cercanía afectiva al referirse a los niños pequeños."
+  },
+  {
+    cat: "Locuciones y Modismos",
+    q: "5. ¿Cuál es el significado de la expresión 'echar mano a cuanto hay a su alrededor'?",
+    opts: [
+      "Ignorar por completo los objetos de la habitación.",
+      "Agarrar, tomar o tocar todo lo que está a su alcance.",
+      "Pedir ayuda económica a los vecinos.",
+      "Arrojar todos los juguetes a la basura.",
+      "Pintar las paredes con las manos."
+    ],
+    ans: 1,
+    exp: "'Echar mano a algo' significa tomar, agarrar o valerse de aquello que está cerca."
+  },
+  {
+    cat: "Locuciones y Modismos",
+    q: "6. La expresión 'con los ojos abiertos de par en par' describe a niños que observan el mundo:",
+    opts: [
+      "Con profundo sueño y apatía.",
+      "Con desconfianza y cinismo adulto.",
+      "Con total apertura, asombro y curiosidad sin filtros.",
+      "Con dificultades visuales para enfocar de cerca.",
+      "Con temor a salir de su dormitorio."
+    ],
+    ans: 2,
+    exp: "'De par en par' (como puertas completamente abiertas) enfatiza la mirada abierta y curiosa con la que los niños descubren la realidad."
+  },
+  {
+    cat: "Interpretación y Crítica",
+    q: "7. Al señalar que los hijos viven 'sin respeto al horario ni a las costumbres', Serrat destaca:",
+    opts: [
+      "La delincuencia juvenil en las grandes capitales.",
+      "La espontaneidad vital de la infancia, aún ajena a las convenciones sociales de los adultos.",
+      "La escasez de relojes en los hogares españoles de los años ochenta.",
+      "El desinterés infantil por la historia antigua.",
+      "La pereza de los padres para madrugar."
+    ],
+    ans: 1,
+    exp: "Los niños responden a su impulso exploratorio natural, al margen de los horarios y normas convencionales creados por los adultos."
+  },
+  {
+    cat: "Ironía y Pragmática",
+    q: "8. El empleo del verbo 'domesticar' aplicado a los niños en la segunda estrofa posee un tono:",
+    opts: [
+      "Estrictamente veterinario, sin vínculo con la crianza humana.",
+      "Irónico y autocrítico, al equiparar la educación rígida con el adiestramiento de animales.",
+      "De elogio hacia los métodos autoritarios de disciplina.",
+      "De absoluta indiferencia respecto al futuro de los hijos.",
+      "De exaltación de la vida rural."
+    ],
+    ans: 1,
+    exp: "Con 'por su bien, hay que domesticar', Serrat ironiza la coartada adulta ('por su bien') con la que se justifica reprimir la libertad infantil."
+  },
+  {
+    cat: "Léxico y Registro",
+    q: "9. En el estribillo peninsular 'Niño, deja ya de joder con la pelota', ¿cómo se interpreta adecuadamente 'joder' en ese contexto familiar?",
+    opts: [
+      "Deja ya de molestar, fastidiar o dar la lata con la pelota.",
+      "Empieza inmediatamente a entrenar fútbol profesional.",
+      "Repara la pelota que se ha pinchado.",
+      "Guarda la pelota con sumo cuidado.",
+      "Compra una pelota nueva para el vecino."
+    ],
+    ans: 0,
+    exp: "En el español de España, 'joder' se emplea coloquialmente con el sentido de 'molestar, fastidiar, dar la lata', a diferencia del sentido sexual primario del verbo en portugués."
+  },
+  {
+    cat: "Gramática Contrastiva",
+    q: "10. En los versos 'que eso no se dice / que eso no se hace / que eso no se toca', el pronombre 'se' expresa:",
+    opts: [
+      "Una acción reflexiva realizada únicamente por el padre.",
+      "Impersonalidad y norma social general ('no debe decirse/hacerse/tocarse').",
+      "Una acción recíproca entre dos objetos.",
+      "Un tiempo verbal futuro compuesto.",
+      "Posesión exclusiva del niño."
+    ],
+    ans: 1,
+    exp: "Es una construcción impersonal / pasiva refleja con 'se', característica para formular reglas y prohibiciones de carácter general."
+  },
+  {
+    cat: "Gramática Contrastiva",
+    q: "11. ¿Por qué se emplea el demostrativo 'eso' (y no 'ese' o 'esa') en 'que eso no se toca'?",
+    opts: [
+      "Porque 'eso' concuerda en femenino con 'pelota'.",
+      "Porque 'eso' es un pronombre demostrativo neutro que alude a una acción, conducta o cosa indeterminada.",
+      "Porque 'eso' es la forma plural de 'este'.",
+      "Porque se trata de una licencia agramatical del autor.",
+      "Porque 'eso' solo aparece en oraciones interrogativas."
+    ],
+    ans: 1,
+    exp: "Los demostrativos neutros del español ('esto, eso, aquello') son invariables y remiten a ideas, situaciones o realidades no nombradas."
+  },
+  {
+    cat: "Interpretación Poética",
+    q: "12. Cuando el texto afirma que los hijos 'cargan con nuestros dioses y nuestro idioma / nuestros rencores y nuestro porvenir', el autor sugiere que:",
+    opts: [
+      "Los niños transportan equipaje pesado durante las vacaciones.",
+      "Los hijos heredan involuntariamente la cultura, las creencias, los traumas y las expectativas de los padres.",
+      "Los hijos eligen libremente su religión antes de aprender a hablar.",
+      "Los padres carecen de influencia en la formación moral de sus hijos.",
+      "Los niños olvidan su lengua materna al llegar a la adolescencia."
+    ],
+    ans: 1,
+    exp: "La locución 'cargar con' simboliza el peso de la herencia cultural, afectiva e ideológica que los adultos depositan sobre sus hijos."
+  },
+  {
+    cat: "Léxico y Metáfora",
+    q: "13. ¿Qué sentido tiene la metáfora 'nos parece que son de goma'?",
+    opts: [
+      "Que a los niños les encanta mascar chicle todo el día.",
+      "Que los adultos suponen erróneamente que los niños son invulnerables y no sufren heridas emocionales.",
+      "Que todos los juguetes antiguos se fabricaban con caucho.",
+      "Que los niños no perciben el frío durante el invierno.",
+      "Que los hijos cambian de aspecto físico cada semana."
+    ],
+    ans: 1,
+    exp: "'Ser de goma' ilustra la ilusión adulta de que los niños absorben golpes y frustraciones sin verse afectados."
+  },
+  {
+    cat: "Léxico",
+    q: "14. En el verso 'y que les bastan nuestros cuentos para dormir', el verbo 'bastar' significa:",
+    opts: [
+      "Hacer falta por completo.",
+      "Ser suficiente.",
+      "Asustar profundamente.",
+      "Tener un precio muy elevado.",
+      "Prolongarse durante toda la noche."
+    ],
+    ans: 1,
+    exp: "'Bastar' significa 'ser suficiente': los adultos creen ingenuamente que los relatos infantiles bastan para calmar todas sus inquietudes."
+  },
+  {
+    cat: "Léxico y Régimen Preposicional",
+    q: "15. El verbo pronominal 'empeñarse en' ('Nos empeñamos en dirigir sus vidas') significa:",
+    opts: [
+      "Renunciar fácilmente a un propósito.",
+      "Obstinarse, insistir con terquedad o poner empeño en hacer algo.",
+      "Dejar objetos de valor en una casa de empeños.",
+      "Olvidar un compromiso adquirido.",
+      "Solicitar permiso con timidez."
+    ],
+    ans: 1,
+    exp: "'Empeñarse en + infinitivo' expresa obstinación e insistencia tenaz por controlar el destino de los hijos."
+  },
+  {
+    cat: "Interpretación y Crítica",
+    q: "16. La crítica contenida en 'sin saber el oficio y sin vocación' alude al hecho de que:",
+    opts: [
+      "Nadie cuenta con una formación infalible ni preparación previa para ejercer el arte de educar a otro ser humano.",
+      "Los padres de la canción se encuentran desempleados.",
+      "Los hijos rechazan continuar el oficio artesanal de sus padres.",
+      "La canción trata sobre docentes universitarios sin titulación.",
+      "Los padres prefieren trabajar fuera antes que atender el hogar."
+    ],
+    ans: 0,
+    exp: "Serrat subraya la paradoja de adultos que pretenden dirigir minuciosamente la vida ajena sin dominar siquiera el oficio de educar."
+  },
+  {
+    cat: "Gramática Contrastiva",
+    q: "17. En la secuencia 'Les vamos transmitiendo nuestras frustraciones', la perífrasis 'ir + gerundio' indica una acción:",
+    opts: [
+      "Puntual y ya concluida en un pasado lejano.",
+      "Gradual, acumulativa y continua a lo largo de la crianza.",
+      "Meramente hipotética, que nunca llega a realizarse.",
+      "Instantánea, de apenas un segundo de duración.",
+      "Rechazada por la norma culta del español."
+    ],
+    ans: 1,
+    exp: "La perífrasis 'ir + gerundio' presenta el proceso como progresivo y acumulativo en el tiempo."
+  },
+  {
+    cat: "Falsos Amigos",
+    q: "18. En el verso 'con la leche templada y en cada canción', el adjetivo 'templada' significa:",
+    opts: [
+      "Condimentada con sal y pimienta.",
+      "Helada, recién sacada del congelador.",
+      "Tibia o morna, a temperatura agradable.",
+      "Hirviendo a cien grados.",
+      "Cortada o en mal estado."
+    ],
+    ans: 2,
+    exp: "'Templado/a' es un falso amigo clásico para lusohablantes: significa 'tibio / morno' (mientras que 'temperado' se dice 'condimentado' o 'sazonado')."
+  },
+  {
+    cat: "Léxico",
+    q: "19. El sustantivo 'porvenir' ('nuestros rencores y nuestro porvenir') designa:",
+    opts: [
+      "El pasado remoto de la familia.",
+      "El futuro, el tiempo venidero y las expectativas proyectadas en él.",
+      "Un sentimiento de arrepentimiento.",
+      "El patrimonio inmobiliario heredado.",
+      "El parentesco lejano."
+    ],
+    ans: 1,
+    exp: "'El porvenir' equivale a 'el futuro' o 'el tiempo venidero' (en portugués: 'o porvir')."
+  },
+  {
+    cat: "Gramática y Semántica",
+    q: "20. En 'Nada ni nadie puede impedir que sufran', los indefinidos 'nada' y 'nadie' aluden respectivamente a:",
+    opts: [
+      "Ninguna cosa/circunstancia ni ninguna persona.",
+      "Ningún lugar ni ningún horario.",
+      "Ningún animal ni ninguna planta.",
+      "Ningún recuerdo pasado ni ningún proyecto.",
+      "Ninguna pregunta ni ninguna respuesta."
+    ],
+    ans: 0,
+    exp: "'Nada' se refiere a cosas o circunstancias impersonales y 'nadie' a personas ('nada ni nadie' = 'nada nem ninguém')."
+  },
+  {
+    cat: "Léxico",
+    q: "21. La imagen 'que las agujas avancen en el reloj' hace referencia:",
+    opts: [
+      "A la reparación mecánica de un reloj averiado.",
+      "Al paso inexorable del tiempo, marcado por las manecillas del reloj.",
+      "A la costura artesanal realizada durante la noche.",
+      "A la compra de un reloj de pulsera.",
+      "A la impuntualidad escolar de los niños."
+    ],
+    ans: 1,
+    exp: "En español, 'las agujas del reloj' son las manecillas o 'ponteiros'; su avance simboliza el transcurso imparable del tiempo."
+  },
+  {
+    cat: "Gramática Contrastiva",
+    q: "22. ¿Por qué los seis verbos subordinados de la estrofa final ('sufran, avancen, decidan, se equivoquen, crezcan, digan') están conjugados en Presente de Subjuntivo?",
+    opts: [
+      "Porque describen costumbres habituales del pasado.",
+      "Porque dependen del verbo de impedimento 'impedir que...', que exige subjuntivo al expresar falta de control del hablante.",
+      "Porque están en modo imperativo afirmativo.",
+      "Porque concuerdan con un sujeto en primera persona singular.",
+      "Porque el español carece de futuro de indicativo."
+    ],
+    ans: 1,
+    exp: "Los verbos de impedimento o influencia como 'impedir que' rigen subjuntivo en la oración subordinada."
+  },
+  {
+    cat: "Falsos Amigos y Léxico",
+    q: "23. El verbo pronominal 'equivocarse' en 'que decidan por ellos, que se equivoquen' significa:",
+    opts: [
+      "Acertar siempre en el primer intento.",
+      "Errar, cometer errores o desaciertos.",
+      "Olvidar el nombre de sus padres.",
+      "Discutir violentamente en público.",
+      "Mudarse de país sin previo aviso."
+    ],
+    ans: 1,
+    exp: "'Equivocarse' es el verbo habitual y cotidiano en español para 'errar' o 'cometer un error' (menos formal que 'equivocar-se' en portugués)."
+  },
+  {
+    cat: "Morfología Verbal",
+    q: "24. ¿Cuál es el infinitivo correspondiente a la forma verbal 'crezcan' ('que crezcan y que un día nos digan adiós')?",
+    opts: [
+      "Creer.",
+      "Crear.",
+      "Crecer.",
+      "Cruzar.",
+      "Coser."
+    ],
+    ans: 2,
+    exp: "'Crezcan' es la 3.ª persona del plural del Presente de Subjuntivo de 'crecer' (verbo con alternancia consonántica '-zc-' en 'crezco' y en todo el presente de subjuntivo)."
+  },
+  {
+    cat: "Morfología Verbal",
+    q: "25. La forma verbal 'digan' ('nos digan adiós') corresponde al verbo:",
+    opts: [
+      "Dar.",
+      "Decir.",
+      "Dejar.",
+      "Dirigir.",
+      "Dormir."
+    ],
+    ans: 1,
+    exp: "'Digan' es la 3.ª persona del plural del Presente de Subjuntivo del verbo irregular 'decir' (yo digo → diga, digas, diga, digamos, digáis, digan)."
+  },
+  {
+    cat: "Gramática Contrastiva",
+    q: "26. En el verso 'los hijos se nos parecen', el pronombre 'nos' desempeña la función de:",
+    opts: [
+      "Sujeto gramatical de la oración.",
+      "Dativo de interés o implicación afectiva ('parecem-se conosco').",
+      "Adverbio de negación.",
+      "Artículo definido masculino plural.",
+      "Preposición de lugar."
+    ],
+    ans: 1,
+    exp: "El pronombre 'nos' incorpora afectivamente a los padres en el parecido físico y gestual de sus hijos."
+  },
+  {
+    cat: "Léxico",
+    q: "27. En el verso 'esos que se menean con nuestros gestos', el verbo 'menearse' significa:",
+    opts: [
+      "Permanecer completamente inmóvil.",
+      "Moverse, agitarse o balancear el cuerpo con vivacidad.",
+      "Llorar en silencio.",
+      "Dormir profundamente.",
+      "Esconderse detrás de una puerta."
+    ],
+    ans: 1,
+    exp: "'Menearse' expresa movimiento inquieto y constante, retratando la energía corporal de los niños al imitar a los adultos."
+  },
+  {
+    cat: "Pragmática y Discurso",
+    q: "28. ¿Qué contraste estilístico existe entre el estribillo y el resto de las estrofas de la canción?",
+    opts: [
+      "El estribillo está cantado en inglés, mientras que las estrofas están en catalán.",
+      "Las estrofas desarrollan la reflexión lírica y autocrítica de los adultos, mientras que el estribillo reproduce el habla coloquial, brusca y repetitiva de la reprimenda cotidiana.",
+      "El estribillo trata exclusivamente de la vejez y las estrofas del deporte.",
+      "No existe cambio alguno de registro ni de tono entre el estribillo y las estrofas.",
+      "El estribillo reproduce textualmente un artículo del código civil."
+    ],
+    ans: 1,
+    exp: "Ese contraste dramatiza la distancia entre lo que los padres reflexionan poéticamente y las órdenes impacientes que profieren en la vida diaria."
+  },
+  {
+    cat: "Interpretación Final",
+    q: "29. El verso de cierre 'que crezcan y que un día nos digan adiós' sintetiza:",
+    opts: [
+      "La expulsión cruel de los hijos del hogar familiar.",
+      "El desenlace natural y agridulce de la crianza: educar para que el otro alcance su independencia y parta.",
+      "El fin de una amistad entre dos vecinos.",
+      "Una ruptura definitiva provocada por una discusión.",
+      "El deseo de los padres de viajar sin compañía."
+    ],
+    ans: 1,
+    exp: "El adiós final simboliza la emancipación lograda de los hijos: crecer implica inevitablemente despedirse de la tutela parental."
+  },
+  {
+    cat: "Ortografía y Fonética",
+    q: "30. Respecto a la palabra 'adiós' en el verso final, señala la afirmación correcta según las reglas de acentuación del español:",
+    opts: [
+      "Es una palabra grave (llana) terminada en vocal.",
+      "Es una palabra aguda terminada en '-s', por lo que lleva tilde sobre la vocal abierta 'o' del diptongo creciente 'ió'.",
+      "Es una palabra esdrújula.",
+      "No debería llevar tilde según la ortografía de la RAE.",
+      "Contiene un hiato entre las vocales 'i' y 'o'."
+    ],
+    ans: 1,
+    exp: "'A-diós' es aguda terminada en '-s'; en el diptongo 'ió' (vocal cerrada + vocal abierta), la tilde se coloca siempre sobre la vocal abierta 'o'."
+  }
+];
+
+function openTab(tabId, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  container.innerHTML = quizData.map((item, idx) => `
+    <div class="q-card" id="qcard-${idx}">
+      <div class="q-meta">${item.cat}</div>
+      <p class="q-title">${item.q}</p>
+      <div class="options-list">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="opt-label" id="lbl-${idx}-${oIdx}">
+            <input type="radio" name="q${idx}" value="${oIdx}" onchange="checkSingle(${idx}, ${oIdx})">
+            <span><strong>${letters[oIdx]})</strong> ${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${idx}"></div>
+    </div>
+  `).join('');
+}
+
+function checkSingle(qIdx, selectedIdx) {
+  const item = quizData[qIdx];
+  const fb = document.getElementById(`fb-${qIdx}`);
+  item.opts.forEach((_, oIdx) => {
+    const lbl = document.getElementById(`lbl-${qIdx}-${oIdx}`);
+    lbl.classList.remove('correct', 'incorrect');
+    if (oIdx === item.ans) {
+      lbl.classList.add('correct');
+    } else if (oIdx === selectedIdx && selectedIdx !== item.ans) {
+      lbl.classList.add('incorrect');
+    }
+  });
+  fb.classList.add('show');
+  if (selectedIdx === item.ans) {
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `<strong>¡Correcto!</strong> ${item.exp}`;
+  } else {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    fb.className = 'feedback show err';
+    fb.innerHTML = `<strong>Incorrecto.</strong> Respuesta correcta: <strong>${letters[item.ans]}</strong>. ${item.exp}`;
+  }
+  updateScore();
+}
+
+function updateScore() {
+  let answered = 0;
+  let correct = 0;
+  quizData.forEach((item, idx) => {
+    const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (checked) {
+      answered++;
+      if (parseInt(checked.value, 10) === item.ans) correct++;
+    }
+  });
+  document.getElementById('score-display').textContent =
+    `Respondidas: ${answered} / ${quizData.length} • Puntuación: ${correct}`;
+}
+
+function gradeAll() {
+  quizData.forEach((item, idx) => {
+    const checked = document.querySelector(`input[name="q${idx}"]:checked`);
+    if (checked) {
+      checkSingle(idx, parseInt(checked.value, 10));
+    } else {
+      const fb = document.getElementById(`fb-${idx}`);
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      document.getElementById(`lbl-${idx}-${item.ans}`).classList.add('correct');
+      fb.className = 'feedback show err';
+      fb.innerHTML = `<strong>Sin responder.</strong> Respuesta correcta: <strong>${letters[item.ans]}</strong>. ${item.exp}`;
+    }
+  });
+  updateScore();
+}
+
+function resetQuiz() {
+  renderQuiz();
+  updateScore();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
