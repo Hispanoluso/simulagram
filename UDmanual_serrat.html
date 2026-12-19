@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: La Obra de Joan Manuel Serrat (6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Mediterráneo, Marfim & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Mediterráneo */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Olivo */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 340px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.68;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       SIDEBAR NAVIGATION (6 EJES • 12 UNIDADES)
+       ========================================================================== */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #0369a1, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* ==========================================================================
+       MAIN CONTENT AREA & TOP CONTROL BAR
+       ========================================================================== */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    /* Article Container */
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    /* Sections & Cards */
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card p { margin-bottom: 0.9rem; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.4rem; }
+
+    /* Excerpt Blockquote (Versos representativos) */
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    /* Alert / Note Box */
+    .alert-note {
+      background: var(--accent-light);
+      border-left: 4px solid var(--accent);
+      border-top: 1px solid var(--accent-border);
+      border-right: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.1rem 1.25rem; margin: 1.2rem 0;
+    }
+
+    .alert-note-title {
+      font-weight: 800; color: #92400e; font-size: 0.86rem;
+      display: flex; align-items: center; gap: 0.45rem;
+      margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.03em;
+    }
+
+    .alert-note p, .alert-note ul { color: #78350f; font-size: 0.92rem; margin-bottom: 0; }
+
+    /* Tables */
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    th.col-pt { background: var(--secondary-light); color: var(--secondary); }
+
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    /* Audio Play Button */
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn.mini { padding: 0.1rem 0.38rem; font-size: 0.67rem; margin-left: 0.22rem; }
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    /* Interactive Quiz */
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    /* Footer Navigation */
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-session-panel { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">JMS</div>
+        <div class="brand-text">
+          <h1>Joan Manuel Serrat</h1>
+          <span>6 Ejes • 12 Unidades • Análisis y Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar canción, tema o poeta..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ 12 Unidades</button>
+        <span class="breadcrumb" id="breadcrumb">Eje 1 • Unidad 1 de 12</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-ES">España (es-ES)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+            <option value="es-AR">Río de la Plata (es-AR)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_serrat_local_v1';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 1;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-ES',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES SOBRE JOAN MANUEL SERRAT
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: El Mediterráneo y la Identidad Cultural" },
+      { id: 2, title: "Eje 2: Poética de lo Cotidiano y la Memoria Urbana" },
+      { id: 3, title: "Eje 3: Diálogo con la Poesía Ibérica y Latinoamericana" },
+      { id: 4, title: "Eje 4: Crónica Social, Oficio y Solidaridad" },
+      { id: 5, title: "Eje 5: Infancia, Tiempo y Ética del Aprendizaje" },
+      { id: 6, title: "Eje 6: Política, Libertad y Conciencia Histórica" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«Mediterráneo» (1971): Geografía Emocional y Pertenencia",
+        keywords: "mediterraneo 1971 mar identidad cataluña barcelona poesia",
+        lead: "Análisis integral del himno cumbre de Serrat: la construcción de la identidad a partir del paisaje marítimo, el ritmo de barcarola y el uso simbólico de la segunda persona.",
+        sections: [
+          {
+            title: "1.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Quizá porque mi niñez sigue jugando en tu playa,<br>
+                  y escondido tras las cañas duerme mi primer amor...<br>
+                  Qué le voy a hacer si yo nací en el Mediterráneo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Mediterráneo</em> (álbum homónimo, 1971) — Letra y música: J. M. Serrat</span>
+                  ${audioBtn('Quizá porque mi niñez sigue jugando en tu playa, y escondido tras las cañas duerme mi primer amor. Qué le voy a hacer si yo nací en el Mediterráneo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.2 Análisis Literario, Musical y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Apóstrofe lírico:</strong> Serrat convierte al mar en un interlocutor íntimo (<em>«tu playa»</em>). El mar no es un mero decorado geográfico, sino la matriz afectiva que explica el carácter del sujeto poético.</li>
+                <li><strong>Personificación y memoria sensorial:</strong> La niñez <em>«sigue jugando»</em> y el primer amor <em>«duerme»</em>. El uso del presente continuo/simple confiere atemporalidad a la infancia: el pasado nunca muere del todo.</li>
+                <li><strong>Resignación orgullosa (<em>«Qué le voy a hacer»</em>):</strong> Fórmula coloquial española que funciona como cierre refranero. Contrasta con la gravedad lírica previa y refuerza la naturalidad mediterránea.</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Recurso en Serrat</th><th>Función Poética / Contrastiva</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Quizá</strong> (sin <em>-s</em> final)</td><td>Variante elegante frecuente en España; equivalente a <em>tal vez / quizás</em> (en PT: <em>talvez</em>).</td></tr>
+                    <tr><td><strong>Sigue jugando</strong></td><td>Perífrasis durativa (<em>seguir + gerundio</em>), equivalente en PT a <em>continua brincando</em>.</td></tr>
+                    <tr><td><strong>Cañas / Playa</strong></td><td>Léxico costero y natural que ancla el poema en la luz y la vegetación del litoral catalán.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica predomina en «mi niñez sigue jugando en tu playa»?",
+            options: ["Hipérbole", "Personificación (prosopopeya) y apóstrofe", "Metonimia", "Ironía"],
+            ans: 1,
+            exp: "Se atribuye una acción humana («jugar») a un concepto abstracto («mi niñez»), dirigiéndose directamente al mar («tu playa»)."
+          },
+          {
+            q: "La expresión «Qué le voy a hacer si yo nací en el Mediterráneo» expresa principalmente:",
+            options: ["Arrepentimiento por su origen", "Una aceptación natural y orgullosa de su identidad", "Duda sobre su nacionalidad", "Rechazo a la vida urbana"],
+            ans: 1,
+            exp: "Es un giro coloquial de resignación afectuosa que reafirma un rasgo identitario irrenunciable."
+          },
+          {
+            q: "¿Qué valor aspectual tiene la perífrasis «sigue jugando»?",
+            options: ["Acción terminada en el pasado", "Continuidad de una acción iniciada en el pasado", "Hipótesis futura", "Obligación moral"],
+            ans: 1,
+            exp: "La perífrasis «seguir + gerundio» indica que la acción continúa vigente en el presente."
+          },
+          {
+            q: "¿A qué álbum y año pertenece la canción «Mediterráneo»?",
+            options: ["Dedicado a Antonio Machado (1969)", "Mediterráneo (1971)", "Utopía (1992)", "Nadie es perfecto (1994)"],
+            ans: 1,
+            exp: "Fue editada en 1971 como tema central y título de su álbum más emblemático."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Pueblo blanco» (1971): La España Rural y el Exilio Interior",
+        keywords: "pueblo blanco 1971 españa rural critica memoria",
+        lead: "Una mirada lúcida y despojada de nostalgia idílica hacia los pueblos de la posguerra española: la cal, el silencio y la emigración.",
+        sections: [
+          {
+            title: "2.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Colgado de un barranco duerme mi pueblo blanco,<br>
+                  bajo un cielo que a fuerza de ser visto se ha vuelto gris...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Pueblo blanco</em> (álbum <em>Mediterráneo</em>, 1971)</span>
+                  ${audioBtn('Colgado de un barranco duerme mi pueblo blanco, bajo un cielo que a fuerza de ser visto se ha vuelto gris.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.2 Análisis Temático y Léxico",
+            html: `
+              <ul>
+                <li><strong>Desmitificación del paisaje:</strong> A diferencia de la postal turística, el blanco del pueblo remite a la cal envejecida y al inmovilismo social.</li>
+                <li><strong>«A fuerza de ser visto»:</strong> Locución preposicional causal que sintetiza el hastío y la rutina de un horizonte sin futuro para los jóvenes.</li>
+                <li><strong>Contraste con el exilio:</strong> La canción anticipa la tensión entre la raíz y la partida, tema recurrente en toda la discografía serratiana.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué matiz transmite la expresión «a fuerza de ser visto»?",
+            options: ["Admiración constante", "Desgaste producido por la repetición y la rutina", "Sorpresa repentina", "Certeza científica"],
+            ans: 1,
+            exp: "«A fuerza de + infinitivo» indica la causa acumulada por insistencia o repetición excesiva."
+          },
+          {
+            q: "En «Pueblo blanco», el cielo «gris» funciona como:",
+            options: ["Un dato meteorológico neutro", "Un símbolo del estancamiento y la desesperanza", "Una metáfora de la riqueza", "Un homenaje al verano"],
+            ans: 1,
+            exp: "El color gris proyecta el estado de ánimo colectivo y el desencanto de la España rural de la época."
+          },
+          {
+            q: "El verbo «duerme» aplicado a «mi pueblo blanco» es un ejemplo de:",
+            options: ["Anáfora", "Personificación", "Paradoja", "Asíndeton"],
+            ans: 1,
+            exp: "Se personifica al pueblo atribuyéndole un estado propio de los seres vivos, sugiriendo letargo."
+          },
+          {
+            q: "La relación entre «Mediterráneo» y «Pueblo blanco» dentro del mismo álbum es de:",
+            options: ["Contradicción sin vínculo", "Complementariedad entre el origen luminoso y la realidad social áspera", "Repetición idéntica", "Sátira humorística"],
+            ans: 1,
+            exp: "Ambos retratan la tierra natal: el primero desde la memoria afectiva y sensorial; el segundo desde la crítica realista."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«Aquellas pequeñas cosas» (1971): La Poética del Detalle",
+        keywords: "pequenas cosas 1971 memoria nostalgia cotidianidad",
+        lead: "Cómo una canción breve construye una teoría de la memoria afectiva a partir de los objetos y gestos mínimos.",
+        sections: [
+          {
+            title: "3.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Uno se cree que las mató el tiempo y la ausencia,<br>
+                  pero su tren vendió boleto de ida y vuelta...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Aquellas pequeñas cosas</em> (1971)</span>
+                  ${audioBtn('Uno se cree que las mató el tiempo y la ausencia, pero su tren vendió boleto de ida y vuelta.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.2 Análisis Estilístico y Gramatical",
+            html: `
+              <ul>
+                <li><strong>Uso del impersonal «uno»:</strong> «Uno se cree...» generaliza la experiencia íntima del yo lírico para convertirla en vivencia universal del oyente.</li>
+                <li><strong>Metáfora ferroviaria:</strong> El «boleto de ida y vuelta» rompe la linealidad del tiempo cronológico: el recuerdo regresa inesperadamente.</li>
+                <li><strong>Economía léxica:</strong> Frases cortas, sintaxis cristalina y enorme densidad emocional, marca distintiva del mejor Serrat.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función cumple el pronombre «uno» en «Uno se cree que las mató el tiempo»?",
+            options: ["Designar a un número exacto", "Generalizar la experiencia personal a cualquier ser humano", "Excluir al oyente", "Indicar una orden"],
+            ans: 1,
+            exp: "El «uno» impersonal incluye indirectamente al hablante y al oyente en una reflexión compartida."
+          },
+          {
+            q: "La imagen «boleto de ida y vuelta» significa que los recuerdos:",
+            options: ["Se pierden definitivamente", "Pueden regresar cuando menos se espera", "Solo existen en los viajes", "Son costosos"],
+            ans: 1,
+            exp: "El pasaje de retorno simboliza el carácter cíclico e involuntario de la memoria."
+          },
+          {
+            q: "¿Qué demostrativo utiliza el título para situar esas «cosas» en el pasado lejano?",
+            options: ["Estas", "Esas", "Aquellas", "Unas"],
+            ans: 2,
+            exp: "«Aquellas» marca distancia temporal y afectiva respecto al presente de la enunciación."
+          },
+          {
+            q: "El verbo «mató» en «las mató el tiempo» está conjugado en:",
+            options: ["Pretérito imperfecto", "Pretérito indefinido (perfecto simple)", "Presente de subjuntivo", "Futuro simple"],
+            ans: 1,
+            exp: "«Mató» es 3ª persona singular del pretérito indefinido de «matar»."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«Lucía» (1971): La Balada y la Epifanía del Amor",
+        keywords: "lucia 1971 amor balada lirica",
+        lead: "Estudio de la estructura paralelística y la contención emocional en una de las canciones de amor más celebradas de la música hispánica.",
+        sections: [
+          {
+            title: "4.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Vuela esta canción para ti, Lucía,<br>
+                  la más bella historia de amor que tuve y tendré...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Lucía</em> (álbum <em>Mediterráneo</em>, 1971)</span>
+                  ${audioBtn('Vuela esta canción para ti, Lucía, la más bella historia de amor que tuve y tendré.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.2 Análisis de Recursos Poéticos",
+            html: `
+              <ul>
+                <li><strong>Proyección temporal («tuve y tendré»):</strong> La yuxtaposición del pasado (pretérito indefinido) y el futuro simple abraza toda la existencia del hablante.</li>
+                <li><strong>Superlativo relativo:</strong> «La más bella historia de amor» eleva el recuerdo a un estatuto mítico e irrepetible.</li>
+                <li><strong>Metáfora aérea («Vuela esta canción»):</strong> La música sustituye a la presencia física y vence la distancia.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tiempos verbales contrastan en «tuve y tendré»?",
+            options: ["Presente y futuro", "Pretérito indefinido y futuro simple", "Imperfecto y condicional", "Pluscuamperfecto y subjuntivo"],
+            ans: 1,
+            exp: "«Tuve» (pretérito indefinido de tener) y «tendré» (futuro simple irregular de tener)."
+          },
+          {
+            q: "¿Cuál es la raíz irregular de «tener» en el futuro simple?",
+            options: ["tener-", "tendr-", "tuv-", "teng-"],
+            ans: 1,
+            exp: "«Tener» pierde la vocal temática y añade -d-: tendré, tendrás, tendrá..."
+          },
+          {
+            q: "En «la más bella historia», el recurso gramatical empleado es:",
+            options: ["Comparativo de igualdad", "Superlativo relativo", "Diminutivo afectivo", "Gerundio de posterioridad"],
+            ans: 1,
+            exp: "«El/la más + adjetivo + (de)» forma el superlativo relativo en español."
+          },
+          {
+            q: "El verbo «vuela» en «Vuela esta canción» sugiere:",
+            options: ["Destrucción", "Ligereza y capacidad de llegar lejos", "Silencio", "Prisa urbana"],
+            ans: 1,
+            exp: "El canto se concibe como un mensaje alado que atraviesa el tiempo y el espacio."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«Cantares» (1969): Diálogo con Antonio Machado",
+        keywords: "cantares 1969 antonio machado caminante intertextualidad",
+        lead: "La operación cultural decisiva de Serrat: musicalizar y popularizar la poesía de Antonio Machado sin sacrificar su rigor filosófico.",
+        sections: [
+          {
+            title: "5.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Caminante, no hay camino,<br>
+                  se hace camino al andar.<br>
+                  Golpe a golpe, verso a verso...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Cantares</em> (álbum <em>Dedicado a Antonio Machado, poeta</em>, 1969)</span>
+                  ${audioBtn('Caminante, no hay camino, se hace camino al andar. Golpe a golpe, verso a verso.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.2 Análisis de la Intertextualidad",
+            html: `
+              <ul>
+                <li><strong>Proverbios y cantares XXIX:</strong> Serrat funde los versos originales de Machado con estribillos propios (<em>«Golpe a golpe, verso a verso»</em>) que dialogan con el oficio del poeta y del cantor.</li>
+                <li><strong>Pasiva refleja impersonal:</strong> «Se hace camino al andar» condensa una ética existencial: el destino no está escrito de antemano, se construye en la praxis.</li>
+                <li><strong>«Al + infinitivo»:</strong> Valor temporal/instrumental simultáneo («mientras se anda»).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué poeta español es el eje del álbum de Serrat de 1969?",
+            options: ["Federico García Lorca", "Antonio Machado", "Rafael Alberti", "Luis Cernuda"],
+            ans: 1,
+            exp: "El álbum se titula precisamente «Dedicado a Antonio Machado, poeta» (1969)."
+          },
+          {
+            q: "En «se hace camino al andar», la construcción «al + infinitivo» equivale a:",
+            options: ["Una prohibición", "Al tiempo que / mientras se anda", "Una causa pasada", "Una hipótesis irreal"],
+            ans: 1,
+            exp: "«Al + infinitivo» expresa simultaneidad o medio en el proceso descrito."
+          },
+          {
+            q: "¿Qué aporta Serrat con el estribillo «Golpe a golpe, verso a verso»?",
+            options: ["Una cita textual de Cervantes", "Una añadidura propia que enfatiza el esfuerzo artesanal y poético", "Un fragmento en latín", "Una negación del mensaje de Machado"],
+            ans: 1,
+            exp: "El estribillo es de autoría serratiana y enlaza el andar vital con la creación lírica."
+          },
+          {
+            q: "La filosofía central de «Caminante, no hay camino» afirma que:",
+            options: ["La vida está totalmente predestinada", "El ser humano construye su propio recorrido mediante sus actos", "No conviene viajar", "Solo importa el punto de llegada"],
+            ans: 1,
+            exp: "Es una invitación a la autonomía ética: la ruta nace del propio caminar."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«Para la libertad» (1972): Miguel Hernández y la Tragedia Civil",
+        keywords: "para la libertad 1972 miguel hernandez guerra civil poesia",
+        lead: "La voz encendida de Miguel Hernández desde la cárcel, transformada por Serrat en un canto de dignidad humana y resistencia.",
+        sections: [
+          {
+            title: "6.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Para la libertad sangro, lucho, pervivo.<br>
+                  Para la libertad, mis ojos y mis manos...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Para la libertad</em> (álbum <em>Miguel Hernández</em>, 1972)</span>
+                  ${audioBtn('Para la libertad sangro, lucho, pervivo. Para la libertad, mis ojos y mis manos.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.2 Análisis Formal y Ético",
+            html: `
+              <ul>
+                <li><strong>Anáfora y finalidad («Para la libertad»):</strong> La repetición inicial de la preposición <em>para</em> establece una teleología absoluta: todo el sufrimiento tiene un sentido superior.</li>
+                <li><strong>Asíndeton verbal («sangro, lucho, pervivo»):</strong> La ausencia de conjunciones acelera el ritmo y muestra una gradación ascendente que culmina en la supervivencia moral (<em>pervivir</em>).</li>
+                <li><strong>Compromiso estético:</strong> Serrat demuestra que la canción popular puede sostener la máxima tensión trágica de la poesía española del siglo XX.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica aparece en la repetición inicial «Para la libertad...»?",
+            options: ["Anáfora", "Eufemismo", "Oxímoron", "Paronomasia"],
+            ans: 0,
+            exp: "La anáfora repite una o más palabras al principio de versos o frases sucesivas para intensificar la fuerza expresiva."
+          },
+          {
+            q: "La enumeración sin conjunciones «sangro, lucho, pervivo» se denomina:",
+            options: ["Polisíndeton", "Asíndeton", "Aliteración", "Quiaísmo"],
+            ans: 1,
+            exp: "El asíndeton omite nexos coordinantes para dotar de vigor y urgencia al verso."
+          },
+          {
+            q: "¿Qué significa el verbo culto «pervivir»?",
+            options: ["Olvidar", "Seguir viviendo a pesar de las dificultades o el paso del tiempo", "Viajar", "Esconderse"],
+            ans: 1,
+            exp: "«Pervivir» alude a la persistencia vital y moral frente a la adversidad."
+          },
+          {
+            q: "¿De qué año es el álbum dedicado a Miguel Hernández?",
+            options: ["1965", "1972", "1985", "2002"],
+            ans: 1,
+            exp: "Serrat publicó su célebre disco «Miguel Hernández» en 1972."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«Caminito de la obra» (1975): Crónica Obrera y Lengua Viva",
+        keywords: "caminito de la obra 1975 para piel de manzana obreros trabajo",
+        lead: "Un retrato entrañable y realista del trabajador de la construcción: el uso del diminutivo afectivo, el léxico cotidiano y la épica silenciosa del oficio.",
+        sections: [
+          {
+            title: "7.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Caminito de la obra va el albañil con su tartera,<br>
+                  entre el frío de la mañana y el rumor de la ciudad...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Caminito de la obra</em> (álbum <em>...Para piel de manzana</em>, 1975)</span>
+                  ${audioBtn('Caminito de la obra va el albañil con su tartera, entre el frío de la mañana y el rumor de la ciudad.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.2 Análisis Léxico y Sociolingüístico",
+            html: `
+              <ul>
+                <li><strong>Diminutivo adverbializado («Caminito de...»):</strong> No indica solo tamaño pequeño, sino afecto, rutina y cercanía humana con el personaje.</li>
+                <li><strong>Léxico del trabajo:</strong> <em>Albañil</em> (PT: pedreiro) y <em>tartera</em> (fiambrera / marmita en PT-BR) son marcas de autenticidad realista frente a la lírica abstracta.</li>
+                <li><strong>Observación social:</strong> Serrat otorga dignidad poética a quienes levantan la ciudad antes de que el resto despierte.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa «albañil» en portugués?",
+            options: ["Pintor", "Pedreiro", "Carpinteiro", "Eletricista"],
+            ans: 1,
+            exp: "«Albañil» es el trabajador de la construcción civil equivalente al «pedreiro» brasileño."
+          },
+          {
+            q: "¿Qué objeto es una «tartera» en el contexto laboral español?",
+            options: ["Un sombrero", "Una fiambrera / marmita para llevar la comida", "Una escalera", "Un casco"],
+            ans: 1,
+            exp: "La tartera o fiambrera sirve para transportar el almuerzo del trabajador."
+          },
+          {
+            q: "¿A qué álbum de 1975 pertenece «Caminito de la obra»?",
+            options: ["En tránsito", "...Para piel de manzana", "Versos en la boca", "La paloma"],
+            ans: 1,
+            exp: "Forma parte del disco «...Para piel de manzana» (1975)."
+          },
+          {
+            q: "El diminutivo «Caminito» cumple una función principalmente:",
+            options: ["Despectiva", "Afectiva y evocadora de la rutina cotidiana", "Técnica", "Geométrica"],
+            ans: 1,
+            exp: "En español, el diminutivo suele teñir la escena de ternura y familiaridad."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "«Fiesta» (1970): Celebración Comunitaria y Contraste Social",
+        keywords: "fiesta 1970 san juan celebracion pueblo critica",
+        lead: "La noche de San Juan como paréntesis festivo donde ricos y pobres comparten el fuego, antes de que la mañana restablezca las jerarquías.",
+        sections: [
+          {
+            title: "8.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Y en la calle codo a codo<br>
+                  somos mucho más que dos...<br>
+                  Se acabó, que el sol nos dice que llegó el final.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Fiesta</em> (1970) — Homenaje implícito a la fraternidad popular</span>
+                  ${audioBtn('Y en la calle codo a codo somos mucho más que dos. Se acabó, que el sol nos dice que llegó el final.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.2 Análisis del Giro Final",
+            html: `
+              <ul>
+                <li><strong>Locución «codo a codo»:</strong> Imagen física de igualdad y solidaridad horizontal (guiño poético a Mario Benedetti).</li>
+                <li><strong>El amanecer como regreso al orden:</strong> «Se acabó» marca el fin del carnaval temporal; la fiesta es una utopía breve pero necesaria.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué idea sintetiza la locución «codo a codo»?",
+            options: ["Competencia individual", "Solidaridad y trabajo o celebración en común", "Distancia física", "Indiferencia"],
+            ans: 1,
+            exp: "Expresa unión, compañerismo e igualdad entre las personas."
+          },
+          {
+            q: "¿Qué papel desempeña «el sol» al final de «Fiesta»?",
+            options: ["Prolonga eternamente la fiesta", "Anuncia el final de la celebración y el retorno a la rutina", "Impide el baile", "Representa el invierno"],
+            ans: 1,
+            exp: "El amanecer disuelve la suspensión festiva de la noche de San Juan."
+          },
+          {
+            q: "La expresión «Se acabó» utiliza un verbo pronominal en:",
+            options: ["Futuro simple", "Pretérito indefinido", "Presente de subjuntivo", "Condicional"],
+            ans: 1,
+            exp: "«Acabó» señala el cierre definitivo de la experiencia nocturna."
+          },
+          {
+            q: "En el plano social, la canción contrapone:",
+            options: ["Dos países distintos", "La igualdad efímera de la fiesta frente a la desigualdad cotidiana", "El campo y la aviación", "La ciencia y el deporte"],
+            ans: 1,
+            exp: "Durante la fiesta se suspenden momentáneamente las barreras de clase."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "«Esos locos bajitos» (1981): Pedagogía, Infancia y Libertad",
+        keywords: "esos locos bajitos 1981 en transito infancia educacion hijos",
+        lead: "Una reflexión lúcida y tierna sobre cómo los adultos proyectan sus frustraciones sobre los niños, y la defensa radical de su derecho a ser distintos.",
+        sections: [
+          {
+            title: "9.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A menudo los hijos se nos parecen,<br>
+                  así nos dan la primera satisfacción;<br>
+                  esos que se menean con nuestros gestos,<br>
+                  echando mano a cuanto hay a su alrededor.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Esos locos bajitos</em> (álbum <em>En tránsito</em>, 1981)</span>
+                  ${audioBtn('A menudo los hijos se nos parecen, así nos dan la primera satisfacción; esos que se menean con nuestros gestos, echando mano a cuanto hay a su alrededor.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.2 Análisis Contrastivo y Pedagógico",
+            html: `
+              <ul>
+                <li><strong>Locución adverbial «A menudo»:</strong> Equivale a <em>con frecuencia</em> (PT: <em>frequentemente / muitas vezes</em>), muy distinta del falso cognado «a menudo» mal traducido literalmente.</li>
+                <li><strong>«Echar mano a»:</strong> Expresión idiomática que significa <em>agarrar, tocar o servirse de algo</em>.</li>
+                <li><strong>Ética antiautoritaria:</strong> La canción advierte contra la tentación de moldear al niño a imagen y semejanza del adulto (<em>«no somos nada sin ellos»</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa la locución «a menudo» en español?",
+            options: ["Raras veces", "Con frecuencia / muchas veces", "En silencio", "A toda prisa"],
+            ans: 1,
+            exp: "«A menudo» significa frecuentemente."
+          },
+          {
+            q: "La expresión «echando mano a cuanto hay» significa:",
+            options: ["Despreciando las cosas", "Tomando o tocando todo lo que encuentran", "Lanzando piedras", "Escribiendo rápido"],
+            ans: 1,
+            exp: "«Echar mano (a algo)» equivale a agarrarlo o utilizarlo."
+          },
+          {
+            q: "¿Qué advierte Serrat sobre la educación de «esos locos bajitos»?",
+            options: ["Que deben obedecer sin pensar", "Que los adultos no deben imponer sus frustraciones ni uniformarlos", "Que deben trabajar desde pequeños", "Que no necesitan jugar"],
+            ans: 1,
+            exp: "El tema defiende la autonomía y la singularidad infantil frente al narcisismo adulto."
+          },
+          {
+            q: "¿A qué álbum pertenece «Esos locos bajitos»?",
+            options: ["En tránsito (1981)", "Mediterráneo (1971)", "Utopía (1992)", "Canciones (2000)"],
+            ans: 0,
+            exp: "Es una de las piezas centrales del álbum «En tránsito» (1981)."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "«Hoy puede ser un gran día» (1981): Vitalismo Activo",
+        keywords: "hoy puede ser un gran dia 1981 optimismo carpe diem",
+        lead: "Un carpe diem moderno sin ingenuidad: la invitación a la acción cotidiana frente a la apatía y la rutina.",
+        sections: [
+          {
+            title: "10.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Hoy puede ser un gran día, plantéatelo así,<br>
+                  aprovecharlo o que pase de largo depende en parte de ti.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Hoy puede ser un gran día</em> (álbum <em>En tránsito</em>, 1981)</span>
+                  ${audioBtn('Hoy puede ser un gran día, plantéatelo así, aprovecharlo o que pase de largo depende en parte de ti.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.2 Análisis Pragmático y Verbal",
+            html: `
+              <ul>
+                <li><strong>Imperativo con doble enclítico («plantéatelo»):</strong> <em>Plantea + te (OI) + lo (OD)</em>. Al unirse al imperativo afirmativo, la palabra se convierte en sobresdrújula y lleva tilde obligatoria.</li>
+                <li><strong>Realismo moderado («en parte de ti»):</strong> Serrat evita el autoengaño voluntarista: no todo depende de uno, pero sí una parte decisiva.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué lleva tilde la palabra «plantéatelo»?",
+            options: ["Por ser aguda", "Por ser sobresdrújula (verbo en imperativo + dos pronombres enclíticos)", "Por ser hiato", "Por tilde diacrítica"],
+            ans: 1,
+            exp: "Todas las palabras sobresdrújulas llevan acento gráfico obligatorio."
+          },
+          {
+            q: "¿Qué matiz introduce «en parte de ti»?",
+            options: ["Omnipotencia absoluta", "Un realismo equilibrado que reconoce límites externos", "Negación de la libertad", "Ironía cruel"],
+            ans: 1,
+            exp: "Serrat no cae en el optimismo ingenuo: el sujeto incide «en parte», junto con sus circunstancias."
+          },
+          {
+            q: "La expresión «pasar de largo» significa:",
+            options: ["Detenerse mucho tiempo", "Seguir sin detenerse ni ser aprovechado", "Retroceder", "Celebrar"],
+            ans: 1,
+            exp: "«Pasar de largo» alude a dejar ir una oportunidad sin detenerse en ella."
+          },
+          {
+            q: "El tópico literario clásico al que se conecta esta canción es el:",
+            options: ["Ubi sunt", "Carpe diem", "Beatus ille", "Locus amoenus"],
+            ans: 1,
+            exp: "Invita a aprovechar el día presente («aprovecha el día»)."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "«Algo personal» (1984): Sátira del Poder y la Hipocresía",
+        keywords: "algo personal 1984 poder politica ironia satira",
+        lead: "Una de las letras más mordaces de Serrat: el retrato de los poderosos que confunden el bien común con sus propios intereses.",
+        sections: [
+          {
+            title: "11.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Probablemente en su pueblo no le conocieron nunca,<br>
+                  pero en los despachos altos todos saben cómo se llama...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Algo personal</em> (álbum <em>El sur también existe</em>, 1985 / 1984 en gira)</span>
+                  ${audioBtn('Probablemente en su pueblo no le conocieron nunca, pero en los despachos altos todos saben cómo se llama.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.2 Análisis de la Ironía",
+            html: `
+              <ul>
+                <li><strong>Desarraigo del poder:</strong> Contraste entre el «pueblo» (la gente común) y los «despachos altos» (la burocracia y el poder político-económico).</li>
+                <li><strong>Ironía serratiana:</strong> Sin recurrir al insulto directo, el retrato moral resulta devastador por su precisión cotidiana.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tono predomina en «Algo personal»?",
+            options: ["Égloga pastoril", "Sátira irónica y crítica social", "Lírica mística", "Canto infantil"],
+            ans: 1,
+            exp: "La canción emplea una ironía afilada para denunciar la hipocresía de ciertos personajes públicos."
+          },
+          {
+            q: "La oposición entre «su pueblo» y «los despachos altos» sugiere:",
+            options: ["Un viaje turístico", "El distanciamiento entre el poderoso y la comunidad real", "Una carrera deportiva", "Un cambio de clima"],
+            ans: 1,
+            exp: "Refleja la desconexión entre las élites y la ciudadanía común."
+          },
+          {
+            q: "En «no le conocieron nunca», el uso de «le» para objeto directo masculino singular de persona se llama:",
+            options: ["Laísmo", "Leísmo (admitido por la RAE para persona masculina singular)", "Loísmo", "Voseo"],
+            ans: 1,
+            exp: "El leísmo de persona masculina singular es muy común en España y aceptado por la RAE."
+          },
+          {
+            q: "El título «Algo personal» resulta irónico porque:",
+            options: ["Solo habla de una mascota", "En realidad describe un patrón político y social colectivo", "Narra una receta de cocina", "Está escrito en segunda persona"],
+            ans: 1,
+            exp: "Lo aparentemente privado es en realidad un síntoma estructural del poder."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "«Disculpe el señor» (1992): Utopía, Desigualdad y Ética Global",
+        keywords: "disculpe el senor 1992 utopia desigualdad pobreza ironia",
+        lead: "Cierre del manual con una obra maestra de la cortesía irónica: un criado que interrumpe al señor para avisarle que en la puerta esperan «los pobres».",
+        sections: [
+          {
+            title: "12.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Disculpe el señor si le interrumpo,<br>
+                  pero en el recibidor hay un par de pobres que preguntan insistentemente por usted.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Disculpe el señor</em> (álbum <em>Utopía</em>, 1992)</span>
+                  ${audioBtn('Disculpe el señor si le interrumpo, pero en el recibidor hay un par de pobres que preguntan insistentemente por usted.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "12.2 Análisis Pragmático de la Cortesía Subversiva",
+            html: `
+              <ul>
+                <li><strong>Registro hiperbólicamente cortés:</strong> «Disculpe el señor si le interrumpo» imita la servidumbre doméstica para hacer aún más incómoda la verdad que comunica.</li>
+                <li><strong>Contraste léxico:</strong> El «recibidor» (espacio burgués de filtro) frente a «los pobres» (la realidad excluida que reclama su lugar).</li>
+                <li><strong>Legado humanista:</strong> Como toda la obra de Serrat, la canción apela a la conciencia individual sin renunciar a la elegancia ni al humor.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué estrategia pragmática emplea Serrat en «Disculpe el señor si le interrumpo»?",
+            options: ["Agresión verbal directa", "Cortesía formal utilizada con ironía para incomodar al poder", "Jerga juvenil", "Neutralidad científica"],
+            ans: 1,
+            exp: "El tono excesivamente respetuoso del mayordomo agudiza la denuncia de la indiferencia social."
+          },
+          {
+            q: "En «hay un par de pobres», el verbo «hay» es:",
+            options: ["Personal plural", "Impersonal (siempre invariable en 3ª persona singular)", "Pasivo reflejo", "Subjuntivo"],
+            ans: 1,
+            exp: "El verbo existencial «haber» siempre se usa en singular («hay»), nunca en plural."
+          },
+          {
+            q: "¿A qué álbum pertenece «Disculpe el señor»?",
+            options: ["Utopía (1992)", "Mediterráneo (1971)", "Miguel Hernández (1972)", "La paloma (1969)"],
+            ans: 0,
+            exp: "Es una de las canciones más celebradas del álbum «Utopía» (1992)."
+          },
+          {
+            q: "¿Qué representa «el recibidor» en la escena de la canción?",
+            options: ["El umbral que separa el privilegio de la pobreza exterior", "Un aeropuerto", "Una biblioteca pública", "Una escuela"],
+            ans: 0,
+            exp: "Simboliza la frontera física y social entre la casa acomodada y la exclusión."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 1,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function selectModule(id) {
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx}, this)">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" ${mod.id === 1 ? 'disabled' : ''} onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Obra de Joan Manuel Serrat</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="selectModule(State.currentId)">← Volver a la Unidad ${State.currentId}</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Joan Manuel Serrat</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
