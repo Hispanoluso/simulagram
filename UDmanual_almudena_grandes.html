@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: La Obra de Almudena Grandes (6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Memoria Histórica, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Atlántico */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Memoria */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 340px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.68;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION (6 EJES • 12 UNIDADES) */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #b91c1c, #0369a1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card p { margin-bottom: 0.9rem; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.4rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">AG</div>
+        <div class="brand-text">
+          <h1>Almudena Grandes</h1>
+          <span>6 Ejes • 12 Unidades • Novela y Memoria</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar novela, tema o personaje..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ 12 Unidades</button>
+        <span class="breadcrumb" id="breadcrumb">Eje 1 • Unidad 1 de 12</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-ES" selected>España (es-ES)</option>
+            <option value="es-AR">Río de la Plata (es-AR)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_almudena_grandes_local_v1';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 1;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-ES',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES SOBRE ALMUDENA GRANDES
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: Educación Sentimental y Transición Española" },
+      { id: 2, title: "Eje 2: Geografía del Deseo y la Mirada Femenina" },
+      { id: 3, title: "Eje 3: Memoria Histórica y Guerra Civil («El corazón helado»)" },
+      { id: 4, title: "Eje 4: Episodios de una Guerra Interminable (I)" },
+      { id: 5, title: "Eje 5: Episodios de una Guerra Interminable (II)" },
+      { id: 6, title: "Eje 6: Cuentos, Periodismo y Legado en las Letras" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«Las edades de Lulú» (1989): Ruptura y Voz Narrativa",
+        keywords: "edades de lulu 1989 erotica transicion madrid premio sonrisa vertical",
+        lead: "La irrupción de Almudena Grandes en la narrativa española: una novela de iniciación que rompió tabúes en la España posfranquista mediante un tono directo y desinhibido.",
+        sections: [
+          {
+            title: "1.1 Clave Literaria y Contextual",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En 1989, con apenas veintiocho años, Almudena Grandes transformó la literatura erótica en español al dotarla de humor, crudeza emocional y una voz femenina propia y sin culpa.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Contexto crítico: <em>Las edades de Lulú</em> (XI Premio La Sonrisa Vertical, 1989)</span>
+                  ${audioBtn('En 1989, con apenas veintiocho años, Almudena Grandes transformó la literatura erótica en español al dotarla de humor, crudeza emocional y una voz femenina propia y sin culpa.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.2 Análisis Temático y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Literatura de la Transición:</strong> La novela dialoga con el Madrid de finales de los años setenta y ochenta, donde el deseo funcionaba también como exploración de la libertad recién conquistada.</li>
+                <li><strong>«Al dotarla de...»:</strong> Construcción <em>al + infinitivo</em> con valor instrumental o simultáneo (en PT: <em>ao dotá-la de...</em>).</li>
+                <li><strong>Oralidad madrileña:</strong> Frases ágiles, ritmo coloquial y ausencia de eufemismos artificiosos.</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Rasgo estilístico</th><th>Función en la novela</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Primera persona íntima</strong></td><td>Construye una complicidad directa y sin filtros con el lector.</td></tr>
+                    <tr><td><strong>Al + infinitivo (al dotarla)</strong></td><td>Expresa medio o simultaneidad (PT: <em>ao dotá-la</em>).</td></tr>
+                    <tr><td><strong>Desmitificación del amor</strong></td><td>Contrasta la fantasía adolescente con los límites reales del poder y la dependencia afectiva.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué premio literario ganó Almudena Grandes en 1989 con «Las edades de Lulú»?",
+            options: ["Premio Cervantes", "XI Premio La Sonrisa Vertical", "Premio Nadal", "Premio Planeta"],
+            ans: 1,
+            exp: "El premio de literatura erótica de Tusquets lanzó su carrera internacional."
+          },
+          {
+            q: "¿Qué valor expresa la construcción «al dotarla de humor»?",
+            options: ["Negación absoluta", "Simultaneidad o medio (equivale a 'al mismo tiempo que la dotó')", "Hipótesis futura", "Duda"],
+            ans: 1,
+            exp: "«Al + infinitivo» tiene valor temporal/instrumental en español."
+          },
+          {
+            q: "¿En qué ciudad transcurre principalmente «Las edades de Lulú»?",
+            options: ["Barcelona", "Madrid", "Sevilla", "Bilbao"],
+            ans: 1,
+            exp: "Madrid es el escenario central y afectivo de gran parte de la narrativa de Almudena Grandes."
+          },
+          {
+            q: "¿Cuál fue el principal aporte literario de esta primera novela?",
+            options: ["Recuperar la épica medieval", "Renovar la narrativa erótica con una voz femenina directa, humor y profundidad psicológica", "Escribir únicamente en verso", "Evitar cualquier conflicto emocional"],
+            ans: 1,
+            exp: "Rompió con el pudor tradicional y consolidó una voz narradora inconfundible."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Malena es un nombre de tango» (1994): Genealogía Familiar",
+        keywords: "malena es un nombre de tango 1994 familia mujeres esmeralda",
+        lead: "La gran novela de formación femenina de los años noventa: dos hermanas mellizas, una esmeralda heredada y el peso de los secretos familiares.",
+        sections: [
+          {
+            title: "2.1 Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A veces uno hereda mucho más que un nombre o una joya: hereda los silencios, las rabias y las maneras de querer de toda una familia.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis temática de <em>Malena es un nombre de tango</em> (1994)</span>
+                  ${audioBtn('A veces uno hereda mucho más que un nombre o una joya: hereda los silencios, las rabias y las maneras de querer de toda una familia.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.2 Análisis Narrativo",
+            html: `
+              <ul>
+                <li><strong>El espejo de las mellizas:</strong> Malena (rebelde, insegura, buscadora) frente a Reina (convencional, segura, admirada) encarna la tensión entre el mandato social y la autenticidad.</li>
+                <li><strong>«Mucho más que...»:</strong> Comparativo de superioridad; en español no se usa *mucho más del que ante un sustantivo simple.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿En qué recurso narrativo se apoya «Malena es un nombre de tango» para explorar la identidad femenina?",
+            options: ["La ciencia ficción espacial", "El contraste entre las hermanas mellizas Malena y Reina y la memoria familiar", "Un diario de viajes por mar", "Una crónica deportiva"],
+            ans: 1,
+            exp: "La dualidad entre las mellizas permite retratar distintos modelos de mujer en la España contemporánea."
+          },
+          {
+            q: "¿Qué estructura comparativa es correcta en español?",
+            options: ["Mucho más que un nombre", "Mucho más de lo un nombre", "Mucho más del que un nombre", "Más mucho que un nombre"],
+            ans: 0,
+            exp: "Con sustantivos simples se usa «más... que»."
+          },
+          {
+            q: "¿En qué año se publicó «Malena es un nombre de tango»?",
+            options: ["1989", "1994", "2007", "2020"],
+            ans: 1,
+            exp: "Apareció en 1994 y confirmó su vocación por las grandes sagas familiares."
+          },
+          {
+            q: "¿Qué objeto simbólico desencadena la revelación de los secretos familiares?",
+            options: ["Una espada antigua", "Una esmeralda antigua", "Un barco de juguete", "Un mapa estelar"],
+            ans: 1,
+            exp: "La joya heredada conecta las generaciones y revela la historia oculta de la familia."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«Atlas de geografía humana» (1998): Cuatro Mujeres en el Umbral",
+        keywords: "atlas de geografia humana 1998 cuatro mujeres amistad madrid",
+        lead: "Cuatro mujeres cercanas a los cuarenta años trabajan en la elaboración de un atlas mientras cartografían sus propias dudas, amores y desencantos.",
+        sections: [
+          {
+            title: "3.1 Clave Estructural",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Igual que en un mapa, en la vida de cada persona hay fronteras visibles, territorios inexplorados y caminos que ya no llevan a ninguna parte.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Metáfora central de <em>Atlas de geografía humana</em> (1998)</span>
+                  ${audioBtn('Igual que en un mapa, en la vida de cada persona hay fronteras visibles, territorios inexplorados y caminos que ya no llevan a ninguna parte.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.2 Análisis Polifónico",
+            html: `
+              <ul>
+                <li><strong>Polifonía narrativa:</strong> Ana, Fran, Marisa y Rosa alternan la primera persona para ofrecer cuatro perspectivas complementarias de la España de finales de los años noventa.</li>
+                <li><strong>Locución «ya no»:</strong> <em>«caminos que ya no llevan»</em> equivale en portugués a <em>caminhos que não levam mais</em>.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué recurso estructural caracteriza a «Atlas de geografía humana»?",
+            options: ["Un único narrador omnisciente", "La polifonía de cuatro voces femeninas (Ana, Fran, Marisa y Rosa)", "El género epistolar en latín", "El teatro en verso"],
+            ans: 1,
+            exp: "Cada protagonista toma la palabra para narrar su propia «geografía» emocional."
+          },
+          {
+            q: "¿Qué significa «caminos que ya no llevan a ninguna parte»?",
+            options: ["Caminos que llevan a todas partes", "Caminos que dejaron de conducir a un destino (PT: não levam mais)", "Caminos recién inaugurados", "Caminos muy anchos"],
+            ans: 1,
+            exp: "«Ya no» indica el cese de una situación anterior."
+          },
+          {
+            q: "¿Qué profesión comparten las protagonistas de la novela?",
+            options: ["Trabajan en una editorial preparando un atlas geográfico", "Son pilotas de avión", "Son médicas cirujanas", "Son arqueólogas"],
+            ans: 0,
+            exp: "Su trabajo cartográfico sirve de metáfora constante para sus vidas personales."
+          },
+          {
+            q: "¿Qué generación retrata principalmente esta novela?",
+            options: ["Adolescentes del siglo XIX", "Mujeres cercanas a los cuarenta años en la España de finales de los años 90", "Niños de la posguerra", "Ancianos del siglo XVII"],
+            ans: 1,
+            exp: "Explora la madurez, la amistad femenina y el balance vital."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«Los aires difíciles» (2002): Reconciliación en Cádiz",
+        keywords: "los aires dificiles 2002 cadiz rota levante poniente sara juan",
+        lead: "Dos desconocidos heridos por su pasado coinciden en la costa gaditana bajo los vientos de Levante y Poniente para aprender a empezar de nuevo.",
+        sections: [
+          {
+            title: "4.1 Clave del Paisaje y el Clima",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En Cádiz el viento cambia de nombre según de dónde sople, y así también cambian los ánimos de quienes intentan olvidar lo que dejaron atrás.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis atmosférica de <em>Los aires difíciles</em> (2002) — Costa de la Luz, Cádiz</span>
+                  ${audioBtn('En Cádiz el viento cambia de nombre según de dónde sople, y así también cambian los ánimos de quienes intentan olvidar lo que dejaron atrás.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.2 Análisis de Subjuntivo y Espacio",
+            html: `
+              <ul>
+                <li><strong>«Según de dónde sople» (Subjuntivo):</strong> La conjunción modal <em>según</em> acompañada de eventualidad o variación activa el presente de subjuntivo.</li>
+                <li><strong>El sur como refugio:</strong> El paisaje andaluz (Rota, el Atlántico, el viento de Levante) funciona como espacio de sanación frente a la rigidez madrileña.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué está en subjuntivo «sople» en «según de dónde sople»?",
+            options: ["Porque expresa una posibilidad o variación indeterminada", "Porque es un pasado remoto", "Porque es una orden", "Por error"],
+            ans: 0,
+            exp: "«Según + subjuntivo» señala que la acción depende de una circunstancia variable o eventual."
+          },
+          {
+            q: "¿Qué provincia andaluza es el escenario luminoso y ventoso de «Los aires difíciles»?",
+            options: ["Cádiz", "Asturias", "Galicia", "Navarra"],
+            ans: 0,
+            exp: "Almudena Grandes mantuvo una profunda relación personal y literaria con la costa de Cádiz (Rota)."
+          },
+          {
+            q: "¿Qué significan los «aires difíciles» del título?",
+            options: ["Solo una alerta meteorológica", "Tanto los vientos de Levante y Poniente como las heridas emocionales que cuesta superar", "Un problema de calefacción", "Un viaje en globo"],
+            ans: 1,
+            exp: "El título une el clima físico con la dificultad psicológica de reconstruir la propia vida."
+          },
+          {
+            q: "¿Quiénes son los dos protagonistas que reconstruyen su destino en la costa?",
+            options: ["Sara Gómez y Juan Olmedo", "Malena y Reina", "Lulú y Pablo", "Manolita y Antonio"],
+            ans: 0,
+            exp: "Ambos huyen de tragedias familiares distintas y encuentran en la costa una segunda oportunidad."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«El corazón helado» (2007): La Herencia de Dos Familias",
+        keywords: "el corazon helado 2007 memoria historica guerra civil machado",
+        lead: "La obra bisagra hacia su gran ciclo histórico: el encuentro entre Álvaro Carrión y Raquel Fernández Perea, herederos de bandos opuestos de la Guerra Civil.",
+        sections: [
+          {
+            title: "5.1 Clave del Título (Antonio Machado)",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Españolito que vienes al mundo, te guarde Dios: una de las dos Españas ha de helarte el corazón.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Cita de Antonio Machado que inspira <em>El corazón helado</em> (2007)</span>
+                  ${audioBtn('Españolito que vienes al mundo, te guarde Dios: una de las dos Españas ha de helarte el corazón.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.2 Análisis Literario e Histórico",
+            html: `
+              <ul>
+                <li><strong>Perífrasis obligativa «ha de + infinitivo»:</strong> <em>«ha de helarte»</em> expresa un destino inevitable o fatalidad (PT: <em>há de gelar-te</em>).</li>
+                <li><strong>Subjuntivo desiderativo («te guarde Dios»):</strong> Fórmula tradicional de bendición o deseo en presente de subjuntivo.</li>
+                <li><strong>Intertextualidad con Machado:</strong> La novela investiga cómo las fracturas de 1936–1939 siguen marcando silenciosamente a las generaciones posteriores.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿De qué poeta español procede la cita que da título a «El corazón helado»?",
+            options: ["Miguel Hernández", "Antonio Machado", "Federico García Lorca", "Luis de Góngora"],
+            ans: 1,
+            exp: "Proviene de «Proverbios y cantares» de Antonio Machado."
+          },
+          {
+            q: "¿Qué expresa la perífrasis «ha de helarte el corazón»?",
+            options: ["Duda", "Un destino o advertencia inevitable (haber de + infinitivo)", "Un recuerdo alegre", "Una orden en pasado"],
+            ans: 1,
+            exp: "«Haber de + infinitivo» tiene tono solemne y valor de necesidad o destino."
+          },
+          {
+            q: "¿Qué tema central articula «El corazón helado»?",
+            options: ["La rivalidad deportiva", "La memoria familiar y las consecuencias heredadas de la Guerra Civil y la dictadura", "La conquista del espacio", "La gastronomía medieval"],
+            ans: 1,
+            exp: "Aborda el cruce entre los herederos de vencedores y vencidos."
+          },
+          {
+            q: "¿En qué modo verbal está «guarde» en «te guarde Dios»?",
+            options: ["Presente de subjuntivo (valor desiderativo)", "Presente de indicativo", "Pretérito imperfecto", "Condicional"],
+            ans: 0,
+            exp: "Las fórmulas de deseo como 'ojalá' o 'te guarde Dios' exigen subjuntivo."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "La Memoria como Deber Ético y Narrativo",
+        keywords: "memoria historica olvido silencio democracia etica",
+        lead: "Por qué la narrativa de Almudena Grandes insistió en dar nombre, rostro y voz a los vencidos y a las personas comunes olvidadas por la historia oficial.",
+        sections: [
+          {
+            title: "6.1 Clave Crítica",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Un país no puede mirar con tranquilidad hacia el futuro si se niega a conocer qué ocurrió realmente con sus abuelos.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis del pensamiento ético y memorialista de Almudena Grandes</span>
+                  ${audioBtn('Un país no puede mirar con tranquilidad hacia el futuro si se niega a conocer qué ocurrió realmente con sus abuelos.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.2 Análisis de Estructuras",
+            html: `
+              <ul>
+                <li><strong>Condicional real («si se niega»):</strong> El uso de presente de indicativo tras <em>si</em> subraya una ley social vigente en el presente.</li>
+                <li><strong>Novela coral e histórica:</strong> Combinación rigurosa de documentación archivística con personajes de carne y hueso.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué relación establece la autora entre memoria histórica y futuro democrático?",
+            options: ["Que olvidar es obligatorio", "Que conocer el pasado es indispensable para construir un futuro sano y justo", "Que la historia solo interesa a los militares", "Que no existen archivos"],
+            ans: 1,
+            exp: "Su narrativa entiende la memoria como una herramienta de reparación y conciencia ciudadana."
+          },
+          {
+            q: "¿Qué tiempo y modo verbal siguen a «si» en «si se niega a conocer»?",
+            options: ["Presente de indicativo", "Presente de subjuntivo", "Futuro simple", "Imperativo"],
+            ans: 0,
+            exp: "En español, «si» en condicionales reales nunca lleva presente de subjuntivo."
+          },
+          {
+            q: "¿Cómo se inspira el gran ciclo histórico de Almudena Grandes?",
+            options: ["En los Episodios Nacionales de Benito Pérez Galdós", "En la novela policíaca nórdica", "En los manuales de ingeniería", "En la poesía épica latina"],
+            ans: 0,
+            exp: "Bautizó su serie «Episodios de una guerra interminable» en homenaje directo a Galdós."
+          },
+          {
+            q: "¿Quiénes suelen ser los protagonistas en sus novelas históricas?",
+            options: ["Exclusivamente reyes y emperadores", "Personas corrientes cuyas vidas cotidianas fueron atravesadas por la historia", "Criaturas mitológicas", "Astronautas"],
+            ans: 1,
+            exp: "Da protagonismo a ciudadanos anónimos, resistentes, mujeres y familias comunes."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«Inés y la alegría» (2010): El Valle de Arán y la Resistencia",
+        keywords: "ines y la alegria 2010 episodios guerra interminable maquis cocina",
+        lead: "Primera entrega de los 'Episodios de una guerra interminable': la invasión del Valle de Arán en 1944 y el coraje cotidiano de Inés a través de la cocina.",
+        sections: [
+          {
+            title: "7.1 Clave de la Obra",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En plena posguerra, cocinar para los que luchan y mantener la alegría no es un detalle menor: es una forma silenciosa de resistencia.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>Inés y la alegría</em> (2010) — Pirineos, 1944</span>
+                  ${audioBtn('En plena posguerra, cocinar para los que luchan y mantener la alegría no es un detalle menor: es una forma silenciosa de resistencia.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.2 Análisis del Contraste Léxico",
+            html: `
+              <ul>
+                <li><strong>Epígrafe de sabor y libertad:</strong> Almudena Grandes vincula la gastronomía (emblema de afecto y dignidad) con la resistencia antifranquista.</li>
+                <li><strong>«No es... sino / es una forma...»:</strong> Estructura enfática que redefine un acto cotidiano como gesto político.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué episodio histórico real sirve de marco a «Inés y la alegría»?",
+            options: ["La invasión del Valle de Arán por los maquis en 1944", "La batalla de Lepanto", "La guerra de Cuba", "El Descubrimiento de América"],
+            ans: 0,
+            exp: "Abre la serie «Episodios de una guerra interminable» ambientándose en los Pirineos en 1944."
+          },
+          {
+            q: "¿Qué actividad cotidiana se convierte en símbolo de resistencia y cuidado en la novela?",
+            options: ["La cocina", "La esgrima", "La aviación", "La astronomía"],
+            ans: 0,
+            exp: "Los fogones y el alimento expresan solidaridad y disfrute frente a la escasez."
+          },
+          {
+            q: "¿Qué número ocupa «Inés y la alegría» dentro de la serie «Episodios de una guerra interminable»?",
+            options: ["El primero", "El tercero", "El quinto", "No pertenece a la serie"],
+            ans: 0,
+            exp: "Es la primera novela de la serie publicada en 2010."
+          },
+          {
+            q: "¿Qué significa «en plena posguerra»?",
+            options: ["Muchos siglos antes de la guerra", "En el momento más crudo e inmediato tras el fin de la guerra", "Durante una fiesta", "En el futuro"],
+            ans: 1,
+            exp: "«En pleno/a + sustantivo» intensifica la ubicación en el centro de un periodo."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "«El lector de Julio Verne» (2012): Infancia y Guerrilla Rural",
+        keywords: "el lector de julio verne 2012 nino guardia civil jaen libros",
+        lead: "La historia de Nino, hijo de un guardia civil en la sierra de Jaén (1947), que descubre el valor de la lectura y la empatía gracias a Pepe el Portugués.",
+        sections: [
+          {
+            title: "8.1 Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Los libros no solo enseñan a soñar con islas lejanas: enseñan a mirar con ojos propios lo que ocurre al otro lado de la puerta.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>El lector de Julio Verne</em> (2012) — Sierra de Jaén, 1947</span>
+                  ${audioBtn('Los libros no solo enseñan a soñar con islas lejanas: enseñan a mirar con ojos propios lo que ocurre al otro lado de la puerta.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.2 Análisis Temático",
+            html: `
+              <ul>
+                <li><strong>La mirada infantil como prisma:</strong> Al narrar desde la inocencia curiosa de un niño de nueve años, la violencia del «trienio del terror» resulta aún más conmovedora.</li>
+                <li><strong>El poder emancipador de la lectura:</strong> Julio Verne y las novelas de aventuras abren un espacio de libertad mental imposible de vigilar.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Quién es el misterioso vecino que presta libros a Nino en «El lector de Julio Verne»?",
+            options: ["Pepe el Portugués", "Don Quijote", "El cura", "Un alcalde"],
+            ans: 0,
+            exp: "Pepe el Portugués introduce a Nino en la lectura y se convierte en su referente ético."
+          },
+          {
+            q: "¿Por qué es eficaz usar el punto de vista de un niño de nueve años?",
+            options: ["Porque simplifica los nombres", "Porque su mirada limpia contrasta dolorosamente con la violencia de los adultos", "Porque no hay diálogos", "Porque ocurre en otro planeta"],
+            ans: 1,
+            exp: "La inocencia infantil intensifica la empatía del lector frente a la injusticia."
+          },
+          {
+            q: "¿En qué región de España transcurre la novela?",
+            options: ["En un pueblo de la sierra de Jaén (Andalucía)", "En las Islas Canarias", "En Galicia", "En Mallorca"],
+            ans: 0,
+            exp: "Ambientada en Fuensanta de Martos, en la sierra sur de Jaén, hacia 1947."
+          },
+          {
+            q: "¿Qué función cumple la lectura en la formación de Nino?",
+            options: ["Lo aleja de la realidad", "Despierta su pensamiento crítico y su libertad interior", "Lo obliga a dejar la escuela", "Lo vuelve indiferente"],
+            ans: 1,
+            exp: "Leer le permite cuestionar el entorno rígido de la casa cuartel."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "«Las tres bodas de Manolita» (2014): Solidaridad Femenina",
+        keywords: "las tres bodas de manolita 2014 madrid posguerra mujeres solidaridad",
+        lead: "En el Madrid hambriento y solidario de la posguerra, la joven Manolita asume el cuidado de su familia y ayuda a los presos de la cárcel de Porlier.",
+        sections: [
+          {
+            title: "9.1 Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Cuando todo faltaba en las casas, lo que sostenía a la gente era la red invisible de vecinas, madres y hermanas que se negaban a rendirse.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>Las tres bodas de Manolita</em> (2014) — Madrid de la posguerra</span>
+                  ${audioBtn('Cuando todo faltaba en las casas, lo que sostenía a la gente era la red invisible de vecinas, madres y hermanas que se negaban a rendirse.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.2 Análisis de la Voz Coral",
+            html: `
+              <ul>
+                <li><strong>Epica de los cuidados:</strong> Grandes reivindica el trabajo invisible y la entereza de las mujeres que sostuvieron la vida cotidiana durante los años más duros.</li>
+                <li><strong>«Negarse a + infinitivo»:</strong> Expresa rechazo firme y persistente (PT: <em>recusar-se a</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué destaca principalmente «Las tres bodas de Manolita»?",
+            options: ["Las grandes batallas navales", "La solidaridad femenina y la supervivencia cotidiana en el Madrid de la posguerra", "La vida en un palacio", "La emigración a Oriente"],
+            ans: 1,
+            exp: "Es un homenaje a la resistencia moral de las mujeres comunes en tiempos de carestía."
+          },
+          {
+            q: "¿Cómo se traduce «se negaban a rendirse» al portugués?",
+            options: ["Aceitavam render-se", "Recusavam-se a render-se", "Esqueciam de lutar", "Tinham medo"],
+            ans: 1,
+            exp: "«Negarse a + infinitivo» equivale a 'recusar-se a'."
+          },
+          {
+            q: "¿En qué año se publicó «Las tres bodas de Manolita»?",
+            options: ["1994", "2002", "2014", "2022"],
+            ans: 2,
+            exp: "Fue la tercera entrega de los «Episodios de una guerra interminable»."
+          },
+          {
+            q: "¿Qué rasgo distingue a la protagonista Manolita Perales?",
+            options: ["La indiferencia", "El coraje práctico, el humor y la lealtad hacia su familia y vecinos", "El aislamiento", "La avaricia"],
+            ans: 1,
+            exp: "Manolita encarna la dignidad vital del Madrid popular."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "«Los pacientes del doctor García» y «La madre de Frankenstein»",
+        keywords: "pacientes del doctor garcia 2017 madre de frankenstein 2020 aurora rodriguez",
+        lead: "La madurez de los Episodios: redes de espionaje antifranquista (2017) y la historia de la psiquiatría en la España de los años cincuenta (2020).",
+        sections: [
+          {
+            title: "10.1 Clave Crítica",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En los años cincuenta, entre la ciencia silenciada y el encierro, la locura de un país se reflejaba como en un espejo dentro de un manicomio.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>La madre de Frankenstein</em> (2020) — Ciempozuelos, Madrid</span>
+                  ${audioBtn('En los años cincuenta, entre la ciencia silenciada y el encierro, la locura de un país se reflejaba como en un espejo dentro de un manicomio.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.2 Análisis de Amplitud Temática",
+            html: `
+              <ul>
+                <li><strong>Premio Nacional de Narrativa (2018):</strong> Concedido por <em>Los pacientes del doctor García</em> (2017), que enlaza la Guerra Civil con la Europa de posguerra y la huida de nazis hacia América.</li>
+                <li><strong>Personaje real:</strong> En <em>La madre de Frankenstein</em> (2020), Grandes recrea el caso real de Aurora Rodríguez Carballeira en el manicomio de Ciempozuelos.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Con qué novela ganó Almudena Grandes el Premio Nacional de Narrativa en 2018?",
+            options: ["Las edades de Lulú", "Los pacientes del doctor García", "Atlas de geografía humana", "Modelos de mujer"],
+            ans: 1,
+            exp: "La novela conecta la resistencia española con redes internacionales de posguerra."
+          },
+          {
+            q: "¿En qué institución transcurre gran parte de «La madre de Frankenstein» (2020)?",
+            options: ["En el manicomio femenino de Ciempozuelos", "En un teatro de ópera", "En un faro costero", "En una mina"],
+            ans: 0,
+            exp: "Recrea el ambiente represivo y psiquiátrico de la España de los años cincuenta."
+          },
+          {
+            q: "¿Qué figura histórica real inspira a «la madre de Frankenstein» en la novela?",
+            options: ["Isabel la Católica", "Aurora Rodríguez Carballeira", "Santa Teresa de Jesús", "Emilia Pardo Bazán"],
+            ans: 1,
+            exp: "Madre de Hildegart Rodríguez, su trágica historia es explorada con rigor literario."
+          },
+          {
+            q: "¿Qué género mezcla «Los pacientes del doctor García» con la novela histórica?",
+            options: ["La novela de espionaje e intriga internacional", "La comedia pastoril", "La fábula de animales", "El manual de física"],
+            ans: 0,
+            exp: "Combina investigación histórica con tensión de thriller."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "«Modelos de mujer» (1996) y el Cuento Contemporáneo",
+        keywords: "modelos de mujer 1996 cuentos relatos cortos mujeres",
+        lead: "La maestría de Grandes en la distancia corta: retratos agudos de mujeres reales que desmontan los estereotipos de la feminidad perfecta.",
+        sections: [
+          {
+            title: "11.1 Clave Estilística",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Ninguna mujer de verdad cabe en un molde único: todas son, a la vez, fuertes y vulnerables, irónicas y apasionadas.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>Modelos de mujer</em> (1996) — Siete relatos breves</span>
+                  ${audioBtn('Ninguna mujer de verdad cabe en un molde único: todas son, a la vez, fuertes y vulnerables, irónicas y apasionadas.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.2 Análisis de Oficio",
+            html: `
+              <ul>
+                <li><strong>Ironía del título:</strong> «Modelos de mujer» juega con el doble sentido entre 'modelo ideal' y 'variedad de tipos humanos'.</li>
+                <li><strong>«Caber en un molde»:</strong> El verbo <em>caber</em> es altamente irregular en español (<em>quepo, cupe, cabré</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué doble sentido sugiere el título «Modelos de mujer»?",
+            options: ["Solo pasarela de moda", "Tanto 'ejemplo ideal' como 'distintas formas posibles de ser mujer'", "Estatuas antiguas", "Recetas de cocina"],
+            ans: 1,
+            exp: "La ironía desmonta la idea de un patrón único de feminidad."
+          },
+          {
+            q: "¿Cuál es la 1ª persona singular del presente de indicativo del verbo «caber»?",
+            options: ["Cabo", "Quepo", "Cabeo", "Quiepo"],
+            ans: 1,
+            exp: "«Caber» tiene una conjugación muy irregular: yo quepo, tú cabes, él cabe..."
+          },
+          {
+            q: "¿En qué año se publicó la colección «Modelos de mujer»?",
+            options: ["1982", "1996", "2010", "2021"],
+            ans: 1,
+            exp: "Publicada en 1996, reúne siete relatos emblemáticos."
+          },
+          {
+            q: "¿Qué rasgo define a las protagonistas de sus cuentos?",
+            options: ["Son personajes planos sin contradicciones", "Son mujeres complejas, contradictorias y profundamente humanas", "Nunca toman decisiones", "Viven aisladas de la historia"],
+            ans: 1,
+            exp: "La complejidad psicológica es una marca constante en toda la obra de Almudena Grandes."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "«Todo va a mejorar» (2022) y el Legado de Almudena Grandes",
+        keywords: "todo va a mejorar 2022 legado madrid premio nacional cierre",
+        lead: "Cierre del manual con su novela póstuma y un balance de su aporte imprescindible a las letras españolas contemporáneas (1960–2021).",
+        sections: [
+          {
+            title: "12.1 Síntesis de su Aporte",
+            html: `
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Eje de su Obra</th><th>Legado Fundamental</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Voz femenina</strong></td><td>Construyó protagonistas libres, complejas y protagonistas de su propio deseo y destino.</td></tr>
+                    <tr><td><strong>Memoria histórica</strong></td><td>Recuperó la dignidad narrativa de los vencidos y de la España cotidiana del siglo XX.</td></tr>
+                    <tr><td><strong>Madrid como patria</strong></td><td>Convirtió los barrios, cafés y calles de Madrid en un territorio literario inmortal.</td></tr>
+                    <tr><td><strong>Compromiso cívico</strong></td><td>Unió el rigor literario con sus columnas periodísticas y su defensa de los derechos democráticos.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cómo se titula la novela distópica póstuma de Almudena Grandes publicada en 2022?",
+            options: ["Todo va a mejorar", "El corazón helado", "Las edades de Lulú", "Castillos de cartón"],
+            ans: 0,
+            exp: "Publicada póstumamente en 2022, ofrece una fábula política contemporánea."
+          },
+          {
+            q: "¿Qué ciudad fue el centro emocional y literario de toda la vida de Almudena Grandes?",
+            options: ["Madrid", "Lisboa", "París", "Milán"],
+            ans: 0,
+            exp: "Nacida en Madrid en 1960, fue nombrada Hija Predilecta de la ciudad."
+          },
+          {
+            q: "¿En qué año falleció Almudena Grandes?",
+            options: ["2010", "2016", "2021", "2025"],
+            ans: 2,
+            exp: "Falleció en noviembre de 2021, dejando una obra monumental."
+          },
+          {
+            q: "¿Qué combinación distingue mejor el estilo global de Almudena Grandes?",
+            options: ["Indiferencia emocional y frases vacías", "Pasión narrativa, profundidad psicológica, humor y conciencia histórica", "Exclusivamente ensayos técnicos", "Negación de la memoria"],
+            ans: 1,
+            exp: "Su narrativa une la tradición realista galdosiana con una sensibilidad plenamente contemporánea."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 1,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function selectModule(id) {
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" ${mod.id === 1 ? 'disabled' : ''} onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Almudena Grandes</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="selectModule(State.currentId)">← Volver a la Unidad ${State.currentId}</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Almudena Grandes</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
