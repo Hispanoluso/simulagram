@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: Cuentos y Obra de Roberto Fontanarrosa (6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Rosarino, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Rioplatense */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Café de barrio */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 340px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.68;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION (6 EJES • 12 UNIDADES) */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #d97706, #b91c1c);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card p { margin-bottom: 0.9rem; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.4rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">RF</div>
+        <div class="brand-text">
+          <h1>Roberto Fontanarrosa</h1>
+          <span>6 Ejes • 12 Unidades • Cuentos y Obra</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar cuento, personaje o tema..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ 12 Unidades</button>
+        <span class="breadcrumb" id="breadcrumb">Eje 1 • Unidad 1 de 12</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-AR" selected>Río de la Plata (es-AR)</option>
+            <option value="es-ES">España (es-ES)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_fontanarrosa_local_v1';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 1;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-AR',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES SOBRE ROBERTO "EL NEGRO" FONTANARROSA
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: El Fútbol como Mito y Tragedia Cotidiana" },
+      { id: 2, title: "Eje 2: La Mesa de los Galanes y la Oralidad Rosarina" },
+      { id: 3, title: "Eje 3: Historieta, Sátira y Parodia (Inodoro y Boogie)" },
+      { id: 4, title: "Eje 4: El Absurdo, la Ironía y el Humor Negro" },
+      { id: 5, title: "Eje 5: Lengua, Mala Palabra y Elogio de la Oralidad" },
+      { id: 6, title: "Eje 6: Novelas, Amistad y Legado Cultural" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«19 de diciembre de 1971»: La Épica del Hincha",
+        keywords: "19 de diciembre de 1971 rosario central newells viejo casale futbol",
+        lead: "El cuento futbolero más célebre de Fontanarrosa: cómo un partido histórico (la palomita de Poy) se transforma en leyenda, cábala y sacrificio ritual.",
+        sections: [
+          {
+            title: "1.1 Excerto y Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El Viejo Casale no había visto nunca perder a Central en un clásico... Por eso, antes del partido del 19 de diciembre de 1971, los muchachos se convencieron de que había que llevarlo a la cancha como fuera.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis narrativa de <em>19 de diciembre de 1971</em> (incluido en <em>El mundo ha vivido equivocado</em>, 1982)</span>
+                  ${audioBtn('El Viejo Casale no había visto nunca perder a Central en un clásico. Por eso, antes del partido del 19 de diciembre de 1971, los muchachos se convencieron de que había que llevarlo a la cancha como fuera.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.2 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>El fútbol como épica popular:</strong> Fontanarrosa eleva la superstición del hincha (la cábala del Viejo Casale, que se había muerto antes del partido) al rango de tragedia cómica y ritual comunitario.</li>
+                <li><strong>«Como fuera» (Imperfecto de subjuntivo):</strong> Locución concesiva-modal que equivale a <em>de cualquier manera / a toda costa</em> (en PT: <em>de qualquer jeito</em>).</li>
+                <li><strong>Léxico rioplatense del fútbol:</strong> <em>cancha</em> (estadio / campo), <em>clásico</em> (derbi local entre Rosario Central y Newell's Old Boys), <em>los muchachos</em> (el grupo de amigos).</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Término rioplatense</th><th>Equivalente en PT-BR / Uso</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>La cancha</strong></td><td>Estadio o campo de juego (PT: <em>o estádio / o campo</em>).</td></tr>
+                    <tr><td><strong>Como fuera</strong></td><td>Expresión de determinación (PT: <em>fosse como fosse / de qualquer jeito</em>).</td></tr>
+                    <tr><td><strong>Había que llevarlo</strong></td><td>Perífrasis impersonal de obligación en pasado (PT: <em>tinha que levá-lo</em>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué evento real sirve de telón de fondo al cuento «19 de diciembre de 1971»?",
+            options: ["La final del Mundial de 1978", "El clásico rosarino entre Rosario Central y Newell's (la palomita de Aldo Poy)", "Un partido de la Copa Libertadores en Montevideo", "Un torneo juvenil"],
+            ans: 1,
+            exp: "El cuento mitifica la histórica semifinal del Torneo Nacional de 1971 ganada por Rosario Central."
+          },
+          {
+            q: "¿Qué significa la expresión «como fuera» en «había que llevarlo a la cancha como fuera»?",
+            options: ["Afuera del estadio", "De cualquier manera / a toda costa", "Sin permiso", "Con calma"],
+            ans: 1,
+            exp: "Es una fórmula habitual con imperfecto de subjuntivo que expresa resolución absoluta."
+          },
+          {
+            q: "¿Qué rasgo del Viejo Casale explica la obsesión de los protagonistas?",
+            options: ["Que nunca había visto perder a Rosario Central contra su clásico rival", "Que era el árbitro del partido", "Que había diseñado la camiseta", "Que vivía en Europa"],
+            ans: 0,
+            exp: "Su condición de amuleto infalible convierte su muerte en un problema dramático para las cábalas del grupo."
+          },
+          {
+            q: "¿En qué libro de cuentos apareció «19 de diciembre de 1971»?",
+            options: ["El mundo ha vivido equivocado (1982)", "Best Seller (1981)", "El área 18 (1982)", "La gansada (1985)"],
+            ans: 0,
+            exp: "Es el relato más famoso de la colección «El mundo ha vivido equivocado»."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Memorias de un wing derecho»: El Oficio y la Melancolía",
+        keywords: "memorias de un wing derecho futbol cuento humor nostalgia",
+        lead: "Un relato entrañable que retrata el fútbol amateur y profesional desde la perspectiva de un puntero derecho veterano, entre el talento natural y la picaresca.",
+        sections: [
+          {
+            title: "2.1 Excerto y Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Uno no es que fuera un fenómeno, pero cuando me dejaban el callejón libre por la raya, yo sabía perfectamente cómo desbordar al marcador.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis estilística de <em>Memorias de un wing derecho</em> — Oralidad y jerga futbolera</span>
+                  ${audioBtn('Uno no es que fuera un fenómeno, pero cuando me dejaban el callejón libre por la raya, yo sabía perfectamente cómo desbordar al marcador.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.2 Análisis Estilístico",
+            html: `
+              <ul>
+                <li><strong>Modestia irónica («No es que fuera...»):</strong> Estructura negativa con imperfecto de subjuntivo usada para atenuar la propia vanidad antes de contar una hazaña.</li>
+                <li><strong>Léxico táctico clásico:</strong> <em>wing derecho</em> (puntero derecho / ponta-direita en PT), <em>la raya</em> (línea lateral), <em>desbordar</em> (superar en velocidad por la banda).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué modo verbal activa la estructura «no es que fuera»?",
+            options: ["Indicativo", "Subjuntivo (imperfecto de subjuntivo)", "Imperativo", "Condicional"],
+            ans: 1,
+            exp: "«No es que + verbo» descarta una interpretación o modestia y exige modo subjuntivo."
+          },
+          {
+            q: "¿Qué posición en el campo es un «wing derecho»?",
+            options: ["Portero", "Extremo / puntero derecho (ponta-direita)", "Defensor central", "Árbitro"],
+            ans: 1,
+            exp: "Anglicismo clásico muy arraigado en el fútbol rioplatense del siglo XX."
+          },
+          {
+            q: "¿Qué significa «desbordar al marcador»?",
+            options: ["Salir del campo", "Superar al defensor rival por la banda", "Hacer una falta", "Patear al córner"],
+            ans: 1,
+            exp: "Es el movimiento ofensivo típico del extremo pegado a la línea lateral."
+          },
+          {
+            q: "¿Cuál es el tono predominante en los cuentos futboleros de Fontanarrosa?",
+            options: ["Rigor estadístico frío", "Humor afectuoso, nostalgia y oído fino para el habla popular", "Tragedia griega sin humor", "Manual técnico"],
+            ans: 1,
+            exp: "El Negro combina ternura, épica barrial y una capacidad única para reproducir la oralidad."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«La mesa de los galanes»: El Café como Parlamento",
+        keywords: "la mesa de los galanes cafe el cairo rosario oralidad amigos",
+        lead: "Inspirada en las tertulias reales del bar El Cairo en Rosario, la mesa de amigos es el escenario donde todo tema —del amor a la filosofía— se discute con absoluta seriedad absurda.",
+        sections: [
+          {
+            title: "3.1 Excerto y Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En la mesa no hace falta resolver los problemas del mundo; alcanza con tener una buena teoría, un café cargado y dos amigos que te discutan todo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis temática de <em>La mesa de los galanes</em> (1995) — El café El Cairo, Rosario</span>
+                  ${audioBtn('En la mesa no hace falta resolver los problemas del mundo; alcanza con tener una buena teoría, un café cargado y dos amigos que te discutan todo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.2 Análisis Pragmático y Cultural",
+            html: `
+              <ul>
+                <li><strong>El bar como espacio literario:</strong> Como el café porteño o el bar de barrio, la mesa es un microcosmos democrático donde conviven la erudición callejera y la exageración amistosa.</li>
+                <li><strong>«No hace falta + infinitivo»:</strong> Expresa ausencia de necesidad (PT: <em>não precisa / não é necessário</em>).</li>
+                <li><strong>Subjuntivo en relativa inespecífica:</strong> «dos amigos que te <em>discutan</em> todo».</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué famoso bar de Rosario está ligado históricamente a «La mesa de los galanes»?",
+            options: ["Café Tortoni", "Bar El Cairo", "Bar Británico", "La Biela"],
+            ans: 1,
+            exp: "El Cairo, en la esquina de Santa Fe y Sarmiento en Rosario, era el lugar de reunión habitual de Fontanarrosa y sus amigos."
+          },
+          {
+            q: "¿Qué significa la perífrasis «no hace falta resolver»?",
+            options: ["Está prohibido resolver", "No es necesario resolver", "Es imposible resolver", "Hay que resolver"],
+            ans: 1,
+            exp: "«Hacer falta» equivale a 'ser necesario'; en negativa niega la obligación."
+          },
+          {
+            q: "¿Por qué está en subjuntivo «discutan» en «dos amigos que te discutan todo»?",
+            options: ["Por referirse a un perfil inespecífico o ideal de amigos", "Por ser pasado", "Por ser una orden", "Por error"],
+            ans: 0,
+            exp: "Las oraciones relativas con antecedente inespecífico piden subjuntivo."
+          },
+          {
+            q: "¿Qué rasgo lingüístico hace memorables los diálogos de la mesa?",
+            options: ["El uso de latín clásico", "La fidelidad a la cadencia, las pausas y el humor de la conversación oral argentina", "La ausencia de adjetivos", "El estilo telegráfico"],
+            ans: 1,
+            exp: "Fontanarrosa fue un maestro indiscutido del oído literario."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«El mundo ha vivido equivocado» (1982): La Lógica del Bar",
+        keywords: "el mundo ha vivido equivocado 1982 dialogos absurdo humor",
+        lead: "Dos amigos discuten en un café si realmente vale la pena el esfuerzo de las grandes gestas de la humanidad, llegando a conclusiones tan disparatadas como hilarantes.",
+        sections: [
+          {
+            title: "4.1 Excerto y Clave del Relato",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¡Pero escuchame una cosa! Si te quedás pensando todo el día, al final el mundo ha vivido equivocado desde el principio.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis estilística de <em>El mundo ha vivido equivocado</em> (1982)</span>
+                  ${audioBtn('Pero escuchame una cosa. Si te quedás pensando todo el día, al final el mundo ha vivido equivocado desde el principio.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.2 Análisis del Imperativo Voseante",
+            html: `
+              <ul>
+                <li><strong>«Escuchame» (sin tilde):</strong> En el voseo rioplatense, el imperativo afirmativo de <em>vos</em> es <em>escuchá</em>; al añadir el pronombre enclítico <em>me</em>, resulta palabra grave terminada en vocal (<em>es-cu-CHA-me</em>), por lo que <strong>no lleva tilde</strong>.</li>
+                <li><strong>«Si te quedás pensando»:</strong> Condicional de tipo 1 en voseo + perífrasis durativa (<em>quedar + gerundio</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué la forma voseante «escuchame» NO lleva tilde gráfica?",
+            options: ["Porque es aguda", "Porque es palabra grave terminada en vocal (es-cu-CHA-me)", "Por ser extranjerismo", "Porque los imperativos nunca llevan tilde"],
+            ans: 1,
+            exp: "Al unirse 'me' al imperativo 'escuchá', la palabra pasa a ser grave terminada en vocal y pierde la tilde."
+          },
+          {
+            q: "¿Qué tipo de verbo compuesto es «ha vivido» en el título?",
+            options: ["Pretérito perfecto compuesto", "Pretérito pluscuamperfecto", "Futuro compuesto", "Condicional compuesto"],
+            ans: 0,
+            exp: "Se forma con el presente de «haber» («ha») + participio («vivido»)."
+          },
+          {
+            q: "¿Qué contraste cómico sostiene el cuento?",
+            options: ["La solemnidad de los temas filosóficos frente a la banalidad de los argumentos de café", "El campo vs. la ciudad", "El frío vs. el calor", "La ciencia vs. el arte"],
+            ans: 0,
+            exp: "Es el choque entre un registro pretendidamente serio y una lógica absurdamente doméstica."
+          },
+          {
+            q: "En voseo rioplatense, «te quedás» corresponde en tuteo estándar a:",
+            options: ["Te quedas", "Te quedaste", "Te quedarás", "Te quedes"],
+            ans: 0,
+            exp: "Ambas son formas de 2ª persona singular del presente de indicativo."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«Inodoro Pereyra, el renegau» (1972): Parodia del Gauchesco",
+        keywords: "inodoro pereyra el renegau mendieta eulogia gauchesca martin fierro",
+        lead: "La gran creación gráfica de Fontanarrosa: un gaucho filosófico, su perro parlante Mendieta y su esposa Eulogia, parodiando con ternura la tradición del Martín Fierro.",
+        sections: [
+          {
+            title: "5.1 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¡Qué lo parió, Mendieta! —dijo Inodoro—. Uno que es pobre pero honrau, y resulta que hasta el destino nos hace gambetas en la pampa.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis estilística de <em>Inodoro Pereyra</em> — Registro gauchesco humorístico</span>
+                  ${audioBtn('Qué lo parió, Mendieta, dijo Inodoro. Uno que es pobre pero honrau, y resulta que hasta el destino nos hace gambetas en la pampa.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.2 Análisis de la Parodia Lingüística",
+            html: `
+              <ul>
+                <li><strong>Diálogos filosóficos con Mendieta:</strong> El perro Mendieta actúa como un Sancho Panza criollo que baja a tierra los delirios verbales de su amo con su célebre «¡Qué lo parió!».</li>
+                <li><strong>Fonética rural estilizada («renegau», «honrau»):</strong> El cierre del diptongo <em>-ado → -au</em> imita con humor el habla rural rioplatense.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué obra clásica argentina parodia principalmente «Inodoro Pereyra»?",
+            options: ["Rayuela", "El Martín Fierro y la literatura gauchesca", "Ficciones", "El túnel"],
+            ans: 1,
+            exp: "Inodoro reinterpreta en clave de humor y juegos de palabras el imaginario gaucho tradicional."
+          },
+          {
+            q: "¿Quién es el fiel perro parlante que acompaña a Inodoro Pereyra?",
+            options: ["Mendieta", "Boogie", "Casale", "Eulogia"],
+            ans: 0,
+            exp: "Mendieta es el contrapunto irónico y sensato de Inodoro."
+          },
+          {
+            q: "¿Qué fenómeno fonético representan formas como «renegau» y «honrau»?",
+            options: ["Debilitamiento/caída de la -d- intervocálica en el participio -ado → -au", "Yeísmo", "Ceceo", "Aspiración de la s"],
+            ans: 0,
+            exp: "Es un rasgo típico de la representación literaria del habla rural."
+          },
+          {
+            q: "¿Qué significa la expresión futbolera «hacer gambetas» aplicada al destino?",
+            options: ["Ayudar en línea recta", "Esquivar o engañar con fintas y rodeos", "Correr despacio", "Dormir"],
+            ans: 1,
+            exp: "«Gambeta» significa regate / drible en el fútbol rioplatense."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«Boogie, el aceitoso» (1972): Sátira de la Violencia",
+        keywords: "boogie el aceitoso historieta satira cine accion humor negro",
+        lead: "Un mercenario brutal, cínico y absurdo que nació como parodia de Harry el Sucio y las películas estadounidenses de acción de la Guerra Fría.",
+        sections: [
+          {
+            title: "6.1 Clave Crítica de la Obra",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Boogie no es un héroe: es la caricatura feroz del machismo, el belicismo y el cinismo moderno llevados hasta el absurdo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Análisis crítico de <em>Boogie, el aceitoso</em> (creado en 1972)</span>
+                  ${audioBtn('Boogie no es un héroe: es la caricatura feroz del machismo, el belicismo y el cinismo moderno llevados hasta el absurdo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.2 Análisis de la Sátira",
+            html: `
+              <ul>
+                <li><strong>Parodia del thriller:</strong> Frases secas, humor negro extremo y crítica implícita a la cultura de la violencia armada y los estereotipos de Hollywood.</li>
+                <li><strong>Minimalismo verbal:</strong> A diferencia de los largos parlamentos de Inodoro o la mesa de café, Boogie habla con laconismo frío.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tipo de personajes y cultura satiriza «Boogie, el aceitoso»?",
+            options: ["A los poetas románticos", "Al cine de acción violento, el mercenarismo y el machismo estereotipado", "A los pintores impresionistas", "A los pescadores"],
+            ans: 1,
+            exp: "La exageración brutal de Boogie deja en evidencia el absurdo de la violencia glorificada."
+          },
+          {
+            q: "¿Cómo es el estilo verbal característico de Boogie?",
+            options: ["Largo y poético", "Lacónico, seco y cínico", "En verso alejandrino", "Siempre en latín"],
+            ans: 1,
+            exp: "Parodia el diálogo duro del cine policial y de acción estadounidense."
+          },
+          {
+            q: "¿Qué diferencia central existe entre Inodoro Pereyra y Boogie?",
+            options: ["Ninguna", "Inodoro es verborrágico y parodia la tradición gaucha; Boogie es lacónico y parodia la violencia moderna", "Ambos viven en la pampa", "Boogie tiene un perro parlante"],
+            ans: 1,
+            exp: "Ambos muestran la versatilidad gráfica y verbal de Fontanarrosa."
+          },
+          {
+            q: "¿En qué década nacieron tanto Inodoro Pereyra como Boogie?",
+            options: ["Década de 1950", "Década de 1970 (1972)", "Década de 1990", "Década de 2010"],
+            ans: 1,
+            exp: "Ambas historietas surgieron en 1972."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«El área 18» y «Best Seller»: Parodia de los Géneros Populares",
+        keywords: "el area 18 best seller novela espionaje humor parodia",
+        lead: "En sus novelas de comienzos de los años 80, Fontanarrosa lleva el humor al terreno de la novela de espías y de aventuras internacionales.",
+        sections: [
+          {
+            title: "7.1 Clave Crítica",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En las novelas de Fontanarrosa, un espía internacional puede enfrentarse al peligro más grande y al mismo tiempo preocuparse por una pavada cotidiana.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de <em>Best Seller</em> (1981) y <em>El área 18</em> (1982)</span>
+                  ${audioBtn('En las novelas de Fontanarrosa, un espía internacional puede enfrentarse al peligro más grande y al mismo tiempo preocuparse por una pavada cotidiana.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.2 Análisis del Contraste de Registros",
+            html: `
+              <ul>
+                <li><strong>«Pavada» (rioplatense):</strong> Significa <em>tontería, insignificancia</em> (PT: <em>besteira / bobagem</em>).</li>
+                <li><strong>Parodia de James Bond:</strong> Al cruzar el espionaje global con la mentalidad doméstica argentina, el suspenso se desactiva en carcajada.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa la palabra coloquial rioplatense «pavada»?",
+            options: ["Una obra maestra", "Una tontería o cosa sin importancia", "Una tormenta", "Una avenida"],
+            ans: 1,
+            exp: "En Argentina y Uruguay, «pavada» equivale a 'tontería' o 'bobagem'."
+          },
+          {
+            q: "¿Qué género literario y cinematográfico parodian «Best Seller» y «El área 18»?",
+            options: ["La novela de espionaje y aventuras", "La tragedia isabelina", "El ensayo médico", "La poesía mística"],
+            ans: 0,
+            exp: "Juegan con los clichés de los agentes secretos y las tramas internacionales."
+          },
+          {
+            q: "¿En qué años se publicaron «Best Seller» y «El área 18»?",
+            options: ["1960 y 1961", "1981 y 1982", "1999 y 2000", "2005 y 2006"],
+            ans: 1,
+            exp: "Son dos de sus novelas más populares de inicios de los años ochenta."
+          },
+          {
+            q: "¿Qué recurso produce el efecto cómico principal?",
+            options: ["La ausencia de personajes", "La mezcla de peligro épico global con preocupaciones triviales y cotidianas", "La falta de diálogos", "El uso de rima"],
+            ans: 1,
+            exp: "La desproporción entre el marco y la reacción humana genera humor inmediato."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "«Los trenes matan a los autos» y el Humor Negro",
+        keywords: "los trenes matan a los autos humor negro ironia absurdo",
+        lead: "La precisión del remate en los cuentos cortos de Fontanarrosa: cómo un giro inesperado desmonta cualquier solemnidad.",
+        sections: [
+          {
+            title: "8.1 Clave Estilística",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Un buen cuento humorístico no necesita chistes sueltos: le basta con llevar una premisa lógica hasta sus últimas consecuencias.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Poética del relato breve en Roberto Fontanarrosa</span>
+                  ${audioBtn('Un buen cuento humorístico no necesita chistes sueltos: le basta con llevar una premisa lógica hasta sus últimas consecuencias.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.2 Análisis de Estructuras",
+            html: `
+              <ul>
+                <li><strong>«Le basta con + infinitivo»:</strong> Expresión de suficiencia (sinónimo de <em>le alcanza con</em>).</li>
+                <li><strong>Construcción del remate:</strong> La narración avanza con tono serio y objetivo para multiplicar la sorpresa del desenlace.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué expresa la construcción «le basta con llevar»?",
+            options: ["Que es insuficiente", "Que es suficiente con eso", "Que es imposible", "Que está prohibido"],
+            ans: 1,
+            exp: "«Bastar con + infinitivo» indica suficiencia."
+          },
+          {
+            q: "¿Cuál es una clave del humor narrativo en Fontanarrosa?",
+            options: ["Contar chistes inconexos", "Llevar una premisa cotidiana o lógica hasta un extremo absurdo", "Evitar cualquier diálogo", "Usar solo vocabulario técnico"],
+            ans: 1,
+            exp: "El humor surge de la coherencia interna del propio disparate."
+          },
+          {
+            q: "¿Por qué suele funcionar mejor un tono narrativo serio en el humor absurdo?",
+            options: ["Porque oculta el absurdo", "Porque el contraste intensifica la comicidad del desenlace", "Porque no se permite sonreír", "Por norma ortográfica"],
+            ans: 1,
+            exp: "La seriedad formal hace que el giro final resulte mucho más efectivo."
+          },
+          {
+            q: "El título «Los trenes matan a los autos» usa una personificación del verbo:",
+            options: ["Autos", "Matan", "Trenes", "Los"],
+            ans: 1,
+            exp: "Atribuye la acción de «matar» a un objeto mecánico."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "El Congreso de la Lengua (2004): Elogio de las Malas Palabras",
+        keywords: "congreso de la lengua 2004 rosario malas palabras oralidad",
+        lead: "La célebre intervención de Fontanarrosa en el III Congreso Internacional de la Lengua Española (Rosario, 2004): humor, lucidez y defensa de la expresividad popular.",
+        sections: [
+          {
+            title: "9.1 Excerto / Idea Central",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¿Por qué son malas las malas palabras? ¿Quién las califica así? Hay palabras que tienen una sonoridad irremplazable para expresar lo que sentimos.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de la ponencia <em>Sobre las malas palabras</em> — Congreso de la Lengua, Rosario (2004)</span>
+                  ${audioBtn('Por qué son malas las malas palabras. Quién las califica así. Hay palabras que tienen una sonoridad irremplazable para expresar lo que sentimos.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.2 Análisis Sociolingüístico",
+            html: `
+              <ul>
+                <li><strong>Vitalidad del léxico prohibido:</strong> Fontanarrosa defendió la fuerza expresiva, rítmica y catártica de las llamadas «malas palabras» como parte viva del idioma.</li>
+                <li><strong>Desacralización académica:</strong> Sin atacar a la lengua culta, propuso «amnistiar» términos cotidianos cuya sonoridad y precisión emocional no admiten sinónimos tibios.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿En qué ciudad y año pronunció Fontanarrosa su célebre discurso sobre las «malas palabras»?",
+            options: ["Madrid, 1992", "Rosario, 2004 (III Congreso Internacional de la Lengua Española)", "Buenos Aires, 2010", "Montevideo, 1999"],
+            ans: 1,
+            exp: "Ocurrió en su ciudad natal, Rosario, durante el Congreso de la Lengua de 2004."
+          },
+          {
+            q: "¿Cuál era el argumento central de Fontanarrosa a favor de ciertas malas palabras?",
+            options: ["Que deben usarse en contratos legales", "Que poseen una sonoridad y fuerza expresiva insustituibles en la lengua viva", "Que son más cortas", "Que vienen del inglés"],
+            ans: 1,
+            exp: "Destacó su valor fonético, rítmico y emocional."
+          },
+          {
+            q: "¿Qué actitud adoptó el escritor frente a la solemnidad académica?",
+            options: ["De rechazo agresivo a la lectura", "De humor lúcido y cercanía con la lengua hablada por la gente", "De silencio", "De indiferencia"],
+            ans: 1,
+            exp: "Su discurso fue ovacionado justamente por unir rigor intuitivo y humor brillante."
+          },
+          {
+            q: "La expresión «irremplazable» significa:",
+            options: ["Fácil de cambiar", "Que no puede ser sustituido por otro", "Antiguo", "Breve"],
+            ans: 1,
+            exp: "Subraya la singularidad semántica y expresiva de cada vocablo."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "El Oído Literario: Ritmo, Repetición y Silencio",
+        keywords: "oido literario ritmo dialogos oralidad escritura",
+        lead: "Cómo construir diálogos que suenen auténticos sin limitarse a transcribir una grabación real: selección, cadencia y economía verbal.",
+        sections: [
+          {
+            title: "10.1 Principios de su Escritura",
+            html: `
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Recurso</th><th>Efecto en el lector</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Voseo natural</strong></td><td>Sitúa la escena inmediatamente en el Río de la Plata sin necesidad de explicaciones externas.</td></tr>
+                    <tr><td><strong>Acotaciones mínimas</strong></td><td>Los personajes se definen por cómo hablan, qué repiten y cuándo se contradicen.</td></tr>
+                    <tr><td><strong>Tensión cómica</strong></td><td>La seriedad con que se discuten asuntos triviales produce ironía constante.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cómo logra Fontanarrosa caracterizar principalmente a sus personajes?",
+            options: ["Con largos párrafos de descripción física", "A través de su manera de hablar, sus tics verbales y sus réplicas en diálogo", "Con listas de fechas", "Con notas al pie"],
+            ans: 1,
+            exp: "La voz de cada personaje es su verdadera huella digital literaria."
+          },
+          {
+            q: "¿Qué diferencia al diálogo literario de una transcripción literal de una charla real?",
+            options: ["No hay diferencia", "El diálogo literario selecciona, condensa y da ritmo para mantener el interés y la verdad emocional", "El diálogo literario evita el humor", "Siempre usa rima"],
+            ans: 1,
+            exp: "Escribir oralidad exige oído y depuración estética."
+          },
+          {
+            q: "¿Por qué son tan efectivos los nombres propios inventados por Fontanarrosa?",
+            options: ["Porque suenan verosímiles y a la vez ligeramente cómicos", "Porque son todos monosílabos", "Porque son nombres extranjeros", "Porque no tienen apellido"],
+            ans: 0,
+            exp: "Los nombres refuerzan la atmósfera barrial e irónica."
+          },
+          {
+            q: "¿Qué aporta el voseo en sus cuentos?",
+            options: ["Un obstáculo", "Autenticidad geográfica, cercanía afectiva y musicalidad rioplatense", "Solemnidad arcaica", "Neutralidad absoluta"],
+            ans: 1,
+            exp: "Ancla la literatura en una cultura viva."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "Les Luthiers, el Guion y la Creación Colectiva",
+        keywords: "les luthiers guion humor colaboracion creatividad",
+        lead: "La faceta de Fontanarrosa como colaborador y guionista de espectáculos humorísticos junto a Les Luthiers: precisión rítmica y juego verbal.",
+        sections: [
+          {
+            title: "11.1 Clave Creativa",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El humor inteligente exige el mismo respeto por el ritmo, la pausa y la palabra exacta que cualquier otro género literario.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis de la afinidad estética entre Fontanarrosa y el humor escénico</span>
+                  ${audioBtn('El humor inteligente exige el mismo respeto por el ritmo, la pausa y la palabra exacta que cualquier otro género literario.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.2 Análisis de Oficio",
+            html: `
+              <ul>
+                <li><strong>Versatilidad autoral:</strong> Humorista gráfico, cuentista, novelista y guionista.</li>
+                <li><strong>La pausa como herramienta:</strong> Tanto en la historieta (el espacio entre viñetas) como en el escenario o el cuento, el silencio prepara el efecto cómico.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Con qué célebre grupo humorístico-musical argentino colaboró Fontanarrosa en sus guiones?",
+            options: ["Les Luthiers", "Soda Stereo", "Patricio Rey", "Serú Girán"],
+            ans: 0,
+            exp: "Compartió con Les Luthiers el gusto por la ironía refinada y la precisión verbal."
+          },
+          {
+            q: "¿Qué función cumple la pausa en el humor gráfico y literario?",
+            options: ["Ninguna", "Preparar la expectativa y potenciar el remate", "Alargar innecesariamente el texto", "Confundir al lector"],
+            ans: 1,
+            exp: "El ritmo y la pausa son esenciales en la comedia."
+          },
+          {
+            q: "¿Qué cuatro campos artísticos abarcó Fontanarrosa?",
+            options: ["Pintura al óleo, escultura, danza y ópera", "Historieta/humor gráfico, cuento, novela y guion", "Arquitectura, música clásica, cine mudo y teatro griego", "Solo periodismo deportivo"],
+            ans: 1,
+            exp: "Su obra cruza con naturalidad la palabra escrita, el dibujo y la escena."
+          },
+          {
+            q: "La expresión «palabra exacta» se vincula con:",
+            options: ["La economía y precisión estilística", "La repetición sin sentido", "La ambigüedad accidental", "El descuido"],
+            ans: 0,
+            exp: "El remate depende de elegir el término más expresivo y preciso."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "El Legado del «Negro»: Rosario, Humor y Humanidad",
+        keywords: "legado negro fontanarrosa rosario amistad humor cierre",
+        lead: "Cierre del manual con una síntesis de por qué la obra de Roberto Fontanarrosa (1944–2007) sigue siendo esencial para comprender la cultura y el español rioplatense.",
+        sections: [
+          {
+            title: "12.1 Síntesis de su Aporte",
+            html: `
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Dimensión</th><th>Aporte Fundamental</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Identidad</strong></td><td>Convirtió a Rosario y a sus cafés en territorio mítico de la literatura hispanoamericana.</td></tr>
+                    <tr><td><strong>Fútbol y cultura</strong></td><td>Rompió la frontera entre «alta cultura» y pasión popular demostrando que el fútbol también merece gran literatura.</td></tr>
+                    <tr><td><strong>Lengua viva</strong></td><td>Registró con maestría el voseo, la ironía, las pausas y la expresividad del habla cotidiana.</td></tr>
+                    <tr><td><strong>Humor como empatía</strong></td><td>Se rio de las manías humanas sin crueldad, siempre desde la ternura y la amistad.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué ciudad argentina está indisociablemente unida a la vida y la obra de Roberto Fontanarrosa?",
+            options: ["Mendoza", "Rosario", "Salta", "Bariloche"],
+            ans: 1,
+            exp: "Rosario fue su hogar, su escenario literario y el corazón de su humor."
+          },
+          {
+            q: "¿Qué barrera cultural contribuyó a derribar Fontanarrosa con sus cuentos?",
+            options: ["La frontera entre la literatura «seria» y la cultura popular del fútbol y el humor", "La diferencia entre prosa y verso", "El uso de imprentas", "La lectura en voz alta"],
+            ans: 0,
+            exp: "Demostró que la pasión futbolera y la charla de café son materia literaria de primer orden."
+          },
+          {
+            q: "¿Cómo se suele caracterizar la mirada humorística de Fontanarrosa sobre sus personajes?",
+            options: ["Cruel y distante", "Afectuosa, irónica y profundamente humana", "Indiferente", "Solemnemente trágica"],
+            ans: 1,
+            exp: "Su humor nace de la observación cariñosa de las debilidades compartidas."
+          },
+          {
+            q: "¿En qué año falleció Roberto Fontanarrosa?",
+            options: ["1995", "2001", "2007", "2015"],
+            ans: 2,
+            exp: "El «Negro» Fontanarrosa (1944–2007) dejó un legado inmenso en las letras y el humor argentino."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 1,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 1, visited: [1], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function selectModule(id) {
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" ${mod.id === 1 ? 'disabled' : ''} onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Roberto Fontanarrosa</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="selectModule(State.currentId)">← Volver a la Unidad ${State.currentId}</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Roberto Fontanarrosa</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
