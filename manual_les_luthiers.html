@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: La Obra de Les Luthiers (Biografía + 6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Teatral Porteño, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Telón */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Rioplatense */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Madera de instrumento */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 345px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #b91c1c, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-item.bio-btn {
+      background: rgba(3, 105, 161, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.45rem;
+    }
+    .nav-item.bio-btn.active { background: #0369a1; border-color: #7dd3fc; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card.reading-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f5ec 100%);
+      border-left: 5px solid var(--accent);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .section-card.reading-card h3::before {
+      background: var(--accent);
+    }
+
+    .section-card p { margin-bottom: 0.9rem; text-align: justify; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.45rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Timeline for Biography */
+    .bio-timeline {
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .bio-timeline-item {
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+    .bio-timeline-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+    }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">LL</div>
+        <div class="brand-text">
+          <h1>Les Luthiers</h1>
+          <span>Biografía • Resúmenes • 6 Ejes • Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar obra, instrumento o tema..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ Índice</button>
+        <span class="breadcrumb" id="breadcrumb">Introducción • Biografía y Obra</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-AR" selected>Río de la Plata (es-AR)</option>
+            <option value="es-ES">España (es-ES)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_les_luthiers_local_v1';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 0;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        if (State.currentId === 0) openBiographyView();
+        else renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-AR',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES CON RESÚMENES COMPLETOS PARA LECTURA EN CLASE
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: El Mito de Johann Sebastian Mastropiero" },
+      { id: 2, title: "Eje 2: Juegos de Palabras, Paronomasia y Retórica" },
+      { id: 3, title: "Eje 3: Parodia de Géneros Musicales y Culturales" },
+      { id: 4, title: "Eje 4: Sátira Política, Poder y Sociedad" },
+      { id: 5, title: "Eje 5: Instrumentos Informales y Humor Escénico" },
+      { id: 6, title: "Eje 6: Lengua Viva, Cortesía y Legado Hispánico" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "La Cantata Laxatón y el Origen de Mastropiero",
+        keywords: "cantata laxaton johann sebastian mastropiero barroco parodia",
+        lead: "Cómo una biografía ficticia y disparatada de un compositor imaginario sirvió de hilo conductor a medio siglo de humor inteligente.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "1.1 Resumen completo para leer en clase",
+            html: `
+              <p>Para unir sus obras musicales y teatrales, <strong>Les Luthiers</strong> inventó a un compositor ficticio: <strong>Johann Sebastian Mastropiero</strong>. Presentado con la seriedad de un documental académico por Marcos Mundstock, Mastropiero es un músico torpe, enamoradizo y eternamente perseguido por fracasos que, sin embargo, inspira parodias musicales magistrales.</p>
+              <p>En la <strong><em>Cantata Laxatón</em></strong> (una de sus primeras grandes piezas, estrenada en los años sesenta), el grupo toma la forma solemne de la cantata barroca —al estilo de Bach— para cantar con total seriedad la historia de un medicamento laxante. El humor nace precisamente de ese contraste entre la <strong>forma culta y solemne</strong> y un <strong>tema cotidiano y banal</strong>.</p>
+            `
+          },
+          {
+            title: "1.2 Excerto / Clave del Humor Culto",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El maestro Johann Sebastian Mastropiero compuso esta solemne cantata con la esperanza de alcanzar la gloria eterna, o al menos un alivio inmediato.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis estilística de las presentaciones de <em>Mastropiero</em></span>
+                  ${audioBtn('El maestro Johann Sebastian Mastropiero compuso esta solemne cantata con la esperanza de alcanzar la gloria eterna, o al menos un alivio inmediato.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Registro elevado vs. contenido banal:</strong> El uso de adjetivos solemnes (<em>gloria eterna</em>) junto a lo trivial (<em>alivio inmediato</em>) produce un anticlímax cómico.</li>
+                <li><strong>«Al menos»:</strong> Locución adverbial restrictiva equivalente en portugués a <em>pelo menos</em>.</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Recurso de Les Luthiers</th><th>Efecto Cómico y Didáctico</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Solemne seriedad</strong></td><td>El presentador jamás se ríe; trata el disparate como dato histórico riguroso.</td></tr>
+                    <tr><td><strong>Anticlímax verbal</strong></td><td>La frase promete grandeza y remata con un detalle doméstico o absurdo.</td></tr>
+                    <tr><td><strong>Al menos</strong></td><td>Locución adverbial útil para matizar o bajar expectativas (PT: <em>pelo menos</em>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función cumple Johann Sebastian Mastropiero en la obra de Les Luthiers?",
+            options: ["Es un compositor barroco real del siglo XVII", "Es un compositor ficticio que sirve de hilo conductor humorístico para gran parte de su repertorio", "Es el nombre de un instrumento de viento", "Es un teatro de Buenos Aires"],
+            ans: 1,
+            exp: "Mastropiero es el alter ego ficticio y desdichado a quien el grupo atribuye sus parodias musicales."
+          },
+          {
+            q: "¿De dónde nace principalmente el efecto cómico de la «Cantata Laxatón»?",
+            options: ["De gritar sin música", "Del contraste entre la música barroca solemne y un tema trivial y médico", "De cantar en silencio", "De imitar sonidos de animales"],
+            ans: 1,
+            exp: "Unir un género de alta cultura con un asunto banal genera humor inmediato."
+          },
+          {
+            q: "¿Qué significa la locución «al menos» en portugués?",
+            options: ["Pelo menos", "No máximo", "Talvez", "Sempre"],
+            ans: 0,
+            exp: "«Al menos» introduce un límite mínimo o una concesión."
+          },
+          {
+            q: "¿Qué actitud mantenía Marcos Mundstock al presentar las historias de Mastropiero?",
+            options: ["Reía antes de contar cada chiste", "Una seriedad académica impecable que potenciaba el absurdo", "Hablaba con prisa y sin pausas", "Leía siempre de espaldas al público"],
+            ans: 1,
+            exp: "La solemnidad del locutor es clave en el estilo de Les Luthiers."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Mastropiero que nunca»: La Parodia Académica",
+        keywords: "mastropiero que nunca presentacion discurso ironia",
+        lead: "El arte de imitar el tono de las conferencias, las biografías culturales y la crítica artística para desmontar la pedantería.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "2.1 Resumen completo para leer en clase",
+            html: `
+              <p>En sus espectáculos —como <strong><em>Mastropiero que nunca</em></strong> (<strong>1977</strong>)—, Les Luthiers construye un verdadero teatro de la palabra. Antes de cada pieza musical, el presentador ofrece una «introducción erudita» repleta de citas falsas, datos contradictorios y elogios que, al escucharse con atención, resultan ser insultos disimulados.</p>
+              <p>Este recurso enseña a los estudiantes a detectar la <strong>ironía fina y los matices pragmáticos</strong> del español formal: no basta con entender el significado literal de las palabras, hay que atender a la intención, la pausa y el contexto.</p>
+            `
+          },
+          {
+            title: "2.2 Clave Pragmática",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Esta obra fue recibida con gran entusiasmo por el público, que no dejó de aplaudir hasta que el maestro abandonó finalmente el escenario.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Ejemplo del doble sentido irónico típico de las introducciones de Les Luthiers</span>
+                  ${audioBtn('Esta obra fue recibida con gran entusiasmo por el público, que no dejó de aplaudir hasta que el maestro abandonó finalmente el escenario.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.3 Análisis Gramatical",
+            html: `
+              <ul>
+                <li><strong>Perífrasis «dejar de + infinitivo»:</strong> En negativa (<em>no dejó de aplaudir</em>) expresa continuidad insistente.</li>
+                <li><strong>Subjuntivo en temporal futura vs. indicativo en pasado:</strong> <em>«hasta que abandonó»</em> usa pretérito indefinido porque describe un hecho ya ocurrido.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué expresa la perífrasis «no dejó de aplaudir»?",
+            options: ["Que nadie aplaudió", "Que aplaudieron de forma continua sin parar", "Que aplaudieron una sola vez", "Que se fueron antes del concierto"],
+            ans: 1,
+            exp: "«No dejar de + infinitivo» equivale a continuar haciendo algo insistentemente."
+          },
+          {
+            q: "¿Por qué el verbo «abandonó» va en indicativo en «hasta que el maestro abandonó el escenario»?",
+            options: ["Porque relata un hecho pasado y constatado", "Porque expresa duda", "Porque es una orden", "Porque es futuro"],
+            ans: 0,
+            exp: "«Hasta que» lleva indicativo cuando refiere hechos reales del pasado, y subjuntivo cuando apunta al futuro."
+          },
+          {
+            q: "¿Qué aspecto de la cultura suelen parodiar las presentaciones habladas de Les Luthiers?",
+            options: ["La pedantería académica y las conferencias solemnes", "Las recetas de panadería", "Los manuales de tránsito", "La jardinería"],
+            ans: 0,
+            exp: "Su humor brilla al imitar el discurso erudito con giros inesperados."
+          },
+          {
+            q: "¿En qué año se estrenó el espectáculo «Mastropiero que nunca»?",
+            options: ["1965", "1977", "1998", "2015"],
+            ans: 1,
+            exp: "Fue uno de los espectáculos clásicos de la década de 1970."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«El explicado» y «La Bella y Graciosa Moza»: El Juego Verbal",
+        keywords: "juegos de palabras paronomasia equivoco humor verbal",
+        lead: "La precisión quirúrgica con el idioma: cómo un simple cambio de sílaba, tilde o sentido transforma por completo el significado de una frase.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "3.1 Resumen completo para leer en clase",
+            html: `
+              <p>Si algo distingue a Les Luthiers dentro del humor en español es su dominio virtuoso de los <strong>juegos de palabras</strong>: la <strong>paronomasia</strong> (palabras de sonido muy parecido pero distinto significado), el <strong>calambur</strong> (reagrupar sílabas para formar otro sentido) y la <strong>anfibología</strong> (frases con doble interpretación).</p>
+              <p>Al estudiar estas piezas en clase, los alumnos descubren que la ortografía, la acentuación y las pausas no son simples reglas escolares: son herramientas reales que determinan qué entendemos al escuchar una oración.</p>
+            `
+          },
+          {
+            title: "3.2 Clave Lingüística",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En el español de Les Luthiers, una coma mal puesta o una palabra de doble sentido bastan para cambiar el destino de un personaje.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis didáctica sobre la retórica cómica del grupo</span>
+                  ${audioBtn('En el español de Les Luthiers, una coma mal puesta o una palabra de doble sentido bastan para cambiar el destino de un personaje.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.3 Principales Figuras Retóricas",
+            html: `
+              <ul>
+                <li><strong>Paronomasia:</strong> Palabras casi homófonas que producen sorpresa sonora y semántica.</li>
+                <li><strong>Calambur:</strong> Unión o separación distinta de sílabas en el habla continua.</li>
+                <li><strong>Doble sentido (polisemia):</strong> Explotación ingeniosa de las distintas acepciones de un vocablo.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica consiste en usar palabras de sonido muy parecido pero significado distinto?",
+            options: ["Anáfora", "Paronomasia", "Hipérbole", "Asíndeton"],
+            ans: 1,
+            exp: "La paronomasia crea humor y sorpresa mediante la cercanía fónica entre vocablos."
+          },
+          {
+            q: "¿Qué es un «calambur»?",
+            options: ["Un instrumento de percusión", "Reagrupar sílabas de palabras para generar un nuevo significado", "Una danza barroca", "Un tipo de rima larga"],
+            ans: 1,
+            exp: "Es un juego verbal muy frecuente en el humor de Les Luthiers."
+          },
+          {
+            q: "¿Por qué son tan valiosas estas piezas para aprender español?",
+            options: ["Porque obligan a prestar atención fina al ritmo, la puntuación y el doble sentido", "Porque solo usan una palabra", "Porque no tienen verbos", "Porque son instrumentales"],
+            ans: 0,
+            exp: "Agudizan la conciencia fonética y semántica del estudiante."
+          },
+          {
+            q: "La expresión «bastar con» equivale a:",
+            options: ["Ser insuficiente", "Ser suficiente / alcanzar con", "Estar prohibido", "Olvidar"],
+            ans: 1,
+            exp: "«Basta con una palabra» indica que ese único elemento resulta suficiente."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«Las majas del bergantín» y la Rima Ingeniosa",
+        keywords: "majas bergantin zarzuela rima humor verbal",
+        lead: "La parodia de la zarzuela española y el arte de la rima inesperada: cuando la búsqueda de consonancia obliga a los personajes a decir disparates.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "4.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong><em>Las majas del bergantín</em></strong>, Les Luthiers parodia el género de la <strong>zarzuela española</strong> con una historia de piratas, damas y enredos marítimos. La gracia verbal reside en la rima forzada e ingeniosa, los anacronismos y la mezcla de español peninsular arcaico con expresiones rioplatenses modernas.</p>
+              <p>El espectador reconoce la convención teatral —los coros heroicos, las declaraciones apasionadas— justo en el instante en que una frase cotidiana rompe el encanto solemne y provoca la risa.</p>
+            `
+          },
+          {
+            title: "4.2 Clave Estilística",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A veces el humor nace de respetar estrictamente las reglas de la rima y la métrica, solo para que el significado descarrile en el último verso.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Análisis de la parodia de la zarzuela en Les Luthiers</span>
+                  ${audioBtn('A veces el humor nace de respetar estrictamente las reglas de la rima y la métrica, solo para que el significado descarrile en el último verso.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.3 Vocabulario Cultural",
+            html: `
+              <ul>
+                <li><strong>Zarzuela:</strong> Género lírico-teatral español que alterna escenas habladas y cantadas.</li>
+                <li><strong>Anacronismo cómico:</strong> Introducir un objeto o expresión actual en una escena histórica.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué género musical y teatral español parodia «Las majas del bergantín»?",
+            options: ["La zarzuela", "El jazz moderno", "El rap urbano", "La bossa nova"],
+            ans: 0,
+            exp: "Reproduce con humor el tono, los coros y el vestuario de la zarzuela clásica."
+          },
+          {
+            q: "¿Qué es un «anacronismo cómico»?",
+            options: ["Un error de ortografía", "Incluir elementos o frases de una época moderna dentro de un relato histórico o antiguo", "Una nota musical grave", "Un silencio largo"],
+            ans: 1,
+            exp: "El choque temporal genera sorpresa y risa."
+          },
+          {
+            q: "¿Qué significa el verbo «descarrilar» en sentido figurado?",
+            options: ["Seguir exactamente la vía", "Salirse de lo esperado o perder el orden lógico", "Navegar rápido", "Aplaudir"],
+            ans: 1,
+            exp: "Alude a que el sentido de la estrofa se desvía de golpe en el cierre."
+          },
+          {
+            q: "¿Por qué se mezclan registros en esta parodia?",
+            options: ["Para romper la solemnidad heroica mediante coloquialismos actuales", "Por falta de vocabulario", "Para traducir al inglés", "Por accidente"],
+            ans: 0,
+            exp: "El contraste de registros es un motor clásico del humor de Les Luthiers."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«El rey enamorado» y «El bolero de los celos»: Sátira de Géneros",
+        keywords: "bolero celos rey enamorado parodia musica popular",
+        lead: "De la música medieval al bolero romántico: Les Luthiers demuestra un dominio enciclopédico de los géneros para parodiarlos desde adentro.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "5.1 Resumen completo para leer en clase",
+            html: `
+              <p>Para parodiar bien un género musical hay que conocerlo a la perfección. En <strong><em>El bolero de los celos</em></strong> (y en piezas medievales como <em>El rey enamorado</em>), Les Luthiers ejecuta los ritmos y armonías con calidad de concierto profesional, mientras las letras exageran hasta el absurdo los clichés románticos, los celos o la cursilería.</p>
+              <p>En la gramática del español, la expresión de los celos y la emoción permite practicar verbos de afección psíquica (<em>me preocupa, me duele, me desespera</em>) y el uso de los pronombres átonos.</p>
+            `
+          },
+          {
+            cardClass: "reading-card",
+            title: "5.2 Clave de Interpretación",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Solo quien respeta y conoce a fondo un género musical puede parodiarlo con tanta elegancia y precisión.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Principio musical de Les Luthiers</span>
+                  ${audioBtn('Solo quien respeta y conoce a fondo un género musical puede parodiarlo con tanta elegancia y precisión.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué condición destaca para que una parodia musical de Les Luthiers funcione?",
+            options: ["Tocar mal a propósito", "Conocer y ejecutar con rigor profesional el género parodiado", "No usar instrumentos", "Evitar la letra"],
+            ans: 1,
+            exp: "La excelencia musical hace aún más divertido el disparate de la letra."
+          },
+          {
+            q: "¿Qué emoción exagerada satiriza «El bolero de los celos»?",
+            options: ["La indiferencia", "Los celos románticos y la cursilería del género", "El miedo a las alturas", "El aburrimiento escolar"],
+            ans: 1,
+            exp: "Lleva al extremo los tópicos melodramáticos del bolero clásico."
+          },
+          {
+            q: "La locución «a fondo» significa:",
+            options: ["Superficialmente", "Con profundidad y detalle", "Al final del pasillo", "Rápidamente"],
+            ans: 1,
+            exp: "Indica un conocimiento completo y minucioso."
+          },
+          {
+            q: "¿Qué tipo de verbo es «doler» en «me duelen los celos»?",
+            options: ["Verbo de afección psíquica/física (funciona como 'gustar')", "Verbo auxiliar", "Verbo impersonal único", "Verbo reflexivo obligatorio"],
+            ans: 0,
+            exp: "Concuerda con el sujeto («los celos» → «duelen»)."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«La gallina dijo eureka» y la Ciencia Humorística",
+        keywords: "gallina dijo eureka ciencia filosofia humor",
+        lead: "La cultura científica y filosófica reinterpretada desde el absurdo cotidiano y las canciones infantiles para adultos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "6.1 Resumen completo para leer en clase",
+            html: `
+              <p>Una de las virtudes pedagógicas de Les Luthiers es su capacidad para cruzar la <strong>cultura científica y filosófica</strong> con la comedia. En piezas de humor absurdo —como el motivo de la gallina o las supuestas conferencias científicas—, los integrantes del grupo citan leyes físicas, latines inventados y descubrimientos históricos con resultados disparatados.</p>
+              <p>El contraste entre la precisión terminológica y la conclusión absurda invita al público a reír mientras reconoce referencias de la historia del conocimiento.</p>
+            `
+          },
+          {
+            title: "6.2 Clave del Estilo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A veces una pregunta ingenua, formulada con rigor de academia, desmonta la solemnidad más firme.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Humor intelectual y juego conceptual</span>
+                  ${audioBtn('A veces una pregunta ingenua, formulada con rigor de academia, desmonta la solemnidad más firme.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿De qué célebre exclamación de Arquímedes parte el juego verbal «dijo eureka»?",
+            options: ["¡Lo encontré! (descubrimiento científico)", "¡Adiós!", "¡Silencio!", "¡Buenas noches!"],
+            ans: 0,
+            exp: "«Eureka» simboliza el momento del hallazgo intelectual."
+          },
+          {
+            q: "¿Qué contraste genera humor en las parodias científicas del grupo?",
+            options: ["Usar terminología académica rigurosa para llegar a conclusiones absurdas", "No hablar durante la escena", "Leer solo fechas", "Ignorar el idioma"],
+            ans: 0,
+            exp: "El formato serio realza la comicidad del disparate."
+          },
+          {
+            q: "¿Qué significa el adjetivo «ingenua»?",
+            options: ["Maliciosa", "Sencilla, inocente, sin malicia", "Antigua", "Rápida"],
+            ans: 1,
+            exp: "Equivale a 'ingênua' en portugués."
+          },
+          {
+            q: "¿Qué recurso usan a menudo para parodiar textos clásicos?",
+            options: ["Latines inventados y citas falsas", "Traducción automática", "Falta de puntuación", "Canciones sin melodía"],
+            ans: 0,
+            exp: "Imitan la sonoridad del latín y la erudición escolar."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«La comisión» y la Sátira de la Burocracia",
+        keywords: "la comision burocracia politica poder satira",
+        lead: "Cómo el lenguaje político y administrativo —vacío, repetitivo y lleno de eufemismos— queda al desnudo en una escena inolvidable.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "7.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>La comisión</em></strong> es una de las sátiras políticas y burocráticas más célebres de Les Luthiers. Dos funcionarios encargados de reformar el himno nacional intentan justificar su cargo con un discurso cargado de <strong>eufemismos, lugares comunes y promesas vacías</strong>, demostrando cómo el poder suele esconder sus intereses detrás de un lenguaje grandilocuente.</p>
+              <p>La escena resulta especialmente útil en clase de español para analizar el <strong>discurso político y la pragmática</strong>: lo que se dice literalmente frente a lo que realmente se quiere ocultar.</p>
+            `
+          },
+          {
+            title: "7.2 Clave Satírica",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En política, cuando se quiere evitar una respuesta clara, suele crearse una comisión especial que estudie el tema indefinidamente.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis temática de la sátira burocrática en Les Luthiers</span>
+                  ${audioBtn('En política, cuando se quiere evitar una respuesta clara, suele crearse una comisión especial que estudie el tema indefinidamente.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué critica principalmente el sketch «La comisión»?",
+            options: ["La música clásica", "La burocracia, la demagogia y los eufemismos del discurso político", "La cocina tradicional", "El deporte amateur"],
+            ans: 1,
+            exp: "Desnuda el lenguaje vacío con que se justifican cargos y privilegios."
+          },
+          {
+            q: "¿Qué expresa el verbo «suele + infinitivo» en «suele crearse una comisión»?",
+            options: ["Una costumbre o hábito frecuente", "Una orden militar", "Una duda pasada", "Una imposibilidad"],
+            ans: 0,
+            exp: "«Soler + infinitivo» equivale a 'costuma / acostumbra' en portugués."
+          },
+          {
+            q: "¿Por qué está en subjuntivo «estudie» en «una comisión especial que estudie el tema»?",
+            options: ["Por ir en una relativa con antecedente inespecífico o de finalidad", "Por ser pasado", "Por error", "Por ser una pregunta"],
+            ans: 0,
+            exp: "Expresa el propósito eventual para el que se crea la comisión."
+          },
+          {
+            q: "¿Qué es un «eufemismo»?",
+            options: ["Un insulto directo", "Una expresión más suave o disimulada para evitar una palabra dura o incómoda", "Un instrumento musical", "Un tipo de rima"],
+            ans: 1,
+            exp: "Los eufemismos son habituales en la jerga burocrática."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "El Humor Inteligente frente a la Censura",
+        keywords: "censura humor inteligencia metafora historia argentina",
+        lead: "La capacidad de decir verdades incómodas mediante el ingenio, la metáfora y la ironía en tiempos difíciles.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "8.1 Resumen completo para leer en clase",
+            html: `
+              <p>A lo largo de su larga trayectoria iniciada en 1967, Les Luthiers atravesó distintos contextos políticos en Argentina y América Latina. La <strong>inteligencia verbal, la ironía y la metáfora</strong> les permitieron mantener una mirada crítica sobre el autoritarismo, la intolerancia y la hipocresía sin perder nunca la elegancia ni el humor.</p>
+              <p>En la lengua, esta estrategia recuerda una lección clave de la pragmática: lo implícito suele tener más fuerza persuasiva que el ataque frontal.</p>
+            `
+          },
+          {
+            title: "8.2 Clave Pragmática",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «La ironía permite que el público descubra por sí mismo aquello que no hace falta gritar.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Valor ético y estético de la ironía</span>
+                  ${audioBtn('La ironía permite que el público descubra por sí mismo aquello que no hace falta gritar.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué ventaja ofrece la ironía como recurso crítico?",
+            options: ["Ocultar todo sentido", "Invitar al público a deducir por sí mismo una verdad crítica con mayor agudeza", "Evitar el uso de verbos", "Simplificar los diálogos"],
+            ans: 1,
+            exp: "Lo implícito involucra activamente al oyente en la interpretación."
+          },
+          {
+            q: "¿Qué significa «no hace falta gritar»?",
+            options: ["Es obligatorio gritar", "No es necesario gritar", "Está prohibido hablar", "Es imposible escuchar"],
+            ans: 1,
+            exp: "«No hacer falta» expresa ausencia de necesidad."
+          },
+          {
+            q: "¿Por qué está en subjuntivo «descubra» en «permite que el público descubra»?",
+            options: ["Porque 'permitir que' rige modo subjuntivo cuando hay sujetos distintos", "Porque es pasado", "Porque es una pregunta", "Por azar"],
+            ans: 0,
+            exp: "Los verbos de influencia o permiso con dos sujetos diferentes exigen subjuntivo."
+          },
+          {
+            q: "¿En qué año se fundó oficialmente Les Luthiers?",
+            options: ["1952", "1967", "1985", "2001"],
+            ans: 1,
+            exp: "El grupo nació en Buenos Aires en septiembre de 1967."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "Los Instrumentos Informales: Luthería y Creatividad",
+        keywords: "instrumentos informales luthiers latin viola dactilofono basspipe",
+        lead: "De dónde viene el nombre del grupo: la construcción artesanal de instrumentos musicales con objetos cotidianos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "9.1 Resumen completo para leer en clase",
+            html: `
+              <p>La palabra francesa <strong><em>luthier</em></strong> designa al artesano que construye o repara instrumentos musicales de cuerda. El grupo adoptó el nombre <strong>Les Luthiers</strong> porque fabricaba sus propios <strong>instrumentos informales</strong> utilizando latas, mangueras, caños, ruedas, máquinas de escribir y otros objetos cotidianos.</p>
+              <p>Ejemplos célebres son el <strong><em>latín</em></strong> (violín hecho con una lata), la <strong><em>viola de lata</em></strong>, el <strong><em>dactilófono</em></strong> o el <strong><em>bass-pipe a vara</em></strong>. Además de provocar asombro visual y humor, estos instrumentos suenan afinados y con gran calidad musical.</p>
+            `
+          },
+          {
+            title: "9.2 Clave del Oficio",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Un luthier tradicional trabaja la madera noble; Les Luthiers transforma una lata o una manguera en una obra de arte sonora.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Identidad artesanal de Les Luthiers</span>
+                  ${audioBtn('Un luthier tradicional trabaja la madera noble; Les Luthiers transforma una lata o una manguera en una obra de arte sonora.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa la palabra francesa «luthier»?",
+            options: ["Cantante de ópera", "Artesano que construye y repara instrumentos musicales", "Director de cine", "Escritor de novelas"],
+            ans: 1,
+            exp: "El grupo tomó el nombre por su talento para fabricar instrumentos informales."
+          },
+          {
+            q: "¿Con qué material se fabrica el célebre instrumento informal llamado «latín»?",
+            options: ["Con una lata de metal (en juego de palabras con violín y el idioma latín)", "Con cristal de Bohemia", "Con mármol", "Con papel"],
+            ans: 0,
+            exp: "El nombre juega humorísticamente entre «lata», «violín» e idioma «latín»."
+          },
+          {
+            q: "¿Qué cualidad destacaba en los instrumentos informales del grupo?",
+            options: ["Que nunca sonaban afinados", "Que combinaban objetos cotidianos inesperados con afinación y calidad musical real", "Que eran totalmente invisibles", "Que pesaban una tonelada todos"],
+            ans: 1,
+            exp: "La artesanía musical era tan rigurosa como el humor."
+          },
+          {
+            q: "¿Qué tipo de objeto se suele usar como base en los instrumentos informales?",
+            options: ["Objetos cotidianos (latas, caños, mangueras, máquinas de escribir)", "Exclusivamente oro puro", "Computadoras modernas", "Solo piedra"],
+            ans: 0,
+            exp: "La inventiva transforma lo desechado en música."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "Pausa, Gesto y Silencio en la Escena",
+        keywords: "pausa gesto silencio teatro ritmo comico",
+        lead: "La comedia como partitura exacta: cómo el timing, la mirada y el silencio preparan la carcajada del público.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "10.1 Resumen completo para leer en clase",
+            html: `
+              <p>En el teatro musical de Les Luthiers, el texto escrito es solo una parte del espectáculo. El verdadero remate cómico nace de la <strong>partitura escénica</strong>: una ceja levantada, una pausa de dos segundos antes de la palabra final o un gesto de falsa inocencia.</p>
+              <p>Por eso su trabajo resulta un modelo ideal para practicar <strong>lectura en voz alta y prosodia</strong> con los alumnos: respetar las comas, el silencio y la intención cambia por completo el efecto de una frase.</p>
+            `
+          },
+          {
+            title: "10.2 Clave Escénica",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En la comedia, un segundo de silencio bien medido suele decir más que diez frases explicadas.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>El arte del ritmo escénico</span>
+                  ${audioBtn('En la comedia, un segundo de silencio bien medido suele decir más que diez frases explicadas.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué papel desempeña el silencio en la comedia de Les Luthiers?",
+            options: ["Es un error técnico", "Prepara la expectativa y multiplica el impacto del remate", "Aburre al público", "Sustituye a toda la música"],
+            ans: 1,
+            exp: "El dominio del tiempo escénico (timing) es esencial en el grupo."
+          },
+          {
+            q: "¿Qué habilidad lingüística pueden entrenar los alumnos imitando estas pausas?",
+            options: ["La prosodia, la entonación y la lectura expresiva en voz alta", "Solo la copia mecánica", "El cálculo matemático", "La caligrafía"],
+            ans: 0,
+            exp: "Leer con intención transforma la comprensión oral."
+          },
+          {
+            q: "En «suele decir más», el verbo «soler» expresa:",
+            options: ["Frecuencia o costumbre habitual", "Pasado lejano único", "Duda futura", "Mandato"],
+            ans: 0,
+            exp: "«Soler + infinitivo» indica algo que ocurre habitualmente."
+          },
+          {
+            q: "¿Por qué se dice que sus guiones funcionan como una «partitura»?",
+            options: ["Porque cada gesto, pausa y réplica tiene una duración y un ritmo precisos", "Porque no tienen palabras", "Porque solo los leen pianistas", "Porque se imprimen en azul"],
+            ans: 0,
+            exp: "La precisión musical se extiende a toda la actuación teatral."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "Les Luthiers y Fontanarrosa: Amistad y Oficio",
+        keywords: "fontanarrosa colaboracion guiones humor argentino rosario",
+        lead: "El encuentro creativo entre el grupo porteño y el humorista rosarino Roberto «el Negro» Fontanarrosa.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "11.1 Resumen completo para leer en clase",
+            html: `
+              <p>Durante muchos años, Les Luthiers mantuvo una estrecha amistad y colaboración creativa con el escritor y humorista rosarino <strong>Roberto «el Negro» Fontanarrosa</strong>, quien aportó ideas, chistes y guiones para varios de sus espectáculos.</p>
+              <p>Ambos compartían una misma ética del humor: respeto absoluto por la inteligencia del público, amor por la lengua viva del Río de la Plata y precisión artesanal en el remate.</p>
+            `
+          },
+          {
+            title: "11.2 Clave de Colaboración",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El humor de Les Luthiers y el de Fontanarrosa coinciden en un punto esencial: tratar el disparate con la máxima inteligencia y ternura.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Afinidad estética rioplatense</span>
+                  ${audioBtn('El humor de Les Luthiers y el de Fontanarrosa coinciden en un punto esencial: tratar el disparate con la máxima inteligencia y ternura.')}
+                </div>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué gran escritor y humorista rosarino colaboró en guiones de Les Luthiers?",
+            options: ["Roberto Fontanarrosa", "Jorge Luis Borges", "Julio Cortázar", "Pablo Neruda"],
+            ans: 0,
+            exp: "Fontanarrosa compartió con ellos el amor por el ingenio verbal y el humor rioplatense."
+          },
+          {
+            q: "¿Qué principio ético compartían Les Luthiers y Fontanarrosa?",
+            options: ["Respetar la inteligencia del público y cuidar la precisión del lenguaje", "Evitar todo tipo de diálogo", "Usar únicamente chistes agresivos", "Despreciar la música"],
+            ans: 0,
+            exp: "Su humor brilla por la agudeza sin crueldad gratuita."
+          },
+          {
+            q: "¿Qué significa «coinciden en un punto esencial»?",
+            options: ["Están en total desacuerdo", "Comparten una idea fundamental", "Viven en el mismo edificio", "Escriben en idiomas distintos"],
+            ans: 1,
+            exp: "«Coincidir en algo» equivale a estar de acuerdo o compartir un rasgo."
+          },
+          {
+            q: "¿A qué región cultural pertenecen ambos?",
+            options: ["Río de la Plata (Argentina)", "Caribe", "Península Ibérica", "Andes del norte"],
+            ans: 0,
+            exp: "Buenos Aires y Rosario son dos polos fundamentales del humor rioplatense."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "Premio Princesa de Asturias (2017) y Legado Universal",
+        keywords: "princesa de asturias 2017 legado cultura humor espanol",
+        lead: "Cierre del manual con el reconocimiento internacional a más de cinco décadas de música, teatro y amor por el idioma español.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "12.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong>2017</strong>, tras cumplir cincuenta años sobre los escenarios, Les Luthiers recibió el <strong>Premio Princesa de Asturias de Comunicación y Humanidades</strong>, uno de los mayores reconocimientos culturales del mundo hispánico. El jurado destacó su combinación única de humor, música, teatro y rigor intelectual.</p>
+              <p>Su legado sigue vivo para cada nueva generación de hablantes y estudiantes de español: demuestra que el idioma más culto y el habla más popular pueden convivir con alegría, ingenio y libertad creativa.</p>
+            `
+          },
+          {
+            title: "12.2 Síntesis de su Aporte",
+            html: `
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Dimensión</th><th>Aporte Fundamental</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Música y teatro</strong></td><td>Fusión de rigor interpretativo clásico con comedia escénica de alta precisión.</td></tr>
+                    <tr><td><strong>Lengua española</strong></td><td>Laboratorio vivo de paronomasia, calambur, doble sentido y variedad rioplatense.</td></tr>
+                    <tr><td><strong>Creatividad artesanal</strong></td><td>Construcción de instrumentos informales únicos a partir de objetos cotidianos.</td></tr>
+                    <tr><td><strong>Reconocimiento</strong></td><td>Premio Princesa de Asturias de Comunicación y Humanidades (2017).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué prestigioso galardón recibió Les Luthiers en 2017 al cumplir 50 años de trayectoria?",
+            options: ["Premio Nobel de Física", "Premio Princesa de Asturias de Comunicación y Humanidades", "Premio Goya a la animación", "León de Oro"],
+            ans: 1,
+            exp: "El premio reconoció su extraordinario aporte al humor, la música y la cultura hispánica."
+          },
+          {
+            q: "¿Qué dos mundos consiguieron unir con naturalidad durante más de cinco décadas?",
+            options: ["La alta cultura musical/literaria y el humor popular inteligente", "La astronomía y la pesca", "La pintura y el ciclismo", "El cine mudo y la radio"],
+            ans: 0,
+            exp: "Convirtieron la erudición en entretenimiento brillante."
+          },
+          {
+            q: "¿Qué celebran en 2017 al recibir el premio?",
+            options: ["Sus primeros 10 años", "Sus 50 años sobre los escenarios (fundados en 1967)", "Un solo concierto", "La apertura de un museo"],
+            ans: 1,
+            exp: "Medio siglo ininterrumpido de creatividad."
+          },
+          {
+            q: "¿Qué lección lingüística deja Les Luthiers a los estudiantes de español?",
+            options: ["Que la gramática no importa", "Que el idioma es un espacio de juego, precisión, música y creatividad viva", "Que solo existe un acento válido", "Que conviene evitar el humor"],
+            ans: 1,
+            exp: "Su obra celebra todas las posibilidades expresivas del español."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 0, // 0 = Biografía introductora
+      bioViewMode: true,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item bio-btn ${State.bioViewMode ? 'active' : ''}" onclick="openBiographyView()">
+          <span class="nav-num">📖</span>
+          <span><strong>Biografía e Introducción</strong></span>
+        </button>
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.bioViewMode && !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function openBiographyView() {
+      State.bioViewMode = true;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = 0;
+      StudyTracker.recordVisit(0);
+      renderSidebar();
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      breadcrumbEl.textContent = `Introducción • Historia y Obra de Les Luthiers`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:var(--secondary-border);">Introducción al Manual • Lectura Conjunta</span>
+            <h2 class="module-title">Les Luthiers (Buenos Aires, 1967–2023): Historia y Obra</h2>
+            <p class="module-lead">Una introducción panorámica pensada para leer en conjunto con los alumnos antes de recorrer las 12 unidades y sus quizzes de comprensión.</p>
+          </header>
+
+          <section class="section-card reading-card">
+            <h3>Quiénes fueron Les Luthiers</h3>
+            <p><strong>Les Luthiers</strong> fue un legendario grupo argentino de humor musical y teatral fundado en <strong>Buenos Aires en septiembre de 1967</strong> por músicos provenientes de coros universitarios (entre ellos Gerardo Masana, Marcos Mundstock, Daniel Rabinovich, Carlos López Puccio, Jorge Maronna y Carlos Núñez Cortés).</p>
+            <p>Su propuesta resultó única en el mundo hispánico: combinar la <strong>música ejecutada con rigor profesional</strong> —incluidos sus célebres <strong>instrumentos informales</strong> construidos con latas, caños y objetos cotidianos— con un <strong>humor refinado, juegos de palabras y sátira cultural</strong> articulados en torno al compositor ficticio <strong>Johann Sebastian Mastropiero</strong>.</p>
+            <p>En <strong>2017</strong>, al cumplir cincuenta años sobre los escenarios, recibieron el <strong>Premio Princesa de Asturias de Comunicación y Humanidades</strong>. En 2023 cerraron definitivamente su gira de despedida dejando un patrimonio cultural y lingüístico inolvidable.</p>
+            <div style="margin-top:0.5rem;">
+              ${audioBtn('Les Luthiers fue un legendario grupo argentino fundado en Buenos Aires en 1967. Combinaron música de calidad profesional, instrumentos informales hechos con objetos cotidianos y un humor inteligente lleno de juegos de palabras. En 2017 recibieron el Premio Princesa de Asturias de Comunicación y Humanidades.')}
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Etapas Principales de su Trayectoria</h3>
+            <div class="bio-timeline">
+              <div class="bio-timeline-item"><strong>1967 — Fundación en Buenos Aires:</strong> Nacen a partir de la <em>Cantata Laxatón</em> y la invención de instrumentos informales.</div>
+              <div class="bio-timeline-item"><strong>1970–1980 — Clásicos de Mastropiero:</strong> Espectáculos emblemáticos como <em>Mastropiero que nunca</em> (1977) consolidan su estilo erudito y cómico.</div>
+              <div class="bio-timeline-item"><strong>1980–2000 — Gira hispanoamericana y colaboración con Fontanarrosa:</strong> Conquistan teatros de toda América y España, sumando guiones del humorista rosarino Roberto Fontanarrosa.</div>
+              <div class="bio-timeline-item"><strong>2017 — 50 años y Premio Princesa de Asturias:</strong> Reciben el máximo reconocimiento en Comunicación y Humanidades en Oviedo.</div>
+              <div class="bio-timeline-item"><strong>2023 — Despedida de los escenarios:</strong> Cierran más de cinco décadas de historia con su gira <em>Más tropiezos de Mastropiero</em>.</div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Cómo usar este manual con los alumnos</h3>
+            <ul>
+              <li><strong>1. Lectura del resumen completo:</strong> Cada unidad abre con un recuadro destacado (<em>«Resumen completo para leer en clase»</em>) con el contexto, las ideas clave y las estructuras lingüísticas necesarias para responder el quiz.</li>
+              <li><strong>2. Audio y oralidad rioplatense:</strong> El acento por defecto es <code>es-AR</code>; usa el botón <em>Escuchar</em> en la presentación y en los excertos para trabajar la entonación y la pausa cómica.</li>
+              <li><strong>3. Análisis y Quiz interactivo:</strong> Tras leer, revisa el análisis retórico y responde las 4 preguntas de comprensión con corrección comentada inmediata.</li>
+            </ul>
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" disabled>← Inicio</button>
+            <button type="button" class="btn-nav btn-complete" onclick="selectModule(1)">Comenzar Unidad 1: Cantata Laxatón →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function selectModule(id) {
+      State.bioViewMode = false;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card ${s.cardClass || ''}">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            ${mod.id === 1
+              ? `<button type="button" class="btn-nav" onclick="openBiographyView()">← Biografía e Introducción</button>`
+              : `<button type="button" class="btn-nav" onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>`}
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.bioViewMode = false;
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Les Luthiers</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.bioViewMode = false;
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="openBiographyView()">📖 Ver Biografía</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Les Luthiers</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
