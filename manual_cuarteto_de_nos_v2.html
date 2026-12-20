@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: La Obra de El Cuarteto de Nos (Biografía + 6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Rioplatense, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Rioplatense */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 345px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #b91c1c, #0369a1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-item.bio-btn {
+      background: rgba(3, 105, 161, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.45rem;
+    }
+    .nav-item.bio-btn.active { background: #0369a1; border-color: #7dd3fc; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card.reading-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f5ec 100%);
+      border-left: 5px solid var(--accent);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .section-card.reading-card h3::before {
+      background: var(--accent);
+    }
+
+    .section-card p { margin-bottom: 0.9rem; text-align: justify; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.45rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Timeline for Biography */
+    .bio-timeline {
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .bio-timeline-item {
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+    .bio-timeline-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+    }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">CDN</div>
+        <div class="brand-text">
+          <h1>El Cuarteto de Nos</h1>
+          <span>Biografía • Resúmenes • 6 Ejes • Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar canción, tema o figura..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ Índice</button>
+        <span class="breadcrumb" id="breadcrumb">Introducción • Biografía y Obra</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-AR" selected>Río de la Plata (es-AR)</option>
+            <option value="es-ES">España (es-ES)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_cuarteto_local_v2';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 0;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        if (State.currentId === 0) openBiographyView();
+        else renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-AR',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES CON RESÚMENES COMPLETOS PARA LECTURA EN CLASE
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: Ironía, Paradoja y Desmitificación Moral" },
+      { id: 2, title: "Eje 2: Identidad Fragmentada y Monólogo Interior" },
+      { id: 3, title: "Eje 3: Sátira Social y Crítica a la Mediocridad" },
+      { id: 4, title: "Eje 4: El Absurdo, la Rutina y la Alienación Moderna" },
+      { id: 5, title: "Eje 5: Lenguaje, Juego Verbal y Voseo Rioplatense" },
+      { id: 6, title: "Eje 6: Distopía, Existencialismo y Sociedad Digital" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«Lo malo de ser bueno» (2012): Paradoja Ética y Doble Sentido",
+        keywords: "lo malo de ser bueno 2012 porfiado ironia paradoja etica",
+        lead: "Análisis de una de las piezas cumbre de Roberto Musso: cómo la paradoja desmonta la moral convencional y la hipocresía de la 'buena conciencia'.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "1.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>Porfiado</em></strong> (<strong>2012</strong>), <strong><em>Lo malo de ser bueno</em></strong> es una de las canciones más emblemáticas de Roberto Musso y de la etapa internacional de El Cuarteto de Nos. La canción emplea la <strong>paradoja y la ironía</strong> para cuestionar la ingenuidad frente al cinismo social: en un mundo competitivo, ser demasiado bueno puede convertir a alguien en un <em>«blanco fácil»</em> (en portugués: <em>alvo fácil</em>).</p>
+              <p>En el plano gramatical, el propio título es un ejemplo clásico del uso del <strong>artículo neutro <em>lo</em></strong> en español, que nunca acompaña a sustantivos, sino que sustantiva el adjetivo <em>malo</em> para convertirlo en un concepto abstracto (<em>o lado ruim de ser bom</em>). El verbo <em>te vuelve</em> funciona como verbo de cambio de estado, muy habitual en el español rioplatense.</p>
+            `
+          },
+          {
+            title: "1.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En este mundo de locos, ser demasiado bueno te vuelve un blanco fácil...<br>
+                  y lo malo de ser bueno es que siempre alguien se aprovecha de tu calma.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Porfiado</em> (2012) — Letra y música: Roberto Musso</span>
+                  ${audioBtn('En este mundo de locos, ser demasiado bueno te vuelve un blanco fácil, y lo malo de ser bueno es que siempre alguien se aprovecha de tu calma.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Artículo neutro «lo»:</strong> «Lo malo de ser bueno» sustantiva el adjetivo <em>malo</em> con valor abstracto.</li>
+                <li><strong>Paradoja moral:</strong> Contraste irónico entre la virtud predicada y sus consecuencias prácticas.</li>
+                <li><strong>Construcción «te vuelve + sustantivo»:</strong> Verbo de cambio de estado (<em>te convierte en</em>).</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Estructura</th><th>Función / Contraste con PT-BR</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Lo malo de...</strong></td><td>Sustantivación con artículo neutro (en PT: <em>o lado ruim de...</em>).</td></tr>
+                    <tr><td><strong>Blanco fácil</strong></td><td>Falso amigo parcial: <em>blanco</em> aquí es 'diana / objetivo' (en PT: <em>alvo fácil</em>).</td></tr>
+                    <tr><td><strong>Se aprovecha de</strong></td><td>Verbo pronominal con preposición <em>de</em> (igual que en PT: <em>se aproveita de</em>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función cumple el artículo neutro «lo» en «Lo malo de ser bueno»?",
+            options: ["Acompaña a un sustantivo masculino", "Sustantiva el adjetivo 'malo' con valor abstracto", "Funciona como pronombre de objeto directo", "Indica plural"],
+            ans: 1,
+            exp: "El artículo neutro «lo» nunca precede a un sustantivo; sustantiva adjetivos, adverbios o participios para expresar una idea abstracta."
+          },
+          {
+            q: "¿Qué significa la expresión idiomática «blanco fácil» en español?",
+            options: ["Alguien de piel muy clara", "Un objetivo o víctima fácil de atacar o engañar", "Una hoja sin escribir", "Una solución sencilla"],
+            ans: 1,
+            exp: "En sentido figurado, «blanco» equivale a 'objetivo' o 'alvo' en portugués."
+          },
+          {
+            q: "¿A qué álbum pertenece «Lo malo de ser bueno»?",
+            options: ["Raro (2006)", "Bipolar (2009)", "Porfiado (2012)", "Habla tu espejo (2014)"],
+            ans: 2,
+            exp: "Es uno de los sencillos principales del álbum «Porfiado» (2012)."
+          },
+          {
+            q: "¿Qué recurso retórico estructura el título de la canción?",
+            options: ["Paradoja e ironía", "Hipérbole pastoril", "Anáfora bíblica", "Metonimia"],
+            ans: 0,
+            exp: "Contrapone dos polos morales («malo» / «bueno») para cuestionar la ingenuidad frente al cinismo social."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Yendo a la casa de Damián» (2006): Relato Urbano y Contraste",
+        keywords: "yendo a la casa de damian 2006 raro gerundio relato urbano",
+        lead: "Un viaje cotidiano en Montevideo convertido en una sátira vertiginosa sobre la suerte, el caos y los malentendidos sociales.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "2.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Yendo a la casa de Damián</em></strong> fue el gran éxito que abrió la etapa internacional del álbum <strong><em>Raro</em></strong> (<strong>2006</strong>). La canción narra, con un ritmo vertiginoso cercano al rap-rock y la estructura de un cuento corto urbano, un recorrido cotidiano por la ciudad que se transforma en una cadena de enredos, apuros y malentendidos.</p>
+              <p>A nivel lingüístico y dialectal, destacan tres elementos muy útiles para estudiantes brasileños: el <strong>gerundio irregular <em>yendo</em></strong> (del verbo <em>ir</em>, nunca *iendo), el léxico rioplatense <strong><em>bocina</em></strong> (en portugués: <em>buzina</em>) y la perífrasis <strong><em>me tocó + infinitivo</em></strong>, muy común en América Latina para expresar algo que sucede por azar o circunstancia inevitable.</p>
+            `
+          },
+          {
+            title: "2.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Yendo a la casa de Damián, el semáforo me cortó el paso,<br>
+                  y entre bocinas y apuros me tocó mirar hacia atrás...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Raro</em> (2006)</span>
+                  ${audioBtn('Yendo a la casa de Damián, el semáforo me cortó el paso, y entre bocinas y apuros me tocó mirar hacia atrás.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.3 Análisis Gramatical y Rítmico",
+            html: `
+              <ul>
+                <li><strong>Gerundio irregular «yendo»:</strong> Derivado del verbo <em>ir</em>.</li>
+                <li><strong>Perífrasis «me tocó + infinitivo»:</strong> Expresa algo impuesto por la circunstancia o el azar.</li>
+                <li><strong>Flujo narrativo rápido:</strong> Combina rap-rock con relato urbano.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cuál es el gerundio correcto del verbo «ir» en español?",
+            options: ["Iendo", "Yendo", "Irendo", "Irando"],
+            ans: 1,
+            exp: "Por norma ortográfica y fonética, el gerundio de «ir» es irregular: «yendo»."
+          },
+          {
+            q: "La expresión «me tocó mirar hacia atrás» indica:",
+            options: ["Una obligación elegida con gusto", "Una circunstancia impuesta por el azar o la situación", "Un movimiento físico de la mano", "Una acción futura"],
+            ans: 1,
+            exp: "«Tocarle a alguien + infinitivo» expresa que algo le corresponde por suerte o por las circunstancias."
+          },
+          {
+            q: "¿En qué álbum se lanzó «Yendo a la casa de Damián»?",
+            options: ["Raro (2006)", "Cortamambo (2000)", "Lámina Once (2022)", "Jueves (2019)"],
+            ans: 0,
+            exp: "Fue el gran éxito que abrió la etapa internacional de «Raro» (2006)."
+          },
+          {
+            q: "¿Qué término rioplatense aparece para referirse al ruido de los autos?",
+            options: ["Campanas", "Bocinas", "Trompetas", "Alertas"],
+            ans: 1,
+            exp: "«Bocina» es la palabra usual en el Río de la Plata (en PT: <em>buzina</em>)."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«Ya no sé qué hacer conmigo» (2006): Crisis Existencial e Hiperactividad",
+        keywords: "ya no se que hacer conmigo 2006 raro identidad crisis",
+        lead: "Un monólogo acelerado sobre el desconcierto de la identidad moderna: cambiar de máscara, de afición y de discurso sin encontrarse a sí mismo.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "3.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Ya no sé qué hacer conmigo</em></strong> (del álbum <em>Raro</em>, 2006) retrata la <strong>fragmentación y contradicción del sujeto contemporáneo</strong>: un protagonista que ensaya distintas identidades, cambia de opinión tres veces y se contradice constantemente sin lograr coherencia interna.</p>
+              <p>La frase del título concentra tres reglas esenciales del español para lusohablantes: la locución <strong><em>ya no</em></strong> (equivalente a <em>não... mais</em> en portugués), la <strong>tilde diacrítica</strong> en <em>sé</em> (del verbo <em>saber</em>) y en <em>qué</em> (interrogativo indirecto), y la forma amalgamada obligatoria <strong><em>conmigo</em></strong> (<em>con + mí</em>). Además, en el excerto aparece la forma verbal irregular <em>me contradigo</em>, que sigue el modelo de <em>decir</em>.</p>
+            `
+          },
+          {
+            title: "3.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Ya no sé qué hacer conmigo, cambié de opinión tres veces,<br>
+                  y cuando creo que me entiendo, me contradigo en la frase siguiente.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Raro</em> (2006)</span>
+                  ${audioBtn('Ya no sé qué hacer conmigo, cambié de opinión tres veces, y cuando creo que me entiendo, me contradigo en la frase siguiente.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.3 Análisis Morfosintáctico",
+            html: `
+              <ul>
+                <li><strong>Locución temporal «ya no»:</strong> Equivale al portugués <em>não... mais</em>.</li>
+                <li><strong>Tilde diacrítica en «sé» y «qué»:</strong> Verbo saber e interrogativo indirecto.</li>
+                <li><strong>Pronombre «conmigo»:</strong> Forma amalgamada obligatoria de <em>con + mí</em>.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cómo se traduce correctamente «Não sei mais o que fazer comigo» al español?",
+            options: ["No sé más qué hacer con mí.", "Ya no sé qué hacer conmigo.", "No sé más lo que hacer conmigo.", "Ya no se que hacer con mí."],
+            ans: 1,
+            exp: "Se usa «ya no» para 'não... mais', «sé» con tilde, «qué» interrogativo indirecto y la forma «conmigo»."
+          },
+          {
+            q: "¿Por qué lleva tilde la palabra «qué» en el título de la canción?",
+            options: ["Porque es una palabra aguda", "Porque introduce una oración interrogativa indirecta", "Por ser monosílabo tónico común", "Por influencia del inglés"],
+            ans: 1,
+            exp: "Los interrogativos (qué, quién, cómo, cuándo, dónde) llevan tilde tanto en preguntas directas como indirectas."
+          },
+          {
+            q: "¿Qué rasgo temático domina «Ya no sé qué hacer conmigo»?",
+            options: ["La certeza absoluta", "La fragmentación y contradicción del sujeto contemporáneo", "La nostalgia del campo", "El elogio de la rutina"],
+            ans: 1,
+            exp: "El protagonista ensaya múltiples identidades y discursos sin lograr coherencia interna."
+          },
+          {
+            q: "El verbo «me contradigo» es una forma irregular de:",
+            options: ["Decir / contradecir (presente de indicativo)", "Traer", "Conducir", "Oír"],
+            ans: 0,
+            exp: "«Contradecir» sigue el modelo de «decir» en el presente: yo contradigo, tú contradices..."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«El hijo de Hernández» (2009): La Carga de la Herencia",
+        keywords: "el hijo de hernandez 2009 bipolar apellido identidad",
+        lead: "Una reflexión ácida sobre el peso de las expectativas familiares y la necesidad de construir un nombre propio.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "4.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en el álbum <strong><em>Bipolar</em></strong> (<strong>2009</strong>), <strong><em>El hijo de Hernández</em></strong> aborda la lucha por construir una identidad propia frente al peso del pasado familiar y la comparación constante con un modelo ajeno (<em>«medir con la vara del que se fue antes que yo»</em>).</p>
+              <p>Desde el punto de vista contrastivo español–portugués, la letra destaca el falso amigo <strong><em>apellido</em></strong> (que en español significa <em>sobrenome</em>, mientras que <em>apelido</em> en portugués se dice <em>apodo</em>). Asimismo, las oraciones concesivas <em>«aunque cargue»</em> y <em>«aunque me midan»</em> ilustran el uso del <strong>presente de subjuntivo</strong> (del verbo irregular <em>medir</em>, e→i).</p>
+            `
+          },
+          {
+            title: "4.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «No soy el hijo de nadie, aunque cargue con el apellido,<br>
+                  y aunque me midan con la vara del que se fue antes que yo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Bipolar</em> (2009)</span>
+                  ${audioBtn('No soy el hijo de nadie, aunque cargue con el apellido, y aunque me midan con la vara del que se fue antes que yo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.3 Análisis de Contrastes PT × ES",
+            html: `
+              <ul>
+                <li><strong>Falso amigo clave «apellido»:</strong> Significa <em>sobrenome</em>.</li>
+                <li><strong>Concesiva «aunque + subjuntivo»:</strong> Introduce hechos asumidos o hipotéticos.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa «apellido» en español?",
+            options: ["Apelido", "Sobrenome", "Profesión", "Firma"],
+            ans: 1,
+            exp: "«Apellido» es un clásico falso amigo: equivale a «sobrenome» en portugués."
+          },
+          {
+            q: "En «aunque me midan», ¿en qué modo verbal está «midan»?",
+            options: ["Presente de indicativo", "Presente de subjuntivo", "Imperativo negativo", "Pretérito imperfecto"],
+            ans: 1,
+            exp: "«Medir» (e→i) en 3ª persona plural del presente de subjuntivo es «midan»."
+          },
+          {
+            q: "¿A qué álbum de 2009 pertenece «El hijo de Hernández»?",
+            options: ["Bipolar (2009)", "Porfiado (2012)", "Apocalipsis Zombi (2017)", "Raro (2006)"],
+            ans: 0,
+            exp: "Es una de las canciones más emblemáticas de «Bipolar» (2009)."
+          },
+          {
+            q: "La metáfora «medir con la misma vara» expresa:",
+            options: ["Una operación matemática", "Juzgar o comparar a alguien usando el estándar de otra persona", "Construir un edificio", "Viajar por mar"],
+            ans: 1,
+            exp: "«Medir con la vara de alguien» alude a la comparación constante con un modelo ajeno."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«Invierno del 92» (2006): Sátira del Optimismo Ingenuo",
+        keywords: "invierno del 92 2006 raro satira ironia",
+        lead: "Una colección de catástrofes cotidianas narradas con el tono festivo de quien finge que todo marcha de maravilla.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "5.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Invierno del 92</em></strong> (del álbum <em>Raro</em>, 2006) es una muestra perfecta del humor negro de El Cuarteto de Nos. La canción acumula desgracias y contratiempos cotidianos en los que <em>«todo salió al revés»</em> (en sentido opuesto a lo planeado), pero los relata con una música festiva y alegre que multiplica el efecto irónico y sarcástico.</p>
+              <p>En la lengua, el fragmento destaca dos marcas clave: el <strong>voseo rioplatense</strong> en <em>«si me preguntás»</em> (aguda con tilde en <em>-ás</em>, típica de Uruguay y Argentina) y la tilde diacrítica del interrogativo indirecto <strong><em>cómo</em></strong> en <em>«cómo ando»</em>.</p>
+            `
+          },
+          {
+            title: "5.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En el invierno del noventa y dos todo salió al revés,<br>
+                  pero si me preguntás cómo ando, te digo que mejor imposible.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Raro</em> (2006)</span>
+                  ${audioBtn('En el invierno del noventa y dos todo salió al revés, pero si me preguntás cómo ando, te digo que mejor imposible.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.3 Análisis del Voseo y la Ironía",
+            html: `
+              <ul>
+                <li><strong>Voseo rioplatense («preguntás»):</strong> Marca fonética y morfológica de Montevideo y Buenos Aires.</li>
+                <li><strong>Locución «al revés»:</strong> De manera opuesta a lo esperado.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué fenómeno dialectal muestra la forma verbal «preguntás»?",
+            options: ["Leísmo", "Voseo rioplatense", "Yeísmo", "Ceceo"],
+            ans: 1,
+            exp: "En el voseo del Río de la Plata, el presente de los verbos en -ar termina en -ás tónico (vos preguntás, vos hablás)."
+          },
+          {
+            q: "¿Qué significa «todo salió al revés»?",
+            options: ["Todo salió perfecto", "Todo ocurrió en sentido contrario a lo planeado", "Todo se detuvo", "Todo se repitió"],
+            ans: 1,
+            exp: "«Al revés» expresa inversión o resultado opuesto a lo deseado."
+          },
+          {
+            q: "¿Por qué hay contraste entre la música alegre y la letra de catástrofes?",
+            options: ["Por error de producción", "Para reforzar el efecto irónico y sarcástico", "Porque es una canción infantil", "Por falta de instrumentos"],
+            ans: 1,
+            exp: "La disonancia entre forma festiva y contenido desdichado es un sello clásico del humor negro del Cuarteto de Nos."
+          },
+          {
+            q: "En «si me preguntás cómo ando», ¿por qué lleva tilde «cómo»?",
+            options: ["Porque es interrogativo indirecto", "Porque siempre lleva tilde", "Por ser palabra grave", "Por hiato"],
+            ans: 0,
+            exp: "Al introducir una pregunta indirecta, «cómo» lleva tilde diacrítica obligatoria."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«Cuando sea grande» (2012): Parodia del Éxito Adulto",
+        keywords: "cuando sea grande 2012 porfiado subjuntivo exito",
+        lead: "Un catálogo sarcástico de los mandatos sociales sobre qué significa «triunfar» en la vida adulta.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "6.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en <strong><em>Porfiado</em></strong> (2012), <strong><em>Cuando sea grande</em></strong> parodia los ideales vacíos y resignados que a menudo se inculcan desde la infancia sobre lo que significa «tener éxito» al crecer: un trabajo aburrido, deudas y conformismo, apenas maquillado con la esperanza de <em>«que me alcance el sueldo»</em> (es decir, que el dinero sea suficiente para cubrir los gastos).</p>
+              <p>En gramática contrastiva, el título enseña una regla de oro para hablantes de portugués: en español <strong>no se usa futuro de subjuntivo ni futuro de indicativo</strong> tras <em>cuando</em> con referencia futura. Por eso se dice <strong><em>«Cuando sea grande»</em></strong> (presente de subjuntivo irregular del verbo <em>ser</em>), y jamás *cuando seré o *cuando fuere.</p>
+            `
+          },
+          {
+            title: "6.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Cuando sea grande quiero tener un trabajo aburrido,<br>
+                  y que me alcance el sueldo para olvidar que estoy vencido.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Porfiado</em> (2012)</span>
+                  ${audioBtn('Cuando sea grande quiero tener un trabajo aburrido, y que me alcance el sueldo para olvidar que estoy vencido.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.3 Análisis Gramatical Crítico (Subjuntivo Temporal)",
+            html: `
+              <ul>
+                <li><strong>«Cuando sea grande»:</strong> Subordinada temporal proyectada al futuro → Presente de Subjuntivo.</li>
+                <li><strong>«Alcanzar el sueldo»:</strong> Que el dinero resulte suficiente.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué se dice «Cuando sea grande» y no «*Cuando seré grande»?",
+            options: ["Por preferencia regional", "Porque 'cuando' con referencia futura exige presente de subjuntivo", "Porque 'ser' no tiene futuro", "Por rima"],
+            ans: 1,
+            exp: "Las oraciones temporales referidas al futuro exigen presente de subjuntivo en español."
+          },
+          {
+            q: "¿Qué significa «que me alcance el sueldo»?",
+            options: ["Que el sueldo sea insuficiente", "Que el dinero sea suficiente para cubrir los gastos", "Que me despidan", "Que suba la inflación"],
+            ans: 1,
+            exp: "«Alcanzar» en este sentido equivale a 'ser suficiente / bastar'."
+          },
+          {
+            q: "La frase «quiero tener un trabajo aburrido» funciona en la canción como:",
+            options: ["Un consejo laboral serio", "Una parodia irónica del conformismo adulto", "Un anuncio clasificado", "Una plegaria"],
+            ans: 1,
+            exp: "El personaje satiriza los ideales vacíos y resignados que se inculcan desde la infancia."
+          },
+          {
+            q: "¿Qué verbo irregular forma «sea»?",
+            options: ["Estar", "Ser", "Saber", "Haber"],
+            ans: 1,
+            exp: "«Sea» es el presente de subjuntivo irregular del verbo «ser»."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«Enamorado tuyo» (2012): El Antirromanticismo y la Ironía",
+        keywords: "enamorado tuyo 2012 porfiado posesivo tonico ironia",
+        lead: "Una declaración de amor invertida donde el yo lírico niega el sentimiento con tanta insistencia que termina delatándose.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "7.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Enamorado tuyo</em></strong> (<em>Porfiado</em>, 2012) funciona como una declaración de amor al revés: cuanto más niega el hablante estar enamorado, más evidente resulta su apego afectivo, produciendo una ironía cálida y humorística.</p>
+              <p>La canción ofrece tres puntos clave de estudio: 1) la forma coloquial rioplatense <strong><em>enamorado tuyo</em></strong> frente a la recomendación académica culta <strong><em>enamorado de ti / de vos</em></strong>; 2) la estructura <strong><em>no es que esté</em></strong>, que descarta una causa posible y activa obligatoriamente el modo subjuntivo; y 3) el <strong>imperativo negativo</strong> <em>«no te confundas»</em>, donde el pronombre átono <em>te</em> va siempre antes del verbo.</p>
+            `
+          },
+          {
+            title: "7.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Y no es que esté enamorado tuyo, no te confundas,<br>
+                  es solo que sin vos la tarde se me hace eterna.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Porfiado</em> (2012)</span>
+                  ${audioBtn('Y no es que esté enamorado tuyo, no te confundas, es solo que sin vos la tarde se me hace eterna.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.3 Análisis Sintáctico (Posesivo vs. De ti)",
+            html: `
+              <ul>
+                <li><strong>«Enamorado tuyo» vs. «Enamorado de ti»:</strong> Contraste entre uso coloquial rioplatense y norma académica.</li>
+                <li><strong>«No es que esté + subjuntivo»:</strong> Estructura negadora de causa o hipótesis.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué forma recomienda la norma académica culta frente al coloquial rioplatense «enamorado tuyo»?",
+            options: ["Enamorado de ti / de vos", "Enamorado contigo", "Enamorado tu", "Enamorado a ti"],
+            ans: 0,
+            exp: "El adjetivo «enamorado» rige la preposición «de» + pronombre personal (de ti / de vos)."
+          },
+          {
+            q: "¿Por qué está en subjuntivo el verbo «esté» en «no es que esté enamorado»?",
+            options: ["Por ir detrás de una negación valorativa ('no es que')", "Por ser pasado", "Por ser una orden", "Por error"],
+            ans: 0,
+            exp: "La fórmula «no es que + verbo» descarta una causa posible y exige siempre subjuntivo."
+          },
+          {
+            q: "¿Qué efecto produce la negación insistente en «Enamorado tuyo»?",
+            options: ["Frialdad total", "Ironía afectuosa que delata el sentimiento negado", "Indiferencia", "Enojo"],
+            ans: 1,
+            exp: "Cuanto más niega el hablante estar enamorado, más evidente resulta su apego."
+          },
+          {
+            q: "En el imperativo negativo «no te confundas», el pronombre «te» va:",
+            options: ["Antes del verbo conjugado en subjuntivo", "Pegado al final del verbo", "Después de un guion", "Omitido"],
+            ans: 0,
+            exp: "Todo imperativo negativo coloca los pronombres átonos antes del verbo."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "«Buen día Benito» (2012): El Absurdo y el Desgaste de la Rutina",
+        keywords: "buen dia benito 2012 porfiado rutina dialogo",
+        lead: "Un diálogo unilateral que expone la distancia entre el saludo amable y la frustración acumulada.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "8.1 Resumen completo para leer en clase",
+            html: `
+              <p>También del álbum <strong><em>Porfiado</em></strong> (2012), <strong><em>Buen día Benito</em></strong> presenta un monólogo dirigido a un interlocutor silencioso en el que la cortesía aparente del saludo choca con la memoria de viejas discusiones y el desgaste de la rutina cotidiana.</p>
+              <p>La letra permite trabajar tres rasgos esenciales: el saludo rioplatense en singular <strong><em>¡Buen día!</em></strong> (frente al peninsular <em>¡Buenos días!</em>), el verbo coloquial <strong><em>charlar</em></strong> (en portugués: <em>conversar / bater papo</em>) y el falso amigo <strong><em>acordarse de</em></strong> (<em>lembrar-se de</em>, nunca 'despertar'). Además, aparece la forma irregular <em>viniste</em>, pretérito indefinido de <em>venir</em>.</p>
+            `
+          },
+          {
+            title: "8.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Buen día, Benito, qué lindo que viniste a charlar,<br>
+                  aunque ya no me acuerdo ni por qué nos peleamos ayer.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Porfiado</em> (2012)</span>
+                  ${audioBtn('Buen día, Benito, qué lindo que viniste a charlar, aunque ya no me acuerdo ni por qué nos peleamos ayer.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.3 Análisis Léxico Rioplatense",
+            html: `
+              <ul>
+                <li><strong>«Buen día» (singular):</strong> Típico de Argentina y Uruguay.</li>
+                <li><strong>Falso amigo «acordarse de»:</strong> Significa <em>lembrar-se de</em>.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa el verbo pronominal «acordarse» en español?",
+            options: ["Despertarse", "Recordar / lembrar-se", "Dormir", "Llegar tarde"],
+            ans: 1,
+            exp: "Es un falso amigo clásico para brasileños: «acordarse» = lembrar-se; «despertarse» = acordar."
+          },
+          {
+            q: "¿Qué saludo es característico del Río de la Plata?",
+            options: ["Buen día (en singular)", "Buenamente", "Días buenos", "Buenas tardes de mañana"],
+            ans: 0,
+            exp: "En Uruguay y Argentina es habitual decir «Buen día» en singular."
+          },
+          {
+            q: "El verbo «charlar» equivale en portugués a:",
+            options: ["Gritar", "Bater papo / conversar", "Correr", "Llorar"],
+            ans: 1,
+            exp: "«Charlar» es conversar de modo informal y distendido."
+          },
+          {
+            q: "¿En qué tiempo verbal está «viniste»?",
+            options: ["Presente", "Pretérito indefinido (2ª persona singular)", "Imperfecto", "Futuro"],
+            ans: 1,
+            exp: "«Viniste» es el pretérito indefinido irregular de «venir»."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "«Roberto» (2014): Metaficción y Voz Interior",
+        keywords: "roberto 2014 habla tu espejo metaficcion voz",
+        lead: "Una pieza singular donde las voces internas toman el control del relato, mezclando humor absurdo y psicología.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "9.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>Habla tu espejo</em></strong> (<strong>2014</strong>), <strong><em>Roberto</em></strong> es un brillante ejercicio de <strong>metaficción y desdoblamiento del yo</strong>: una voz interior —la conciencia del protagonista— toma la palabra para hablar directamente con un personaje que lleva el mismo nombre que el propio autor, Roberto Musso.</p>
+              <p>En la gramática, el excerto ejemplifica una regla invariable del español: la locución conjuntiva temporal <strong><em>antes de que</em></strong> exige <strong>siempre modo subjuntivo</strong> (<em>«antes de que pierdas la razón»</em>). También destaca el vocabulario cotidiano <strong><em>el rincón</em></strong> (la esquina interior de una habitación, en portugués: <em>canto</em>).</p>
+            `
+          },
+          {
+            title: "9.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¡Hola, Roberto! Soy tu conciencia hablando desde el rincón,<br>
+                  te dejo una nota breve antes de que pierdas la razón.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Habla tu espejo</em> (2014)</span>
+                  ${audioBtn('Hola, Roberto. Soy tu conciencia hablando desde el rincón, te dejo una nota breve antes de que pierdas la razón.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.3 Análisis de la Metaficción",
+            html: `
+              <ul>
+                <li><strong>Desdoblamiento del yo:</strong> Efecto teatral y autorreferencial.</li>
+                <li><strong>«Antes de que + subjuntivo»:</strong> Exige <em>siempre</em> modo subjuntivo.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué modo verbal exige siempre la locución «antes de que»?",
+            options: ["Indicativo", "Subjuntivo", "Imperativo", "Condicional"],
+            ans: 1,
+            exp: "«Antes de que» rige invariablemente el modo subjuntivo («antes de que pierdas»)."
+          },
+          {
+            q: "¿A qué álbum pertenece «Roberto»?",
+            options: ["Habla tu espejo (2014)", "Raro (2006)", "Bipolar (2009)", "Lámina Once (2022)"],
+            ans: 0,
+            exp: "Integra el disco «Habla tu espejo» (2014)."
+          },
+          {
+            q: "¿Qué recurso literario ocurre cuando una conciencia dialoga con su dueño llamado igual que el autor?",
+            options: ["Metaficción / desdoblamiento", "Hipérbaton", "Égloga", "Símil"],
+            ans: 0,
+            exp: "Juega con la identidad real y ficcional de Roberto Musso."
+          },
+          {
+            q: "¿Qué significa «el rincón»?",
+            options: ["La ventana", "La esquina interior de una habitación (canto)", "La terraza", "El techo"],
+            ans: 1,
+            exp: "«Rincón» es el ángulo interior de una pared o espacio apartado."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "«No llora» (2014): Ternura, Madurez y Contrapunto",
+        keywords: "no llora 2014 habla tu espejo paternidad ternura",
+        lead: "Un giro afectivo dentro de la obra del Cuarteto: la canción dedicada a la hija del autor donde la ironía cede paso a la lucidez emotiva.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "10.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>No llora</em></strong> (<em>Habla tu espejo</em>, 2014) marca un giro notable respecto al humor ácido tradicional de la banda: es una canción lírica y paterna dedicada a la hija de Roberto Musso, donde la ironía deja lugar a una sensibilidad emotiva y protectora.</p>
+              <p>En el plano sintáctico, ofrece un ejemplo magistral de <strong>alternancia modal causal</strong>: cuando se <em>niega</em> una causa aparente (<em>«No llora porque <strong>tenga</strong> miedo»</em>), el verbo va en <strong>subjuntivo</strong>; cuando se <em>afirma</em> la causa verdadera (<em>«llora porque <strong>empezó</strong> a entender»</em>), el verbo va en <strong>indicativo</strong> (pretérito indefinido dentro de la perífrasis incoativa <em>empezar a + infinitivo</em>).</p>
+            `
+          },
+          {
+            title: "10.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «No llora porque tenga miedo de la oscuridad,<br>
+                  llora porque ya empezó a entender cómo funciona la ciudad.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Habla tu espejo</em> (2014)</span>
+                  ${audioBtn('No llora porque tenga miedo de la oscuridad, llora porque ya empezó a entender cómo funciona la ciudad.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.3 Análisis de la Alternancia Modal (Porque + Subjuntivo vs. Indicativo)",
+            html: `
+              <ul>
+                <li><strong>«No llora porque tenga miedo» (Subjuntivo):</strong> Niega la causa aparente.</li>
+                <li><strong>«Llora porque empezó a entender» (Indicativo):</strong> Afirma la causa verdadera.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué usa subjuntivo «no llora porque tenga miedo» e indicativo «llora porque empezó a entender»?",
+            options: ["Por azar", "Porque 'no... porque' niega una causa (subjuntivo) y 'porque' afirma la causa real (indicativo)", "Por rima", "Por error gramatical"],
+            ans: 1,
+            exp: "Es una regla de oro del español: la causa negada lleva subjuntivo y la causa afirmada lleva indicativo."
+          },
+          {
+            q: "¿Qué diferencia temática marca «No llora» respecto al humor ácido tradicional de la banda?",
+            options: ["Adopta una sensibilidad lírica y paterna más directa", "Es puramente instrumental", "Está cantada en inglés", "Es una sátira política"],
+            ans: 0,
+            exp: "En «Habla tu espejo» el Cuarteto explora un registro más íntimo y emotivo."
+          },
+          {
+            q: "La expresión «empezó a entender» es una perífrasis:",
+            options: ["Incoativa (inicio de una acción)", "Terminativa", "Iterativa", "De obligación"],
+            ans: 0,
+            exp: "«Empezar a + infinitivo» señala el comienzo de un proceso."
+          },
+          {
+            q: "¿En qué tiempo está «empezó»?",
+            options: ["Pretérito imperfecto", "Pretérito indefinido", "Presente", "Futuro"],
+            ans: 1,
+            exp: "«Empezó» es 3ª persona singular del pretérito indefinido."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "«Apocalipsis Zombi» (2017): Distopía y Deshumanización Digital",
+        keywords: "apocalipsis zombi 2017 digital pantallas critica social",
+        lead: "La metáfora del zombi trasladada a la sociedad hiperconectada: cuerpos presentes, mentes ausentes y automatismo cotidiano.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "11.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en <strong>2017</strong>, <strong><em>Apocalipsis Zombi</em></strong> utiliza la estética de la cultura pop zombi como una <strong>alegoría de la alienación cotidiana y digital</strong>: personas que caminan mirando «el brillo frío de la pantalla» y repiten mecánicamente el mismo <em>guion</em> cada mañana, sin detenerse a pensar ni a sentir.</p>
+              <p>Además de su crítica social, la canción nos permite repasar dos puntos importantes del idioma: la expresión <strong><em>sin darse cuenta</em></strong> (de manera involuntaria o inadvertida; en portugués: <em>sem perceber / sem dar-se conta</em>) y la ortografía actual de la RAE (2010), según la cual la palabra <strong><em>guion</em></strong> se escribe <strong>sin tilde</strong> por considerarse monosílaba ortográfica.</p>
+            `
+          },
+          {
+            title: "11.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Caminan mirando el brillo frío de la pantalla,<br>
+                  y sin darse cuenta repiten el mismo guion cada mañana.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Apocalipsis Zombi</em> (2017)</span>
+                  ${audioBtn('Caminan mirando el brillo frío de la pantalla, y sin darse cuenta repiten el mismo guion cada mañana.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.3 Análisis Temático y Ortográfico",
+            html: `
+              <ul>
+                <li><strong>Metáfora del autómata:</strong> Crítica al hábito mecánico y al consumo pasivo digital.</li>
+                <li><strong>Ortografía RAE de «guion»:</strong> Se escribe sin tilde desde 2010.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "Según la ortografía actual de la RAE (2010), ¿cómo se escribe correctamente la palabra «guion»?",
+            options: ["Guión (con tilde)", "Guion (sin tilde)", "Guïon", "Gyon"],
+            ans: 1,
+            exp: "La RAE la considera monosílaba ortográfica y prescinde de la tilde: «guion»."
+          },
+          {
+            q: "¿Qué simbolizan los «zombis» en la crítica de esta canción?",
+            options: ["Monstruos de otro planeta", "Personas que actúan de forma automática y acrítica en la vida moderna", "Deportistas", "Músicos"],
+            ans: 1,
+            exp: "Es una alegoría de la alienación cotidiana y digital."
+          },
+          {
+            q: "¿Qué significa «sin darse cuenta»?",
+            options: ["Haciendo cuentas", "De manera involuntaria o inadvertida", "Con mucha atención", "Enojado"],
+            ans: 1,
+            exp: "«Darse cuenta» equivale a 'percibir / notar' (en PT: <em>perceber / dar-se conta</em>)."
+          },
+          {
+            q: "¿De qué año es el álbum «Apocalipsis Zombi»?",
+            options: ["2006", "2012", "2017", "2022"],
+            ans: 2,
+            exp: "Fue publicado en 2017."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "«Mario Neta» (2019): Libre Albedrío y Manipulación",
+        keywords: "mario neta 2019 jueves libertad manipulacion marioneta",
+        lead: "Cierre del manual con un juego de palabras magistral: el nombre propio 'Mario Neta' encarna la pregunta final sobre quién mueve realmente nuestros hilos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "12.1 Resumen completo para leer en clase",
+            html: `
+              <p>Cierre del álbum <strong><em>Jueves</em></strong> (<strong>2019</strong>), <strong><em>Mario Neta</em></strong> construye su crítica sobre un brillante juego de palabras llamado <strong>calambur</strong>: el nombre propio del protagonista (<em>Mario Neta</em>) alude directamente a <strong><em>marioneta</em></strong>, personificando al ciudadano común que sonríe mientras otros «tiran del hilo» para controlar o manipular su voluntad.</p>
+              <p>En la sintaxis, la oración concesiva <em>«y aunque <strong>crea</strong> que decido»</em> utiliza el <strong>presente de subjuntivo</strong> (del verbo <em>creer</em>) para subrayar que esa supuesta autonomía es solo una suposición o ilusión cuestionada por la realidad del control social y mediático.</p>
+            `
+          },
+          {
+            title: "12.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Soy Mario Neta, el que sonríe cuando tiran del hilo,<br>
+                  y aunque crea que decido, otro escribe lo que digo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Álbum: <em>Jueves</em> (2019)</span>
+                  ${audioBtn('Soy Mario Neta, el que sonríe cuando tiran del hilo, y aunque crea que decido, otro escribe lo que digo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "12.3 Análisis del Juego Verbal (Calambur)",
+            html: `
+              <ul>
+                <li><strong>Calambur / paronomasia:</strong> «Mario Neta» evoca directamente a <em>marioneta</em>.</li>
+                <li><strong>«Aunque crea» (Subjuntivo):</strong> Marca una creencia ilusoria.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica basa el nombre «Mario Neta» en la palabra «marioneta»?",
+            options: ["Calambur (juego de palabras)", "Anáfora", "Oxímoron", "Aliteración"],
+            ans: 0,
+            exp: "El calambur reagrupa las sílabas de dos palabras para evocar un tercer significado."
+          },
+          {
+            q: "¿Qué significa «tirar del hilo» en el contexto de la canción?",
+            options: ["Coser una camisa", "Controlar o manipular la voluntad de otra persona", "Pescar", "Caminar"],
+            ans: 1,
+            exp: "Es la metáfora del titiritero aplicada al control social y mediático."
+          },
+          {
+            q: "¿A qué álbum pertenece «Mario Neta»?",
+            options: ["Jueves (2019)", "Raro (2006)", "Porfiado (2012)", "Bipolar (2009)"],
+            ans: 0,
+            exp: "Es una de las piezas centrales del álbum «Jueves» (2019)."
+          },
+          {
+            q: "En «aunque crea que decido», el verbo «crea» está en:",
+            options: ["Presente de subjuntivo", "Presente de indicativo", "Imperativo", "Futuro"],
+            ans: 0,
+            exp: "«Crea» es presente de subjuntivo de «creer», señalando una suposición o ilusión cuestionada."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 0, // 0 = Biografía introductora
+      bioViewMode: true,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item bio-btn ${State.bioViewMode ? 'active' : ''}" onclick="openBiographyView()">
+          <span class="nav-num">📖</span>
+          <span><strong>Biografía e Introducción</strong></span>
+        </button>
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.bioViewMode && !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function openBiographyView() {
+      State.bioViewMode = true;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = 0;
+      StudyTracker.recordVisit(0);
+      renderSidebar();
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      breadcrumbEl.textContent = `Introducción • Biografía y Obra de El Cuarteto de Nos`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:var(--secondary-border);">Introducción al Manual • Lectura Conjunta</span>
+            <h2 class="module-title">El Cuarteto de Nos (Montevideo, 1984): Historia y Obra</h2>
+            <p class="module-lead">Una introducción panorámica pensada para leer en conjunto con los alumnos antes de recorrer las 12 unidades y sus quizzes de comprensión.</p>
+          </header>
+
+          <section class="section-card reading-card">
+            <h3>Quiénes son El Cuarteto de Nos</h3>
+            <p><strong>El Cuarteto de Nos</strong> es una emblemática banda de rock alternativo y sátira urbana formada en <strong>Montevideo, Uruguay</strong>, en los años ochenta. Su principal letrista y vocalista, <strong>Roberto Musso</strong> (ingeniero de sistemas además de músico), imprimió desde el comienzo un sello inconfundible: humor ácido, ironía, juegos verbales vertiginosos y una mirada lúcida sobre las contradicciones de la vida moderna.</p>
+            <p>Durante sus primeros veinte años la banda construyó un culto fiel en el Río de la Plata combinando rock, pop, rap y parodias del absurdo. En <strong>2006</strong>, con el álbum <strong><em>Raro</em></strong> (que incluye clásicos como <em>Yendo a la casa de Damián</em> y <em>Ya no sé qué hacer conmigo</em>), alcanzó proyección masiva en toda América Latina y España, consolidándose luego con discos fundamentales como <em>Bipolar</em> (2009), <em>Porfiado</em> (2012), <em>Habla tu espejo</em> (2014), <em>Apocalipsis Zombi</em> (2017) y <em>Jueves</em> (2019).</p>
+            <p>Para estudiantes de español —en especial lusohablantes—, sus letras son un laboratorio excepcional: combinan el <strong>voseo rioplatense</strong> natural, la alternancia entre indicativo y subjuntivo, falsos amigos cotidianos y un ingenio literario digno del mejor cuento corto.</p>
+            <div style="margin-top:0.5rem;">
+              ${audioBtn('El Cuarteto de Nos es una banda uruguaya formada en Montevideo en los años ochenta, liderada por el compositor Roberto Musso. Con álbumes como Raro, Bipolar y Porfiado, se convirtió en un referente del rock hispanoamericano gracias a su ironía, sus juegos verbales y el uso natural del voseo rioplatense.')}
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Etapas Principales de su Discografía</h3>
+            <div class="bio-timeline">
+              <div class="bio-timeline-item"><strong>1984–2000 — Orígenes y culto rioplatense:</strong> Humor absurdo, sátira local y experimentación en Montevideo, construyendo la identidad irónica de la banda.</div>
+              <div class="bio-timeline-item"><strong>2006 — El salto internacional («Raro»):</strong> Con <em>Yendo a la casa de Damián</em>, <em>Ya no sé qué hacer conmigo</em> e <em>Invierno del 92</em>, la banda conquista toda América Latina.</div>
+              <div class="bio-timeline-item"><strong>2009–2012 — Consolidación («Bipolar» y «Porfiado»):</strong> Publica <em>El hijo de Hernández</em>, <em>Lo malo de ser bueno</em>, <em>Cuando sea grande</em>, <em>Enamorado tuyo</em> y <em>Buen día Benito</em>, logrando dos premios Latin Grammy.</div>
+              <div class="bio-timeline-item"><strong>2014 — Giro íntimo («Habla tu espejo»):</strong> Explora la metaficción (<em>Roberto</em>) y una sensibilidad paterna y lírica más directa (<em>No llora</em>).</div>
+              <div class="bio-timeline-item"><strong>2017–2022 — Crítica digital y distopía:</strong> Con <em>Apocalipsis Zombi</em> (2017) y <em>Jueves</em> (2019, con <em>Mario Neta</em>), profundiza en la alienación tecnológica y el libre albedrío.</div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Cómo usar este manual con los alumnos</h3>
+            <ul>
+              <li><strong>1. Lectura del resumen completo:</strong> Cada unidad abre con un recuadro destacado (<em>«Resumen completo para leer en clase»</em>) con el contexto, las ideas clave y las estructuras gramaticales necesarias para responder el quiz.</li>
+              <li><strong>2. Audio y oralidad rioplatense:</strong> El acento por defecto es <code>es-AR</code> (Río de la Plata); usa el botón <em>Escuchar</em> para familiarizarse con la entonación y el voseo.</li>
+              <li><strong>3. Análisis y Quiz interactivo:</strong> Tras leer, revisa los contrastes español–portugués y responde las 4 preguntas de comprensión con corrección comentada inmediata.</li>
+            </ul>
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" disabled>← Inicio</button>
+            <button type="button" class="btn-nav btn-complete" onclick="selectModule(1)">Comenzar Unidad 1: «Lo malo de ser bueno» →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function selectModule(id) {
+      State.bioViewMode = false;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card ${s.cardClass || ''}">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            ${mod.id === 1
+              ? `<button type="button" class="btn-nav" onclick="openBiographyView()">← Biografía e Introducción</button>`
+              : `<button type="button" class="btn-nav" onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>`}
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.bioViewMode = false;
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: El Cuarteto de Nos</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.bioViewMode = false;
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="openBiographyView()">📖 Ver Biografía</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: El Cuarteto de Nos</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
