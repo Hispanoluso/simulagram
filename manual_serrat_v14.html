@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: La Obra de Joan Manuel Serrat (Marco Lingüístico + Biografía + 6 Ejes • 22 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Mediterráneo, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Mediterráneo */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Olivo */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 345px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #0369a1, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(3, 105, 161, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-item.bio-btn {
+      background: rgba(3, 105, 161, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.45rem;
+    }
+    .nav-item.bio-btn.active { background: #0369a1; border-color: #7dd3fc; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card.reading-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f5ec 100%);
+      border-left: 5px solid var(--accent);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .section-card.reading-card h3::before {
+      background: var(--accent);
+    }
+
+    .section-card p { margin-bottom: 0.9rem; text-align: justify; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.45rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .song-link-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); border-radius: 999px;
+      padding: 0.18rem 0.6rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); text-decoration: none; cursor: pointer;
+      transition: all 0.15s; vertical-align: middle; margin-left: 0.35rem; flex-shrink: 0;
+    }
+    .song-link-btn:hover { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Timeline for Biography */
+    .bio-timeline {
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .bio-timeline-item {
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+    .bio-timeline-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+    }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">JMS</div>
+        <div class="brand-text">
+          <h1>Joan Manuel Serrat</h1>
+          <span>Biografía • Resúmenes • 6 Ejes • Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 22</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 88</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar canción, tema o poeta..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ Índice</button>
+        <span class="breadcrumb" id="breadcrumb">Introducción • Biografía y Obra</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-ES" selected>España (es-ES)</option>
+            <option value="es-AR">Río de la Plata (es-AR)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_serrat_local_v7';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 0;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        if (State.currentId === 0) openBiographyView();
+        else renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-ES',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES CON RESÚMENES COMPLETOS PARA LECTURA EN CLASE
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: El Mediterráneo y la Identidad Cultural" },
+      { id: 2, title: "Eje 2: Poética de lo Cotidiano y la Memoria Urbana" },
+      { id: 3, title: "Eje 3: Diálogo con la Poesía Ibérica y Latinoamericana" },
+      { id: 4, title: "Eje 4: Crónica Social, Oficio y Solidaridad" },
+      { id: 5, title: "Eje 5: Infancia, Tiempo y Ética del Aprendizaje" },
+      { id: 6, title: "Eje 6: Política, Libertad y Conciencia Histórica" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«Mediterráneo» (1971): Geografía Emocional y Pertenencia",
+        keywords: "mediterraneo 1971 mar identidad cataluña barcelona poesia",
+        lead: "Análisis integral del himno cumbre de Serrat: la construcción de la identidad a partir del paisaje marítimo, el ritmo de barcarola y el uso simbólico de la segunda persona.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "1.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en <strong>1971</strong> como tema central del álbum homónimo, <strong><em>Mediterráneo</em></strong> es la canción más emblemática de Joan Manuel Serrat. En ella, el cantautor se dirige directamente al mar como si fuera un amigo íntimo o un ser querido (<em>apóstrofe lírico</em>) para explicar de dónde nace su carácter, su memoria y su forma de estar en el mundo.</p>
+              <p>A lo largo de la letra, el mar deja de ser un simple paisaje geográfico para convertirse en una <strong>geografía emocional</strong>: allí «sigue jugando» su niñez y «duerme» su primer amor. El uso del presente continuo (<em>sigue jugando</em>) indica que el pasado afectivo permanece vivo. El cierre del estribillo —<em>«Qué le voy a hacer si yo nací en el Mediterráneo»</em>— combina el tono coloquial español con una aceptación natural y orgullosa de una identidad irrenunciable.</p>
+            `
+          },
+          {
+            title: "1.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Quizá porque mi niñez sigue jugando en tu playa,<br>
+                  y escondido tras las cañas duerme mi primer amor...<br>
+                  Qué le voy a hacer si yo nací en el Mediterráneo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Mediterráneo</em> (álbum homónimo, 1971) — Letra y música: J. M. Serrat</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Quizá porque mi niñez sigue jugando en tu playa, y escondido tras las cañas duerme mi primer amor. Qué le voy a hacer si yo nací en el Mediterráneo.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/538444/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Mediterráneo» en letras.mus.br">🎵 Ver letra: Mediterráneo ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.3 Análisis Literario, Musical y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Apóstrofe lírico:</strong> Serrat convierte al mar en un interlocutor íntimo (<em>«tu playa»</em>).</li>
+                <li><strong>Personificación y memoria sensorial:</strong> La niñez <em>«sigue jugando»</em> y el primer amor <em>«duerme»</em>.</li>
+                <li><strong>Resignación orgullosa (<em>«Qué le voy a hacer»</em>):</strong> Fórmula coloquial española que funciona como cierre refranero.</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Recurso en Serrat</th><th>Función Poética / Contrastiva</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Quizá</strong> (sin <em>-s</em> final)</td><td>Variante elegante frecuente en España; equivalente a <em>tal vez / quizás</em> (en PT: <em>talvez</em>).</td></tr>
+                    <tr><td><strong>Sigue jugando</strong></td><td>Perífrasis durativa (<em>seguir + gerundio</em>), equivalente en PT a <em>continua brincando</em>.</td></tr>
+                    <tr><td><strong>Cañas / Playa</strong></td><td>Léxico costero y natural que ancla el poema en la luz y la vegetación del litoral catalán.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica predomina en «mi niñez sigue jugando en tu playa»?",
+            options: ["Hipérbole", "Personificación (prosopopeya) y apóstrofe", "Metonimia", "Ironía"],
+            ans: 1,
+            exp: "Se atribuye una acción humana («jugar») a un concepto abstracto («mi niñez»), dirigiéndose directamente al mar («tu playa»)."
+          },
+          {
+            q: "La expresión «Qué le voy a hacer si yo nací en el Mediterráneo» expresa principalmente:",
+            options: ["Arrepentimiento por su origen", "Una aceptación natural y orgullosa de su identidad", "Duda sobre su nacionalidad", "Rechazo a la vida urbana"],
+            ans: 1,
+            exp: "Es un giro coloquial de resignación afectuosa que reafirma un rasgo identitario irrenunciable."
+          },
+          {
+            q: "¿Qué valor aspectual tiene la perífrasis «sigue jugando»?",
+            options: ["Acción terminada en el pasado", "Continuidad de una acción iniciada en el pasado", "Hipótesis futura", "Obligación moral"],
+            ans: 1,
+            exp: "La perífrasis «seguir + gerundio» indica que la acción continúa vigente en el presente."
+          },
+          {
+            q: "¿A qué álbum y año pertenece la canción «Mediterráneo»?",
+            options: ["Dedicado a Antonio Machado (1969)", "Mediterráneo (1971)", "Utopía (1992)", "Nadie es perfecto (1994)"],
+            ans: 1,
+            exp: "Fue editada en 1971 como tema central y título de su álbum más emblemático."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«Pueblo blanco» (1971): La España Rural y el Exilio Interior",
+        keywords: "pueblo blanco 1971 españa rural critica memoria",
+        lead: "Una mirada lúcida y despojada de nostalgia idílica hacia los pueblos de la posguerra española: la cal, el silencio y la emigración.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "2.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el mismo álbum <strong><em>Mediterráneo</em></strong> (1971), <strong><em>Pueblo blanco</em></strong> ofrece el contrapunto realista y áspero a la luminosidad de la canción titular. Si en <em>Mediterráneo</em> el origen se recuerda desde el afecto sensorial, aquí Serrat retrata con lucidez el estancamiento de la España rural de la posguerra.</p>
+              <p>El pueblo aparece personificado («duerme») colgado de un barranco, bajo un cielo que «a fuerza de ser visto se ha vuelto gris». La locución <em>a fuerza de</em> transmite el desgaste de la rutina y la falta de horizonte para los jóvenes, que terminan emigrando en busca de futuro.</p>
+            `
+          },
+          {
+            title: "2.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Colgado de un barranco duerme mi pueblo blanco,<br>
+                  bajo un cielo que a fuerza de ser visto se ha vuelto gris...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Pueblo blanco</em> (álbum <em>Mediterráneo</em>, 1971)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Colgado de un barranco duerme mi pueblo blanco, bajo un cielo que a fuerza de ser visto se ha vuelto gris.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511261/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Pueblo blanco» en letras.mus.br">🎵 Ver letra: Pueblo blanco ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.3 Análisis Temático y Léxico",
+            html: `
+              <ul>
+                <li><strong>Desmitificación del paisaje:</strong> El blanco del pueblo remite a la cal envejecida y al inmovilismo social.</li>
+                <li><strong>«A fuerza de ser visto»:</strong> Locución preposicional causal que sintetiza el hastío y la rutina.</li>
+                <li><strong>Contraste con el exilio:</strong> Anticipa la tensión entre la raíz y la partida.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué matiz transmite la expresión «a fuerza de ser visto»?",
+            options: ["Admiración constante", "Desgaste producido por la repetición y la rutina", "Sorpresa repentina", "Certeza científica"],
+            ans: 1,
+            exp: "«A fuerza de + infinitivo» indica la causa acumulada por insistencia o repetición excesiva."
+          },
+          {
+            q: "En «Pueblo blanco», el cielo «gris» funciona como:",
+            options: ["Un dato meteorológico neutro", "Un símbolo del estancamiento y la desesperanza", "Una metáfora de la riqueza", "Un homenaje al verano"],
+            ans: 1,
+            exp: "El color gris proyecta el estado de ánimo colectivo y el desencanto de la España rural de la época."
+          },
+          {
+            q: "El verbo «duerme» aplicado a «mi pueblo blanco» es un ejemplo de:",
+            options: ["Anáfora", "Personificación", "Paradoja", "Asíndeton"],
+            ans: 1,
+            exp: "Se personifica al pueblo atribuyéndole un estado propio de los seres vivos, sugiriendo letargo."
+          },
+          {
+            q: "La relación entre «Mediterráneo» y «Pueblo blanco» dentro del mismo álbum es de:",
+            options: ["Contradicción sin vínculo", "Complementariedad entre el origen luminoso y la realidad social áspera", "Repetición idéntica", "Sátira humorística"],
+            ans: 1,
+            exp: "Ambos retratan la tierra natal: el primero desde la memoria afectiva y sensorial; el segundo desde la crítica realista."
+          }
+        ]
+      },
+      {
+        id: 3, axis: 1,
+        title: "«El horizonte» (1994): Utopía, Búsqueda y Mirada hacia Adelante",
+        keywords: "el horizonte 1994 nadie es perfecto utopia busqueda futuro esperanza",
+        lead: "Una reflexión serena y poética sobre el horizonte como meta inalcanzable que, justamente por alejarse, nos impulsa a seguir caminando.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "3.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en el álbum <strong><em>Nadie es perfecto</em></strong> (<strong>1994</strong>), <strong><em>El horizonte</em></strong> retoma una de las metáforas más fértiles de la poética serratiana: la línea del horizonte como símbolo de la <strong>utopía, el deseo y la búsqueda constante</strong>. Por más que uno camine hacia él, el horizonte nunca se alcanza; sin embargo, esa imposibilidad es precisamente lo que da sentido al viaje.</p>
+              <p>En la lengua, la canción es ideal para trabajar el contraste entre el <strong>presente de indicativo</strong> para constatar hechos cotidianos y el <strong>subjuntivo</strong> en subordinadas concesivas o finales, además de expresiones de movimiento y orientación espacial (<em>más allá, acercarse a, alejarse de</em>).</p>
+            `
+          },
+          {
+            title: "3.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El horizonte siempre está un paso más allá,<br>
+                  y aunque nunca lo alcances, te obliga a caminar y a no rendirte...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>El horizonte</em> (álbum <em>Nadie es perfecto</em>, 1994) — Referencia temática</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('El horizonte siempre está un paso más allá, y aunque nunca lo alcances, te obliga a caminar y a no rendirte.')} <a href="https://www.letras.com/joan-manuel-serrat/512849/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «El horizonte» en letras.com">🎵 Ver letra: El horizonte ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Metáfora de la utopía:</strong> El horizonte no es un destino físico, sino el motor ético y poético que mantiene viva la esperanza.</li>
+                <li><strong>Concesiva «aunque nunca lo alcances»:</strong> El uso de <em>aunque + presente de subjuntivo</em> presenta la dificultad como una hipótesis o concesión asumida.</li>
+                <li><strong>Locución adverbial «más allá»:</strong> Indica distancia espacial o superación de un límite (en PT: <em>mais além</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué simboliza principalmente «el horizonte» en esta canción de Joan Manuel Serrat?",
+            options: ["Un límite que impide salir de casa", "La utopía y la búsqueda constante que nos impulsa a seguir caminando", "El final definitivo de todo viaje", "Un mapa antiguo de navegación"],
+            ans: 1,
+            exp: "Aunque nunca se alcance del todo, el horizonte funciona como motor vital y esperanza."
+          },
+          {
+            q: "¿Qué modo verbal se utiliza en «aunque nunca lo alcances» y por qué?",
+            options: ["Presente de subjuntivo, porque la concesiva expresa una eventualidad o dificultad asumida", "Imperativo afirmativo", "Pretérito indefinido", "Futuro compuesto"],
+            ans: 0,
+            exp: "En español, «aunque + subjuntivo» introduce una concesión eventual o irrelevante para la acción principal."
+          },
+          {
+            q: "¿Qué significa la locución adverbial «más allá» en portugués?",
+            options: ["Mais perto", "Mais além", "Por acaso", "De repente"],
+            ans: 1,
+            exp: "«Más allá» expresa una posición que supera un límite espacial o simbólico."
+          },
+          {
+            q: "¿A qué álbum de Joan Manuel Serrat pertenece «El horizonte»?",
+            options: ["Nadie es perfecto (1994)", "Mediterráneo (1971)", "Dedicado a Antonio Machado, poeta (1969)", "Miguel Hernández (1972)"],
+            ans: 0,
+            exp: "«El horizonte» forma parte del repertorio del álbum «Nadie es perfecto» (1994)."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 1,
+        title: "«Mi niñez» (1971): Infancia, Mar y Raíz Mediterránea",
+        keywords: "mi ninez 1971 mediterraneo infancia memoria serrat",
+        lead: "Exploración del motivo de la infancia en la obra de Serrat: cómo el recuerdo de los primeros años ancla la identidad y dialoga con «Mediterráneo».",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "4.1 Resumen completo para leer en clase",
+            html: `
+              <p>En la discografía de <strong>Joan Manuel Serrat</strong> (especialmente en el universo de <strong><em>Mediterráneo</em></strong>, 1971), el motivo de <strong><em>Mi niñez</em></strong> articula una poética de la memoria: los juegos callejeros, la luz del litoral y los primeros afectos no desaparecen del todo, sino que permanecen como un sustrato emocional que acompaña la vida adulta.</p>
+              <p>Para el aula de español, el tema permite contrastar los tiempos del pasado —el <strong>pretérito imperfecto</strong> para describir hábitos y escenarios infantiles (<em>jugaba, corría, imaginaba</em>) frente al <strong>pretérito indefinido</strong> para hechos puntuales— y revisar el vocabulario de la infancia y el afecto.</p>
+            `
+          },
+          {
+            title: "4.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Quizá porque mi niñez sigue jugando en tu playa,<br>
+                  y escondido tras las cañas duerme mi primer amor...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: Referencia temática a <em>Mi niñez</em> / ciclo <em>Mediterráneo</em> (1971) — J. M. Serrat</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Quizá porque mi niñez sigue jugando en tu playa, y escondido tras las cañas duerme mi primer amor.')} <a href="https://www.letras.com/joan-manuel-serrat/mi-ninez/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la página de «Mi niñez» en letras.com">🎵 Ver letra: Mi niñez ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Memoria como anclaje:</strong> La niñez funciona como territorio afectivo que da sentido al presente.</li>
+                <li><strong>Sustantivo «niñez»:</strong> Sustantivo femenino singular (en portugués: <em>infância</em>).</li>
+                <li><strong>Contraste de tiempos pasados:</strong> Imperfecto descriptivo para la rutina frente a indefinido para cierres o rupturas.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función temática cumple el motivo de «mi niñez» en la poética de Serrat?",
+            options: ["Representar un olvido total sin consecuencias", "Actuar como anclaje afectivo y memoria viva que acompaña la vida adulta", "Sustituir toda referencia geográfica", "Introducir un relato de ciencia ficción"],
+            ans: 1,
+            exp: "La infancia en Serrat no es un archivo muerto, sino una memoria que dialoga con el presente."
+          },
+          {
+            q: "¿Qué tiempo verbal se emplea habitualmente en español para describir costumbres y escenas de la niñez?",
+            options: ["Pretérito imperfecto de indicativo", "Futuro perfecto", "Imperativo negativo", "Condicional compuesto"],
+            ans: 0,
+            exp: "El pretérito imperfecto es el tiempo característico para describir hábitos y escenarios reiterados del pasado."
+          },
+          {
+            q: "¿Cómo se traduce «niñez» al portugués?",
+            options: ["Velhice", "Infância", "Juventude", "Saudade"],
+            ans: 1,
+            exp: "«Niñez» equivale a 'infância'."
+          },
+          {
+            q: "¿Con qué ciclo de la obra de Serrat dialoga estrechamente este motivo?",
+            options: ["Con el universo mediterráneo y memorial de 1971", "Con el teatro del Siglo de Oro", "Con la novela picaresca del XVI", "Con el rock sinfónico de los 2000"],
+            ans: 0,
+            exp: "El mar y la infancia son pilares inseparables de su etapa clásica."
+          }
+        ]
+      },
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 5, axis: 2,
+        title: "«Aquellas pequeñas cosas» (1971): La Poética del Detalle",
+        keywords: "pequenas cosas 1971 memoria nostalgia cotidianidad",
+        lead: "Cómo una canción breve construye una teoría de la memoria afectiva a partir de los objetos y gestos mínimos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "5.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Aquellas pequeñas cosas</em></strong> (1971) es una de las canciones más breves y recordadas de Serrat. Su tema central es la <strong>memoria involuntaria</strong>: los objetos cotidianos, los gestos mínimos y los instantes aparentemente insignificantes que el paso del tiempo no consigue borrar.</p>
+              <p>El cantautor utiliza el pronombre impersonal <em>«uno»</em> (<em>«Uno se cree que las mató el tiempo y la ausencia»</em>) para generalizar su experiencia personal a cualquier ser humano, y el demostrativo <em>«aquellas»</em> para situar esos recuerdos en un pasado lejano. La imagen del <strong>«boleto de ida y vuelta»</strong> resume la idea central: aunque creamos haber olvidado ciertas cosas, regresan de pronto cuando menos lo esperamos.</p>
+            `
+          },
+          {
+            title: "5.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Uno se cree que las mató el tiempo y la ausencia,<br>
+                  pero su tren vendió boleto de ida y vuelta...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Aquellas pequeñas cosas</em> (1971)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Uno se cree que las mató el tiempo y la ausencia, pero su tren vendió boleto de ida y vuelta.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/510468/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Aquellas pequeñas cosas» en letras.mus.br">🎵 Ver letra: Aquellas pequeñas cosas ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.3 Análisis Estilístico y Gramatical",
+            html: `
+              <ul>
+                <li><strong>Uso del impersonal «uno»:</strong> Generaliza la experiencia íntima del yo lírico.</li>
+                <li><strong>Metáfora ferroviaria:</strong> El «boleto de ida y vuelta» rompe la linealidad del tiempo cronológico.</li>
+                <li><strong>Economía léxica:</strong> Frases cortas, sintaxis cristalina y enorme densidad emocional.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función cumple el pronombre «uno» en «Uno se cree que las mató el tiempo»?",
+            options: ["Designar a un número exacto", "Generalizar la experiencia personal a cualquier ser humano", "Excluir al oyente", "Indicar una orden"],
+            ans: 1,
+            exp: "El «uno» impersonal incluye indirectamente al hablante y al oyente en una reflexión compartida."
+          },
+          {
+            q: "La imagen «boleto de ida y vuelta» significa que los recuerdos:",
+            options: ["Se pierden definitivamente", "Pueden regresar cuando menos se espera", "Solo existen en los viajes", "Son costosos"],
+            ans: 1,
+            exp: "El pasaje de retorno simboliza el carácter cíclico e involuntario de la memoria."
+          },
+          {
+            q: "¿Qué demostrativo utiliza el título para situar esas «cosas» en el pasado lejano?",
+            options: ["Estas", "Esas", "Aquellas", "Unas"],
+            ans: 2,
+            exp: "«Aquellas» marca distancia temporal y afectiva respecto al presente de la enunciación."
+          },
+          {
+            q: "El verbo «mató» en «las mató el tiempo» está conjugado en:",
+            options: ["Pretérito imperfecto", "Pretérito indefinido (perfecto simple)", "Presente de subjuntivo", "Futuro simple"],
+            ans: 1,
+            exp: "«Mató» es 3ª persona singular del pretérito indefinido de «matar»."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 2,
+        title: "«Penélope» (1969): Espera, Memoria y Tiempo",
+        keywords: "penelope 1969 espera estacion tren amor tiempo augusto algero",
+        lead: "Una de las baladas narrativas más conmovedoras de Serrat: la espera fiel en el andén, el paso del tiempo y el dolor del reencuentro imposible.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "6.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en <strong>1969</strong> (con música de Augusto Algueró y letra de Joan Manuel Serrat), <strong><em>Penélope</em></strong> recrea en clave moderna el mito clásico de la espera fiel. En la canción, una joven llamada Penélope aguarda en el andén de una estación el regreso de su amado, aferrada a su promesa y vestida con su bolso de piel marrón y sus zapatos de tacón.</p>
+              <p>Con el paso de los años, la estación se vuelve símbolo del <strong>tiempo detenido</strong> frente a una vida que avanza afuera. Cuando el hombre finalmente regresa, ambos han cambiado tanto que ella no lo reconoce y lo rechaza creyendo que no es aquel amor de su juventud. En la lengua, destaca el contraste entre el <strong>pretérito imperfecto</strong> (la rutina de la espera) y el <strong>pretérito indefinido</strong> (la irrupción del reencuentro).</p>
+            `
+          },
+          {
+            title: "6.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Penélope, con su bolso de piel marrón,<br>
+                  y sus zapatos de tacón, y su vestido de domingo...<br>
+                  Penélope se sienta en un banco en el andén y espera que llegue el primer tren.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Penélope</em> (1969) — Letra: J. M. Serrat / Música: Augusto Algueró</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Penélope, con su bolso de piel marrón, y sus zapatos de tacón, y su vestido de domingo. Penélope se sienta en un banco en el andén y espera que llegue el primer tren.')} <a href="https://www.letras.com/joan-manuel-serrat/511855/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Penélope» en letras.com">🎵 Ver letra: Penélope ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Mito clásico actualizado:</strong> El nombre <em>Penélope</em> evoca a la esposa de Ulises en la <em>Odisea</em>, trasladando la espera épica al paisaje cotidiano de una estación de tren.</li>
+                <li><strong>Subjuntivo con verbos de espera:</strong> <em>«espera que <strong>llegue</strong> el primer tren»</em> exige presente de subjuntivo tras <em>esperar que</em>.</li>
+                <li><strong>Léxico cotidiano:</strong> <em>bolso de piel</em> (PT: <em>bolsa de couro</em>), <em>zapatos de tacón</em> (<em>sapatos de salto</em>) y <em>andén</em> (<em>plataforma da estação</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué mito clásico inspira el nombre y la historia de «Penélope» (1969)?",
+            options: ["El de Ícaro", "El de Penélope esperando el regreso de Ulises en la Odisea", "El de Narciso", "El de Prometeo"],
+            ans: 1,
+            exp: "Serrat traslada la célebre espera fiel de Penélope a la vida moderna en una estación de tren."
+          },
+          {
+            q: "¿Por qué el verbo «llegue» está en presente de subjuntivo en «espera que llegue el primer tren»?",
+            options: ["Porque 'esperar que' con dos sujetos distintos rige modo subjuntivo", "Porque es pasado remoto", "Porque es una pregunta directa", "Por rima"],
+            ans: 0,
+            exp: "Los verbos de deseo o expectativa seguidos de 'que' y otro sujeto exigen subjuntivo."
+          },
+          {
+            q: "¿Qué significa «andén» en el contexto de una estación de tren?",
+            options: ["El boleto", "La plataforma donde esperan los pasajeros", "El techo del vagón", "La ventana"],
+            ans: 1,
+            exp: "«Andén» equivale en portugués a 'plataforma da estação'."
+          },
+          {
+            q: "¿Qué sucede en el desenlace de la canción cuando el amado regresa años después?",
+            options: ["Se casan inmediatamente en la estación", "Ella no lo reconoce por el paso del tiempo y continúa esperando", "Ambos toman un avión", "Él nunca llega a la estación"],
+            ans: 1,
+            exp: "La tragedia cotidiana de la canción reside en que la espera idealizada le impide reconocer el regreso real."
+          }
+        ]
+      },
+      {
+        id: 7, axis: 2,
+        title: "«Tío Alberto» (1971): Bohemia, Libertad y Familia",
+        keywords: "tio alberto 1971 mediterraneo bohemia familia libertad humor",
+        lead: "Un retrato afectuoso y luminoso de la oveja negra de la familia: el tío viajero que desafía las convenciones burguesas.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "7.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>Mediterráneo</em></strong> (<strong>1971</strong>), <strong><em>Tío Alberto</em></strong> es una semblanza llena de humor y ternura sobre el pariente bohemio que rompe las reglas de la familia tradicional. Mientras los demás valoran la estabilidad y la rutina, el tío Alberto vive viajando, cambiando de oficio y disfrutando del presente con libertad.</p>
+              <p>En la lengua, la canción es ideal para trabajar el vocabulario del <strong>carácter y las relaciones familiares</strong>, el contraste entre los tiempos del pasado (<em>imperfecto</em> para describir su forma de ser frente a <em>indefinido</em> para sus aventuras) y las expresiones coloquiales españolas.</p>
+            `
+          },
+          {
+            title: "7.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Fue un señor de mundo, bohemio y soñador,<br>
+                  la oveja negra que enseñó a toda la familia a mirar más allá...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Tío Alberto</em> (álbum <em>Mediterráneo</em>, 1971) — Referencia temática</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Fue un señor de mundo, bohemio y soñador, la oveja negra que enseñó a toda la familia a mirar más allá.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511126/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Tío Alberto» en letras.mus.br">🎵 Ver letra: Tío Alberto ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Metáfora «la oveja negra»:</strong> Expresión idiomática idéntica al portugués (<em>a ovelha negra</em>) para quien se aparta de la norma familiar.</li>
+                <li><strong>Locución «mirar más allá»:</strong> Tener una perspectiva amplia, curiosa y sin prejuicios.</li>
+                <li><strong>Retrato afectivo:</strong> Serrat convierte la excentricidad en una lección de libertad vital.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa la expresión idiomática «la oveja negra» de la familia?",
+            options: ["La persona más rica", "El miembro que se aparta de las normas o expectativas tradicionales del grupo", "El pariente más joven", "Quien vive en el campo"],
+            ans: 1,
+            exp: "Equivale en portugués a 'a ovelha negra'."
+          },
+          {
+            q: "¿A qué álbum clásico de 1971 pertenece «Tío Alberto»?",
+            options: ["Mediterráneo (1971)", "Utopía (1992)", "En tránsito (1981)", "Dedicado a Antonio Machado (1969)"],
+            ans: 0,
+            exp: "Forma parte del inolvidable álbum «Mediterráneo» (1971)."
+          },
+          {
+            q: "¿Qué actitud muestra Serrat hacia el personaje del tío Alberto?",
+            options: ["Desprecio moral", "Afecto, admiración y humor tierno", "Indiferencia", "Miedo"],
+            ans: 1,
+            exp: "El personaje representa la libertad y el espíritu viajero frente a la rutina."
+          },
+          {
+            q: "La expresión «mirar más allá» sugiere:",
+            options: ["No prestar atención", "Tener una visión amplia y libre de prejuicios", "Mirar al suelo", "Leer muy rápido"],
+            ans: 1,
+            exp: "Invita a superar los límites convencionales."
+          }
+        ]
+      },
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 8, axis: 3,
+        title: "«Cantares» (1969): Diálogo con Antonio Machado",
+        keywords: "cantares 1969 antonio machado caminante intertextualidad",
+        lead: "La operación cultural decisiva de Serrat: musicalizar y popularizar la poesía de Antonio Machado sin sacrificar su rigor filosófico.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "8.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong>1969</strong>, Serrat publicó el álbum <strong><em>Dedicado a Antonio Machado, poeta</em></strong>, una obra decisiva que llevó los versos del gran poeta español de la Generación del 98 a millones de oyentes en España y América Latina.</p>
+              <p>En <strong><em>Cantares</em></strong>, el cantautor combina los célebres <em>Proverbios y cantares</em> de Machado —<em>«Caminante, no hay camino, se hace camino al andar»</em>— con un estribillo de su propia autoría: <em>«Golpe a golpe, verso a verso»</em>. La canción transmite una ética de la autonomía personal: la vida no está predeterminada, sino que cada persona construye su propio recorrido mediante sus actos cotidianos.</p>
+            `
+          },
+          {
+            title: "8.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Caminante, no hay camino,<br>
+                  se hace camino al andar.<br>
+                  Golpe a golpe, verso a verso...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Cantares</em> (álbum <em>Dedicado a Antonio Machado, poeta</em>, 1969)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Caminante, no hay camino, se hace camino al andar. Golpe a golpe, verso a verso.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/538442/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Cantares» en letras.mus.br">🎵 Ver letra: Cantares ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.3 Análisis de la Intertextualidad",
+            html: `
+              <ul>
+                <li><strong>Proverbios y cantares XXIX:</strong> Fusión de los versos originales de Machado con estribillos propios de Serrat.</li>
+                <li><strong>Pasiva refleja impersonal:</strong> «Se hace camino al andar».</li>
+                <li><strong>«Al + infinitivo»:</strong> Valor temporal/instrumental simultáneo («mientras se anda»).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué poeta español es el eje del álbum de Serrat de 1969?",
+            options: ["Federico García Lorca", "Antonio Machado", "Rafael Alberti", "Luis Cernuda"],
+            ans: 1,
+            exp: "El álbum se titula precisamente «Dedicado a Antonio Machado, poeta» (1969)."
+          },
+          {
+            q: "En «se hace camino al andar», la construcción «al + infinitivo» equivale a:",
+            options: ["Una prohibición", "Al tiempo que / mientras se anda", "Una causa pasada", "Una hipótesis irreal"],
+            ans: 1,
+            exp: "«Al + infinitivo» expresa simultaneidad o medio en el proceso descrito."
+          },
+          {
+            q: "¿Qué aporta Serrat con el estribillo «Golpe a golpe, verso a verso»?",
+            options: ["Una cita textual de Cervantes", "Una añadidura propia que enfatiza el esfuerzo artesanal y poético", "Un fragmento en latín", "Una negación del mensaje de Machado"],
+            ans: 1,
+            exp: "El estribillo es de autoría serratiana y enlaza el andar vital con la creación lírica."
+          },
+          {
+            q: "La filosofía central de «Caminante, no hay camino» afirma que:",
+            options: ["La vida está totalmente predestinada", "El ser humano construye su propio recorrido mediante sus actos", "No conviene viajar", "Solo importa el punto de llegada"],
+            ans: 1,
+            exp: "Es una invitación a la autonomía ética: la ruta nace del propio caminar."
+          }
+        ]
+      },
+      {
+        id: 9, axis: 3,
+        title: "«Para la libertad» (1972): Miguel Hernández y la Tragedia Civil",
+        keywords: "para la libertad 1972 miguel hernandez guerra civil poesia",
+        lead: "La voz encendida de Miguel Hernández desde la cárcel, transformada por Serrat en un canto de dignidad humana y resistencia.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "9.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong>1972</strong>, Serrat dedicó un álbum completo al poeta <strong>Miguel Hernández</strong> (1910–1942), fallecido en una cárcel franquista tras la Guerra Civil española. Entre todas sus piezas, <strong><em>Para la libertad</em></strong> se convirtió en un himno universal contra el autoritarismo y la injusticia.</p>
+              <p>El poema está construido con una enorme intensidad retórica: la <strong>anáfora</strong> inicial (<em>«Para la libertad...»</em>) repite la finalidad absoluta de toda entrega, mientras que el <strong>asíndeton</strong> verbal (<em>«sangro, lucho, pervivo»</em>) prescinde de conjunciones para dar fuerza y urgencia al verso. El verbo culto <em>pervivir</em> expresa la voluntad de seguir viviendo y resistiendo moralmente pese a la adversidad.</p>
+            `
+          },
+          {
+            title: "9.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Para la libertad sangro, lucho, pervivo.<br>
+                  Para la libertad, mis ojos y mis manos...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Para la libertad</em> (álbum <em>Miguel Hernández</em>, 1972)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Para la libertad sangro, lucho, pervivo. Para la libertad, mis ojos y mis manos.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511848/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Para la libertad» en letras.mus.br">🎵 Ver letra: Para la libertad ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.3 Análisis Formal y Ético",
+            html: `
+              <ul>
+                <li><strong>Anáfora y finalidad («Para la libertad»):</strong> Establece una teleología absoluta.</li>
+                <li><strong>Asíndeton verbal («sangro, lucho, pervivo»):</strong> Acelera el ritmo y muestra gradación ascendente.</li>
+                <li><strong>Compromiso estético:</strong> La canción popular sostiene la máxima tensión trágica de la poesía española del siglo XX.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué figura retórica aparece en la repetición inicial «Para la libertad...»?",
+            options: ["Anáfora", "Eufemismo", "Oxímoron", "Paronomasia"],
+            ans: 0,
+            exp: "La anáfora repite una o más palabras al principio de versos o frases sucesivas para intensificar la fuerza expresiva."
+          },
+          {
+            q: "La enumeración sin conjunciones «sangro, lucho, pervivo» se denomina:",
+            options: ["Polisíndeton", "Asíndeton", "Aliteración", "Quiaísmo"],
+            ans: 1,
+            exp: "El asíndeton omite nexos coordinantes para dotar de vigor y urgencia al verso."
+          },
+          {
+            q: "¿Qué significa el verbo culto «pervivir»?",
+            options: ["Olvidar", "Seguir viviendo a pesar de las dificultades o el paso del tiempo", "Viajar", "Esconderse"],
+            ans: 1,
+            exp: "«Pervivir» alude a la persistencia vital y moral frente a la adversidad."
+          },
+          {
+            q: "¿De qué año es el álbum dedicado a Miguel Hernández?",
+            options: ["1965", "1972", "1985", "2002"],
+            ans: 1,
+            exp: "Serrat publicó su célebre disco «Miguel Hernández» en 1972."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 3,
+        title: "«Niño Yuntero» (1972): Miguel Hernández y el Trabajo Infantil",
+        keywords: "nino yuntero 1972 miguel hernandez infancia trabajo rural denuncia",
+        lead: "Uno de los poemas más desgarradores de Miguel Hernández musicalizado por Serrat: la denuncia del trabajo infantil rural en la España de los años treinta.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "10.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>Miguel Hernández</em></strong> (<strong>1972</strong>), <strong><em>Niño Yuntero</em></strong> pone música a uno de los poemas más conmovedores del poeta alicantino. El texto denuncia el <strong>trabajo infantil en el campo</strong>: un niño condenado a trabajar como si fuera un animal de tiro (<em>yuntero</em> deriva de <em>yunta</em>, la pareja de bueyes que ara la tierra).</p>
+              <p>Con metáforas de enorme fuerza sensorial —la tierra, el sudor, la carne y la escuela perdida—, la canción apela a la conciencia del oyente y pregunta quién salvará a esa infancia truncada. En el plano lingüístico, destaca el uso de interrogaciones retóricas y el vocabulario rural del yugo y la labranza.</p>
+            `
+          },
+          {
+            title: "10.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Carne de yugo ha nacido más humillado que bello,<br>
+                  con el cuello perseguido por el yugo para el cuello...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Niño Yuntero</em> (álbum <em>Miguel Hernández</em>, 1972) — Poema de Miguel Hernández</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Carne de yugo ha nacido más humillado que bello, con el cuello perseguido por el yugo para el cuello.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512856/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «El niño yuntero» en letras.mus.br">🎵 Ver letra: El niño yuntero ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.3 Análisis Poético y Léxico",
+            html: `
+              <ul>
+                <li><strong>Metáfora del yugo:</strong> Símbolo de la opresión física y social impuesta desde la infancia.</li>
+                <li><strong>Léxico agrícola:</strong> <em>yuntero</em> (quien trabaja con una yunta de bueyes), <em>yugo</em>, <em>cuello</em>.</li>
+                <li><strong>Falso amigo «cuello»:</strong> Significa <em>pescoço</em> en portugués (no 'coelho', que es <em>conejo</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué injusticia social denuncia el poema «Niño Yuntero» de Miguel Hernández?",
+            options: ["La falta de puentes", "El trabajo infantil rural y la explotación desde la niñez", "La contaminación urbana", "El precio del cine"],
+            ans: 1,
+            exp: "El poema retrata el sufrimiento de los niños campesinos condenados al trabajo duro desde muy pequeños."
+          },
+          {
+            q: "¿De qué palabra agrícola deriva el término «yuntero»?",
+            options: ["De 'yunta' (pareja de bueyes o animales que tiran del arado)", "De 'juventud'", "De 'ayuda'", "De 'huerto'"],
+            ans: 0,
+            exp: "El yuntero es quien guía o trabaja con la yunta bajo el yugo."
+          },
+          {
+            q: "¿Qué significa el falso amigo «cuello» en portugués?",
+            options: ["Coelho", "Pescoço (o gola de camisa)", "Joelho", "Cérebro"],
+            ans: 1,
+            exp: "«Cuello» equivale a 'pescoço'; 'coelho' en español se dice «conejo»."
+          },
+          {
+            q: "¿En qué álbum de 1972 grabó Serrat «Niño Yuntero»?",
+            options: ["Mediterráneo", "Miguel Hernández", "Utopía", "En tránsito"],
+            ans: 1,
+            exp: "Forma parte del célebre disco dedicado íntegramente a Miguel Hernández en 1972."
+          }
+        ]
+      },
+      {
+        id: 11, axis: 3,
+        title: "«La saeta» (1969): Antonio Machado y la Fe Popular",
+        keywords: "la saeta 1969 antonio machado semana santa andalucia poesia",
+        lead: "La célebre musicalización del poema de Antonio Machado sobre la Semana Santa andaluza y el Cristo vivo que anda sobre la mar.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "11.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el histórico álbum <strong><em>Dedicado a Antonio Machado, poeta</em></strong> (<strong>1969</strong>), <strong><em>La saeta</em></strong> es una de las interpretaciones más emocionantes de Serrat. La <strong>saeta</strong> es un canto religioso tradicional andaluz, sin acompañamiento instrumental, que se entona durante las procesiones de Semana Santa.</p>
+              <p>El poema de Machado —y el arreglo orquestal de Ricard Miralles que acompaña la voz de Serrat— contrapone dos visiones de la fe: el culto externo a la imagen crucificada y el mensaje humano y vivo de un Jesús que «anduvo en la mar». La repetición anafórica (<em>«¡Oh, no eres tú mi cantar!»</em>) refuerza el rechazo al formalismo vacío.</p>
+            `
+          },
+          {
+            title: "11.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¡Oh, la saeta, el cantar<br>
+                  al Cristo de los gitanos,<br>
+                  siempre con sangre en las manos,<br>
+                  siempre por desenclavar!»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>La saeta</em> (álbum <em>Dedicado a Antonio Machado, poeta</em>, 1969) — Poema de Antonio Machado</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Oh, la saeta, el cantar al Cristo de los gitanos, siempre con sangre en las manos, siempre por desenclavar.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512932/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «La saeta» en letras.mus.br">🎵 Ver letra: La saeta ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.3 Análisis Cultural y Retórico",
+            html: `
+              <ul>
+                <li><strong>Anáfora («siempre...»):</strong> Insiste en la idea del sufrimiento y la espera eterna.</li>
+                <li><strong>«Por desenclavar»:</strong> La preposición <em>por + infinitivo</em> expresa una acción aún pendiente de cumplirse.</li>
+                <li><strong>Tradición andaluza:</strong> La saeta conecta la poesía culta de Machado con el cante hondo popular.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué es una «saeta» en la cultura tradicional andaluza?",
+            options: ["Una danza rápida de salón", "Un canto religioso popular entonado durante la Semana Santa", "Una receta de verano", "Un tipo de barco"],
+            ans: 1,
+            exp: "Es un canto devocional breve y emotivo que se interpreta al paso de las procesiones."
+          },
+          {
+            q: "¿Qué valor tiene la construcción «por desenclavar» en el poema?",
+            options: ["Acción ya terminada hace siglos", "Acción pendiente que todavía está por hacerse", "Prohibición absoluta", "Hipótesis irreal"],
+            ans: 1,
+            exp: "«Por + infinitivo» equivale en español a 'aún sin realizar / pendiente de'."
+          },
+          {
+            q: "¿Qué figura retórica aparece en «siempre con sangre en las manos, / siempre por desenclavar»?",
+            options: ["Anáfora", "Calambur", "Paronomasia", "Metonimia"],
+            ans: 0,
+            exp: "La repetición inicial de «siempre» refuerza la intensidad lírica."
+          },
+          {
+            q: "¿A qué álbum de Serrat de 1969 pertenece «La saeta»?",
+            options: ["Mediterráneo (1971)", "Dedicado a Antonio Machado, poeta (1969)", "Miguel Hernández (1972)", "Utopía (1992)"],
+            ans: 1,
+            exp: "Es una de las piezas más célebres del disco homenaje a Antonio Machado."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 3,
+        title: "«El sur también existe» (1985): Mario Benedetti y la Dignidad del Sur",
+        keywords: "el sur tambien existe 1985 mario benedetti norte sur dignidad uruguay poesia",
+        lead: "La célebre musicalización del poema de Mario Benedetti: una defensa firme y luminosa de América Latina y del sur frente a la arrogancia del norte.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "12.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en <strong>1985</strong> como tema central del álbum homónimo, <strong><em>El sur también existe</em></strong> nace de la colaboración entre Joan Manuel Serrat y el poeta uruguayo <strong>Mario Benedetti</strong>. La canción contrapone dos visiones del mundo: el <em>norte</em> —asociado al poder económico, la tecnología fría y la imposición— y el <em>sur</em>, representado por la memoria, los afectos, el trabajo cotidiano y la dignidad de América Latina.</p>
+              <p>En la lengua, la letra ofrece un excelente ejercicio de <strong>contraste léxico y anáfora</strong>: la repetición de <em>«con su...»</em> y el cierre enfático <em>«el sur también existe»</em> afirman la identidad y la voz propia de los pueblos del sur. También permite trabajar el uso de los posesivos y la diferencia entre el adverbio <em>también</em> (afirmativo) y <em>tampoco</em> (negativo).</p>
+            `
+          },
+          {
+            title: "12.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Con su ritual de acero, sus grandes chimeneas,<br>
+                  sus sabios de laboratorio, su norte es el que ordena...<br>
+                  pero aquí abajo, abajo, el sur también existe.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>El sur también existe</em> (álbum homónimo, 1985) — Poema de Mario Benedetti</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Con su ritual de acero, sus grandes chimeneas, sus sabios de laboratorio, su norte es el que ordena, pero aquí abajo, abajo, el sur también existe.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512865/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «El sur también existe» en letras.mus.br">🎵 Ver letra: El sur también existe ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "12.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Oposición simbólica Norte vs. Sur:</strong> El norte encarna la hegemonía tecnológica y financiera; el sur, la humanidad, la memoria y la resistencia cultural.</li>
+                <li><strong>Epanadiplosis / repetición («abajo, abajo»):</strong> Refuerza la ubicación geográfica y social de América Latina desde una perspectiva de orgullo propio.</li>
+                <li><strong>Adverbio «también»:</strong> En español se usa <em>también</em> para sumar afirmaciones (PT: <em>também</em>) y <em>tampoco</em> para sumar negaciones (PT: <em>também não</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿De qué poeta uruguayo es el poema que Serrat musicalizó en «El sur también existe» (1985)?",
+            options: ["Pablo Neruda", "Mario Benedetti", "Nicolás Guillén", "Antonio Machado"],
+            ans: 1,
+            exp: "El álbum completo «El sur también existe» (1985) está dedicado a la poesía de Mario Benedetti."
+          },
+          {
+            q: "¿Qué contraste simbólico vertebra la canción?",
+            options: ["El invierno vs. el verano", "El norte (poder tecnológico y orden impuesto) vs. el sur (dignidad, afectos y voz propia)", "La montaña vs. el desierto", "La infancia vs. la vejez"],
+            ans: 1,
+            exp: "La canción reivindica la identidad y la existencia cultural y política del sur frente a la hegemonía del norte."
+          },
+          {
+            q: "¿Qué efecto produce la repetición «aquí abajo, abajo»?",
+            options: ["Indica indiferencia", "Enfatiza con orgullo y firmeza el lugar desde el que habla el sur", "Crea una pregunta", "Niega la existencia del sur"],
+            ans: 1,
+            exp: "La repetición intensifica el sentido de pertenencia geográfica y social."
+          },
+          {
+            q: "¿En qué caso se usa «también» en español y cuál es su opuesto para negaciones?",
+            options: ["«También» en afirmaciones; «tampoco» en negaciones", "«También» en negaciones; «tampoco» en afirmaciones", "Ambos son solo para preguntas", "No existe diferencia"],
+            ans: 0,
+            exp: "«También» equivale a 'também' (afirmativo) y «tampoco» equivale a 'também não' (negativo)."
+          }
+        ]
+      },
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 13, axis: 4,
+        title: "«Caminito de la obra» (1975): Crónica Obrera y Lengua Viva",
+        keywords: "caminito de la obra 1975 para piel de manzana obreros trabajo",
+        lead: "Un retrato entrañable y realista del trabajador de la construcción: el uso del diminutivo afectivo, el léxico cotidiano y la épica silenciosa del oficio.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "13.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en el álbum <strong><em>...Para piel de manzana</em></strong> (<strong>1975</strong>), <strong><em>Caminito de la obra</em></strong> es una crónica llena de ternura sobre la jornada de un trabajador de la construcción. Antes de que la ciudad despierte, el <strong>albañil</strong> (<em>pedreiro</em> en portugués) camina entre el frío de la mañana llevando su <strong>tartera</strong> (fiambrera o <em>marmita</em> para la comida).</p>
+              <p>El diminutivo <em>caminito</em> no expresa solo tamaño pequeño, sino afecto, familiaridad y rutina cotidiana. Con esta canción, Serrat otorga dignidad poética al esfuerzo silencioso de los trabajadores anónimos que levantan las ciudades.</p>
+            `
+          },
+          {
+            title: "13.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Caminito de la obra va el albañil con su tartera,<br>
+                  entre el frío de la mañana y el rumor de la ciudad...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Caminito de la obra</em> (álbum <em>...Para piel de manzana</em>, 1975)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Caminito de la obra va el albañil con su tartera, entre el frío de la mañana y el rumor de la ciudad.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/452492/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Caminito de la obra» en letras.mus.br">🎵 Ver letra: Caminito de la obra ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "13.3 Análisis Léxico y Sociolingüístico",
+            html: `
+              <ul>
+                <li><strong>Diminutivo adverbializado («Caminito de...»):</strong> Transmite afecto y cercanía humana.</li>
+                <li><strong>Léxico del trabajo:</strong> <em>Albañil</em> (PT: pedreiro) y <em>tartera</em> (fiambrera / marmita en PT-BR).</li>
+                <li><strong>Observación social:</strong> Dignifica el trabajo manual cotidiano.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa «albañil» en portugués?",
+            options: ["Pintor", "Pedreiro", "Carpinteiro", "Eletricista"],
+            ans: 1,
+            exp: "«Albañil» es el trabajador de la construcción civil equivalente al «pedreiro» brasileño."
+          },
+          {
+            q: "¿Qué objeto es una «tartera» en el contexto laboral español?",
+            options: ["Un sombrero", "Una fiambrera / marmita para llevar la comida", "Una escalera", "Un casco"],
+            ans: 1,
+            exp: "La tartera o fiambrera sirve para transportar el almuerzo del trabajador."
+          },
+          {
+            q: "¿A qué álbum de 1975 pertenece «Caminito de la obra»?",
+            options: ["En tránsito", "...Para piel de manzana", "Versos en la boca", "La paloma"],
+            ans: 1,
+            exp: "Forma parte del disco «...Para piel de manzana» (1975)."
+          },
+          {
+            q: "El diminutivo «Caminito» cumple una función principalmente:",
+            options: ["Despectiva", "Afectiva y evocadora de la rutina cotidiana", "Técnica", "Geométrica"],
+            ans: 1,
+            exp: "En español, el diminutivo suele teñir la escena de ternura y familiaridad."
+          }
+        ]
+      },
+      {
+        id: 14, axis: 4,
+        title: "«Fiesta» (1970): Celebración Comunitaria y Contraste Social",
+        keywords: "fiesta 1970 san juan celebracion pueblo critica",
+        lead: "La noche de San Juan como paréntesis festivo donde ricos y pobres comparten el fuego, antes de que la mañana restablezca las jerarquías.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "14.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Fiesta</em></strong> (1970) describe la celebración popular de la <strong>noche de San Juan</strong>, un breve paréntesis en el que se suspenden las barreras de clase y todos —ricos y pobres— comparten la calle, la música y el fuego.</p>
+              <p>La locución <strong><em>codo a codo</em></strong> evoca la unión, el compañerismo y la igualdad horizontal entre las personas (guiño a los versos de Mario Benedetti). Sin embargo, el cierre de la canción devuelve a los protagonistas a la realidad: la salida del sol y la expresión en pretérito indefinido <strong><em>«Se acabó»</em></strong> anuncian el fin de la tregua festiva y el regreso a la desigualdad cotidiana.</p>
+            `
+          },
+          {
+            title: "14.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Y en la calle codo a codo<br>
+                  somos mucho más que dos...<br>
+                  Se acabó, que el sol nos dice que llegó el final.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Fiesta</em> (1970) — Homenaje implícito a la fraternidad popular</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Y en la calle codo a codo somos mucho más que dos. Se acabó, que el sol nos dice que llegó el final.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512891/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Fiesta» en letras.mus.br">🎵 Ver letra: Fiesta ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "14.3 Análisis del Giro Final",
+            html: `
+              <ul>
+                <li><strong>Locución «codo a codo»:</strong> Imagen física de igualdad y solidaridad horizontal.</li>
+                <li><strong>El amanecer como regreso al orden:</strong> «Se acabó» marca el fin del carnaval temporal.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué idea sintetiza la locución «codo a codo»?",
+            options: ["Competencia individual", "Solidaridad y trabajo o celebración en común", "Distancia física", "Indiferencia"],
+            ans: 1,
+            exp: "Expresa unión, compañerismo e igualdad entre las personas."
+          },
+          {
+            q: "¿Qué papel desempeña «el sol» al final de «Fiesta»?",
+            options: ["Prolonga eternamente la fiesta", "Anuncia el final de la celebración y el retorno a la rutina", "Impide el baile", "Representa el invierno"],
+            ans: 1,
+            exp: "El amanecer disuelve la suspensión festiva de la noche de San Juan."
+          },
+          {
+            q: "La expresión «Se acabó» utiliza un verbo pronominal en:",
+            options: ["Futuro simple", "Pretérito indefinido", "Presente de subjuntivo", "Condicional"],
+            ans: 1,
+            exp: "«Acabó» señala el cierre definitivo de la experiencia nocturna."
+          },
+          {
+            q: "En el plano social, la canción contrapone:",
+            options: ["Dos países distintos", "La igualdad efímera de la fiesta frente a la desigualdad cotidiana", "El campo y la aviación", "La ciencia y el deporte"],
+            ans: 1,
+            exp: "Durante la fiesta se suspenden momentáneamente las barreras de clase."
+          }
+        ]
+      },
+      {
+        id: 15, axis: 4,
+        title: "«Manuel» (1968): Memoria de la Posguerra y Oficio",
+        keywords: "manuel 1968 posguerra memoria trabajo juventud barrio",
+        lead: "Un retrato entrañable y melancólico de un hombre común marcado por el trabajo duro y el paso del tiempo en la posguerra española.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "15.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Manuel</em></strong> es una de las primeras crónicas humanas de Serrat en español. A través de una voz cercana y respetuosa, el cantautor retrata la vida cotidiana de un hombre trabajador cuya biografía resume las renuncias, los silencios y la dignidad de toda una generación marcada por la posguerra.</p>
+              <p>En la lengua, la canción destaca el uso del <strong>pretérito imperfecto</strong> para evocar hábitos y recuerdos persistentes del pasado, junto con un léxico sobrio y directo que evita el melodrama. Como en otras crónicas sociales serratianas, la grandeza del personaje reside en su sencillez.</p>
+            `
+          },
+          {
+            title: "15.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Manuel, te acuerdas de aquellos tiempos<br>
+                  en que el futuro cabía en un bolsillo y el trabajo empezaba antes del alba...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Manuel</em> — Joan Manuel Serrat (Referencia temática y estilística)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Manuel, te acuerdas de aquellos tiempos en que el futuro cabía en un bolsillo y el trabajo empezaba antes del alba.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511191/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Manuel» en letras.mus.br">🎵 Ver letra: Manuel ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "15.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Apóstrofe íntimo:</strong> Dirigirse directamente a <em>Manuel</em> crea cercanía y complicidad con el oyente.</li>
+                <li><strong>Pretérito imperfecto descriptivo:</strong> <em>cabía, empezaba</em> pintan el escenario habitual del pasado.</li>
+                <li><strong>Falso amigo «te acuerdas de»:</strong> Del verbo pronominal <em>acordarse de</em> (= lembrar-se de en portugués).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa el verbo pronominal «acordarse de» en «te acuerdas de aquellos tiempos»?",
+            options: ["Despertarse", "Recordar / lembrar-se de", "Olvidar", "Dormir"],
+            ans: 1,
+            exp: "«Acordarse de» equivale a 'lembrar-se de' en portugués; 'acordar' (despertar) en español es 'despertarse'."
+          },
+          {
+            q: "¿Qué tiempo verbal se usa en «cabía» y «empezaba» para describir la rutina del pasado?",
+            options: ["Pretérito imperfecto de indicativo", "Pretérito indefinido", "Futuro simple", "Presente de subjuntivo"],
+            ans: 0,
+            exp: "El pretérito imperfecto es el tiempo propio de la descripción y los hábitos pasados."
+          },
+          {
+            q: "¿Qué tipo de personaje protagoniza la canción «Manuel»?",
+            options: ["Un monarca medieval", "Un hombre común y trabajador que representa a una generación", "Un astronauta", "Un personaje mitológico"],
+            ans: 1,
+            exp: "Serrat da dignidad poética a las vidas sencillas marcadas por el esfuerzo cotidiano."
+          },
+          {
+            q: "¿Qué efecto produce el apóstrofe («Manuel, te acuerdas...»)?",
+            options: ["Alejamiento frío", "Complicidad afectiva y cercanía con el interlocutor", "Confusión sintáctica", "Sátira agresiva"],
+            ans: 1,
+            exp: "Hablarle directamente al personaje convierte la crónica en una conversación íntima."
+          }
+        ]
+      },
+      {
+        id: 16, axis: 4,
+        title: "«Romance de Curro 'El Palmo'» (1974): Crónica Popular y Oficio",
+        keywords: "romance curro el palmo 1974 cronica barrio amor humildad",
+        lead: "Una joya narrativa en forma de romance moderno: la historia del pequeño florista Curro y su amor imposible por Mercedes.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "16.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Romance de Curro «El Palmo»</em></strong> es una de las cimas narrativas de Joan Manuel Serrat. Siguiendo la tradición del <strong>romance popular español</strong> (con ritmo ágil y relato de personajes de barrio), cuenta la historia de Curro —apodado «El Palmo» por su baja estatura—, un humilde vendedor ambulante de flores que se enamora de Mercedes.</p>
+              <p>Con humor respetuoso, ironía y profunda emoción, Serrat contrapone la pequeñez física del protagonista con la grandeza de su corazón y su dignidad frente al desengaño. En el plano léxico, destacan los <strong>apodos populares</strong>, el vocabulario del comercio callejero y la musicalidad de los diminutivos.</p>
+            `
+          },
+          {
+            title: "16.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Le llamaban Curro "El Palmo", era chiquito y valiente,<br>
+                  y con un ramo de flores soñaba vencer la suerte...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Romance de Curro "El Palmo"</em> — Joan Manuel Serrat (Referencia temática)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Le llamaban Curro El Palmo, era chiquito y valiente, y con un ramo de flores soñaba vencer la suerte.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511216/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Romance de Curro 'El Palmo'» en letras.mus.br">🎵 Ver letra: Romance de Curro "El Palmo" ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "16.3 Análisis Literario y Léxico",
+            html: `
+              <ul>
+                <li><strong>El romance moderno:</strong> Recupera la tradición juglaresca para contar historias urbanas del siglo XX.</li>
+                <li><strong>Apodo («El Palmo»):</strong> En español, el sobrenombre afectivo o humorístico se llama <em>apodo</em> (mientras que <em>apellido</em> significa 'sobrenome' en PT).</li>
+                <li><strong>Diminutivo expresivo («chiquito»):</strong> Combina descripción física con ternura narrativa.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué género literario tradicional español retoma Serrat en «Romance de Curro 'El Palmo'»?",
+            options: ["La tragedia griega", "El romance narrativo popular", "El ensayo científico", "El soneto hermético"],
+            ans: 1,
+            exp: "El romance cuenta una historia completa con ritmo vivo y personajes del pueblo."
+          },
+          {
+            q: "¿Qué significa en español la palabra «apodo» (como 'El Palmo')?",
+            options: ["Sobrenome", "Apelido / sobrenombre", "Firma oficial", "Profesión"],
+            ans: 1,
+            exp: "Falso amigo esencial PT×ES: «apodo» = apelido; «apellido» = sobrenome."
+          },
+          {
+            q: "¿Qué cualidad humana contrasta con la baja estatura de Curro en la canción?",
+            options: ["La indiferencia", "Su valentía, nobleza y capacidad de soñar", "Su riqueza material", "Su crueldad"],
+            ans: 1,
+            exp: "La narración dignifica al personaje popular por su grandeza interior."
+          },
+          {
+            q: "¿Qué matiz aporta el diminutivo «chiquito» en este contexto?",
+            options: ["Insulto grave", "Cercanía afectiva y ternura", "Distancia jurídica", "Neutralidad técnica"],
+            ans: 1,
+            exp: "En español los diminutivos suelen añadir carga afectiva."
+          }
+        ]
+      },
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 17, axis: 5,
+        title: "«Esos locos bajitos» (1981): Pedagogía, Infancia y Libertad",
+        keywords: "esos locos bajitos 1981 en transito infancia educacion hijos",
+        lead: "Una reflexión lúcida y tierna sobre cómo los adultos proyectan sus frustraciones sobre los niños, y la defensa radical de su derecho a ser distintos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "17.1 Resumen completo para leer en clase",
+            html: `
+              <p>Perteneciente al álbum <strong><em>En tránsito</em></strong> (<strong>1981</strong>), <strong><em>Esos locos bajitos</em></strong> es una reflexión tierna y autocrítica sobre la educación y la paternidad. La canción advierte a los adultos contra la tentación de proyectar sus propias frustraciones sobre los hijos e intentar uniformarlos o moldearlos a su imagen y semejanza.</p>
+              <p>Desde el punto de vista lingüístico, la letra ofrece expresiones muy útiles para estudiantes de español: la locución adverbial <strong><em>a menudo</em></strong> (frecuentemente / muchas veces) y el giro idiomático <strong><em>echar mano a</em></strong> (tomar, agarrar o tocar lo que encuentran alrededor).</p>
+            `
+          },
+          {
+            title: "17.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A menudo los hijos se nos parecen,<br>
+                  así nos dan la primera satisfacción;<br>
+                  esos que se menean con nuestros gestos,<br>
+                  echando mano a cuanto hay a su alrededor.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Esos locos bajitos</em> (álbum <em>En tránsito</em>, 1981)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('A menudo los hijos se nos parecen, así nos dan la primera satisfacción; esos que se menean con nuestros gestos, echando mano a cuanto hay a su alrededor.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512882/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Esos locos bajitos» en letras.mus.br">🎵 Ver letra: Esos locos bajitos ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "17.3 Análisis Contrastivo y Pedagógico",
+            html: `
+              <ul>
+                <li><strong>Locución adverbial «A menudo»:</strong> Equivale a <em>con frecuencia</em> (PT: <em>frequentemente / muitas vezes</em>).</li>
+                <li><strong>«Echar mano a»:</strong> Significa <em>agarrar, tocar o servirse de algo</em>.</li>
+                <li><strong>Ética antiautoritaria:</strong> Defiende la singularidad y autonomía de la infancia.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa la locución «a menudo» en español?",
+            options: ["Raras veces", "Con frecuencia / muchas veces", "En silencio", "A toda prisa"],
+            ans: 1,
+            exp: "«A menudo» significa frecuentemente."
+          },
+          {
+            q: "La expresión «echando mano a cuanto hay» significa:",
+            options: ["Despreciando las cosas", "Tomando o tocando todo lo que encuentran", "Lanzando piedras", "Escribiendo rápido"],
+            ans: 1,
+            exp: "«Echar mano (a algo)» equivale a agarrarlo o utilizarlo."
+          },
+          {
+            q: "¿Qué advierte Serrat sobre la educación de «esos locos bajitos»?",
+            options: ["Que deben obedecer sin pensar", "Que los adultos no deben imponer sus frustraciones ni uniformarlos", "Que deben trabajar desde pequeños", "Que no necesitan jugar"],
+            ans: 1,
+            exp: "El tema defiende la autonomía y la singularidad infantil frente al narcisismo adulto."
+          },
+          {
+            q: "¿A qué álbum pertenece «Esos locos bajitos»?",
+            options: ["En tránsito (1981)", "Mediterráneo (1971)", "Utopía (1992)", "Canciones (2000)"],
+            ans: 0,
+            exp: "Es una de las piezas centrales del álbum «En tránsito» (1981)."
+          }
+        ]
+      },
+      {
+        id: 18, axis: 5,
+        title: "«Hoy puede ser un gran día» (1981): Vitalismo Activo",
+        keywords: "hoy puede ser un gran dia 1981 optimismo carpe diem",
+        lead: "Un carpe diem moderno sin ingenuidad: la invitación a la acción cotidiana frente a la apatía y la rutina.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "18.1 Resumen completo para leer en clase",
+            html: `
+              <p>También del álbum <strong><em>En tránsito</em></strong> (1981), <strong><em>Hoy puede ser un gran día</em></strong> actualiza el tópico literario clásico del <strong><em>carpe diem</em></strong> («aprovecha el día») sin caer en un optimismo ingenuo. Por eso Serrat matiza que aprovechar la jornada o dejar que <strong><em>pase de largo</em></strong> depende solo <em>«en parte de ti»</em>, reconociendo los límites reales de las circunstancias externas.</p>
+              <p>En la gramática y la acentuación, destaca la forma verbal <strong><em>plantéatelo</em></strong>: el imperativo afirmativo <em>plantea</em> unido a dos pronombres enclíticos (<em>te</em> + <em>lo</em>) se convierte en una palabra <strong>sobresdrújula</strong>, por lo que lleva tilde gráfica obligatoria.</p>
+            `
+          },
+          {
+            title: "18.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Hoy puede ser un gran día, plantéatelo así,<br>
+                  aprovecharlo o que pase de largo depende en parte de ti.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Hoy puede ser un gran día</em> (álbum <em>En tránsito</em>, 1981)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Hoy puede ser un gran día, plantéatelo así, aprovecharlo o que pase de largo depende en parte de ti.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/511982/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Hoy puede ser un gran día» en letras.mus.br">🎵 Ver letra: Hoy puede ser un gran día ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "18.3 Análisis Pragmático y Verbal",
+            html: `
+              <ul>
+                <li><strong>Imperativo con doble enclítico («plantéatelo»):</strong> Palabra sobresdrújula con tilde obligatoria.</li>
+                <li><strong>Realismo moderado («en parte de ti»):</strong> Evita el voluntarismo ingenuo.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué lleva tilde la palabra «plantéatelo»?",
+            options: ["Por ser aguda", "Por ser sobresdrújula (verbo en imperativo + dos pronombres enclíticos)", "Por ser hiato", "Por tilde diacrítica"],
+            ans: 1,
+            exp: "Todas las palabras sobresdrújulas llevan acento gráfico obligatorio."
+          },
+          {
+            q: "¿Qué matiz introduce «en parte de ti»?",
+            options: ["Omnipotencia absoluta", "Un realismo equilibrado que reconoce límites externos", "Negación de la libertad", "Ironía cruel"],
+            ans: 1,
+            exp: "Serrat no cae en el optimismo ingenuo: el sujeto incide «en parte», junto con sus circunstancias."
+          },
+          {
+            q: "La expresión «pasar de largo» significa:",
+            options: ["Detenerse mucho tiempo", "Seguir sin detenerse ni ser aprovechado", "Retroceder", "Celebrar"],
+            ans: 1,
+            exp: "«Pasar de largo» alude a dejar ir una oportunidad sin detenerse en ella."
+          },
+          {
+            q: "El tópico literario clásico al que se conecta esta canción es el:",
+            options: ["Ubi sunt", "Carpe diem", "Beatus ille", "Locus amoenus"],
+            ans: 1,
+            exp: "Invita a aprovechar el día presente («aprovecha el día»)."
+          }
+        ]
+      },
+      {
+        id: 19, axis: 5,
+        title: "«Cada loco con su tema» (1983): Tolerancia y Diversidad",
+        keywords: "cada loco con su tema 1983 refran diversidad humor libertad",
+        lead: "Un canto festivo y tolerante inspirado en el refranero popular: la defensa de que cada ser humano viva según su propia sensibilidad y locura.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "19.1 Resumen completo para leer en clase",
+            html: `
+              <p>Publicada en <strong>1983</strong>, <strong><em>Cada loco con su tema</em></strong> parte de un conocido refrán del mundo hispánico para celebrar la <strong>diversidad humana y la tolerancia</strong>. Con humor y ritmo ágil, Serrat recuerda que cada persona tiene sus manías, sus sueños y sus pequeñas contradicciones, y que la convivencia nace de respetar esa diferencia.</p>
+              <p>En la lengua, la canción es ideal para trabajar el vocabulario del carácter cotidiano, el indefinido <strong><em>cada</em></strong> (invariable en género y número) y las equivalencias entre refranes españoles y portugueses (como <em>«Cada louco com a sua mania»</em>).</p>
+            `
+          },
+          {
+            title: "19.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Prefiero la gente que vive a su aire y sin hacer daño,<br>
+                  porque al fin y al cabo, cada loco con su tema.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Cada loco con su tema</em> (1983) — Referencia temática</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Prefiero la gente que vive a su aire y sin hacer daño, porque al fin y al cabo, cada loco con su tema.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512081/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Cada loco con su tema» en letras.mus.br">🎵 Ver letra: Cada loco con su tema ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "19.3 Análisis Léxico y Refranero",
+            html: `
+              <ul>
+                <li><strong>Refrán «Cada loco con su tema»:</strong> Equivale en portugués a <em>Cada louco com a sua mania</em>.</li>
+                <li><strong>Locución «a su aire»:</strong> Significa <em>con independencia, a su propia manera</em>.</li>
+                <li><strong>Locución «al fin y al cabo»:</strong> Conector discursivo conclusivo (= <em>afinal de contas</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué refrán brasileño equivale a «Cada loco con su tema»?",
+            options: ["Água mole em pedra dura", "Cada louco com a sua mania", "Mais vale um pássaro na mão", "Quem tem boca vai a Roma"],
+            ans: 1,
+            exp: "Ambos refranes expresan con humor la aceptación de las manías e intereses de cada persona."
+          },
+          {
+            q: "¿Qué significa la expresión «vivir a su aire»?",
+            options: ["Vivir en el campo", "Vivir a su propia manera, con libertad e independencia", "Viajar en avión", "Estar siempre apurado"],
+            ans: 1,
+            exp: "«Ir / vivir a su aire» indica autonomía personal."
+          },
+          {
+            q: "¿Cuál es el equivalente en portugués del conector «al fin y al cabo»?",
+            options: ["Afinal de contas", "Por acaso", "Antes de tudo", "De repente"],
+            ans: 0,
+            exp: "Introduce una conclusión o síntesis después de reflexionar."
+          },
+          {
+            q: "¿Qué característica gramatical tiene el determinante «cada»?",
+            options: ["Varía en género (cada/cado)", "Es invariable en género y acompaña a sustantivos en singular", "Solo se usa con verbos en futuro", "Exige siempre plural"],
+            ans: 1,
+            exp: "«Cada» es invariable y se construye con sustantivo singular: cada loco, cada tema, cada persona."
+          }
+        ]
+      },
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 20, axis: 6,
+        title: "«Algo personal» (1984): Sátira del Poder y la Hipocresía",
+        keywords: "algo personal 1984 poder politica ironia satira",
+        lead: "Una de las letras más mordaces de Serrat: el retrato de los poderosos que confunden el bien común con sus propios intereses.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "20.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>Algo personal</em></strong> despliega una de las sátiras más afiladas de la obra serratiana. Sin recurrir al insulto directo, el cantautor retrata con <strong>ironía</strong> a los poderosos que se alejan de la gente común: mientras en «su pueblo» no los conocieron nunca, en los «despachos altos» todos saben cómo se llaman.</p>
+              <p>El propio título resulta irónico porque, aunque aparenta hablar de un asunto privado, en realidad describe un patrón político y social colectivo. En el verso <em>«no le conocieron nunca»</em> aparece un caso típico de <strong>leísmo</strong> de persona masculina singular, muy habitual en España y admitido por la Real Academia Española.</p>
+            `
+          },
+          {
+            title: "20.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Probablemente en su pueblo no le conocieron nunca,<br>
+                  pero en los despachos altos todos saben cómo se llama...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Algo personal</em> (álbum <em>El sur también existe</em>, 1985 / 1984 en gira)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Probablemente en su pueblo no le conocieron nunca, pero en los despachos altos todos saben cómo se llama.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/510913/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Algo personal» en letras.mus.br">🎵 Ver letra: Algo personal ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "20.3 Análisis de la Ironía",
+            html: `
+              <ul>
+                <li><strong>Desarraigo del poder:</strong> Contraste entre el «pueblo» y los «despachos altos».</li>
+                <li><strong>Ironía serratiana:</strong> Retrato moral preciso sin insultos directos.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tono predomina en «Algo personal»?",
+            options: ["Égloga pastoril", "Sátira irónica y crítica social", "Lírica mística", "Canto infantil"],
+            ans: 1,
+            exp: "La canción emplea una ironía afilada para denunciar la hipocresía de ciertos personajes públicos."
+          },
+          {
+            q: "La oposición entre «su pueblo» y «los despachos altos» sugiere:",
+            options: ["Un viaje turístico", "El distanciamiento entre el poderoso y la comunidad real", "Una carrera deportiva", "Un cambio de clima"],
+            ans: 1,
+            exp: "Refleja la desconexión entre las élites y la ciudadanía común."
+          },
+          {
+            q: "En «no le conocieron nunca», el uso de «le» para objeto directo masculino singular de persona se llama:",
+            options: ["Laísmo", "Leísmo (admitido por la RAE para persona masculina singular)", "Loísmo", "Voseo"],
+            ans: 1,
+            exp: "El leísmo de persona masculina singular es muy común en España y aceptado por la RAE."
+          },
+          {
+            q: "El título «Algo personal» resulta irónico porque:",
+            options: ["Solo habla de una mascota", "En realidad describe un patrón político y social colectivo", "Narra una receta de cocina", "Está escrito en segunda persona"],
+            ans: 1,
+            exp: "Lo aparentemente privado es en realidad un síntoma estructural del poder."
+          }
+        ]
+      },
+      {
+        id: 21, axis: 6,
+        title: "«Disculpe el señor» (1992): Utopía, Desigualdad y Ética Global",
+        keywords: "disculpe el senor 1992 utopia desigualdad pobreza ironia",
+        lead: "Cierre del manual con una obra maestra de la cortesía irónica: un criado que interrumpe al señor para avisarle que en la puerta esperan «los pobres».",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "21.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>Utopía</em></strong> (<strong>1992</strong>), <strong><em>Disculpe el señor</em></strong> es una obra maestra de la <strong>cortesía irónica</strong>. Un mayordomo se dirige con respeto exagerado a su amo para avisarle de que en el <strong>recibidor</strong> —el umbral que separa el lujo de la casa acomodada de la pobreza exterior— hay «un par de pobres» que preguntan insistentemente por él.</p>
+              <p>Lejos de ser agresiva en la forma, la canción utiliza un tono extremadamente educado para incomodar al poder y denunciar la indiferencia social. En la gramática, ofrece un ejemplo claro del verbo existencial impersonal <strong><em>haber</em></strong> (<em>«hay un par de pobres»</em>), que en español se mantiene siempre invariable en tercera persona del singular.</p>
+            `
+          },
+          {
+            title: "21.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Disculpe el señor si le interrumpo,<br>
+                  pero en el recibidor hay un par de pobres que preguntan insistentemente por usted.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>Disculpe el señor</em> (álbum <em>Utopía</em>, 1992)</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('Disculpe el señor si le interrumpo, pero en el recibidor hay un par de pobres que preguntan insistentemente por usted.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/512828/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «Disculpe el señor» en letras.mus.br">🎵 Ver letra: Disculpe el señor ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "21.3 Análisis Pragmático de la Cortesía Subversiva",
+            html: `
+              <ul>
+                <li><strong>Registro hiperbólicamente cortés:</strong> Agudiza la incomodidad de la denuncia.</li>
+                <li><strong>Contraste léxico:</strong> El «recibidor» frente a «los pobres».</li>
+                <li><strong>Legado humanista:</strong> Conciencia social con elegancia y humor.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué estrategia pragmática emplea Serrat en «Disculpe el señor si le interrumpo»?",
+            options: ["Agresión verbal directa", "Cortesía formal utilizada con ironía para incomodar al poder", "Jerga juvenil", "Neutralidad científica"],
+            ans: 1,
+            exp: "El tono excesivamente respetuoso del mayordomo agudiza la denuncia de la indiferencia social."
+          },
+          {
+            q: "En «hay un par de pobres», el verbo «hay» es:",
+            options: ["Personal plural", "Impersonal (siempre invariable en 3ª persona singular)", "Pasivo reflejo", "Subjuntivo"],
+            ans: 1,
+            exp: "El verbo existencial «haber» siempre se usa en singular («hay»), nunca en plural."
+          },
+          {
+            q: "¿A qué álbum pertenece «Disculpe el señor»?",
+            options: ["Utopía (1992)", "Mediterráneo (1971)", "Miguel Hernández (1972)", "La paloma (1969)"],
+            ans: 0,
+            exp: "Es una de las canciones más celebradas del álbum «Utopía» (1992)."
+          },
+          {
+            q: "¿Qué representa «el recibidor» en la escena de la canción?",
+            options: ["El umbral que separa el privilegio de la pobreza exterior", "Un aeropuerto", "Una biblioteca pública", "Una escuela"],
+            ans: 0,
+            exp: "Simboliza la frontera física y social entre la casa acomodada y la exclusión."
+          }
+        ]
+      },
+      {
+        id: 22, axis: 6,
+        title: "«A usted» (1975): Cortesía Irónica y Crítica al Poder",
+        keywords: "a usted 1975 para piel de manzana cortesia ironia poder",
+        lead: "Un alegato lúcido en segunda persona formal ('usted') que desenmascara a quienes se creen dueños del destino ajeno.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "22.1 Resumen completo para leer en clase",
+            html: `
+              <p>Incluida en el álbum <strong><em>...Para piel de manzana</em></strong> (<strong>1975</strong>), <strong><em>A usted</em></strong> utiliza el pronombre de tratamiento formal <strong><em>usted</em></strong> no para mostrar sumisión, sino para marcar una distancia ética firme frente a los poderosos, los moralistas y quienes deciden por los demás.</p>
+              <p>Desde la pragmática y la gramática, la canción es una herramienta excelente para practicar la <strong>concordancia de <em>usted</em> con la tercera persona del singular</strong> (<em>a usted le digo, usted sabe, usted cree</em>), y para contrastar el tono educado de la forma con la dureza crítica del contenido.</p>
+            `
+          },
+          {
+            title: "22.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «A usted que se cree dueño de la verdad y del camino,<br>
+                  le hablo de frente y sin permiso para defender lo que es mío...»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Fuente: <em>A usted</em> (álbum <em>...Para piel de manzana</em>, 1975) — Referencia temática</span>
+                  <span style="display:inline-flex; align-items:center; flex-wrap:wrap; gap:0.25rem;">${audioBtn('A usted que se cree dueño de la verdad y del camino, le hablo de frente y sin permiso para defender lo que es mío.')} <a href="https://www.letras.mus.br/joan-manuel-serrat/510903/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Abrir la letra de «A usted» en letras.mus.br">🎵 Ver letra: A usted ↗</a></span>
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "22.3 Análisis Pragmático y Sintáctico",
+            html: `
+              <ul>
+                <li><strong>Duplicación obligatoria del OI:</strong> <em>«A usted ... <strong>le</strong> hablo»</em> exige el pronombre átono <em>le</em>.</li>
+                <li><strong>Distancia pragmática:</strong> El tratamiento de <em>usted</em> traza una frontera moral clara entre el hablante y el destinatario.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Con qué persona verbal concuerda gramaticalmente el pronombre «usted» en español?",
+            options: ["Con la 2ª persona singular (tú)", "Con la 3ª persona singular (él/ella)", "Con la 1ª persona singular (yo)", "Con la 2ª persona plural (vosotros)"],
+            ans: 1,
+            exp: "Aunque refiere al interlocutor (2ª persona semántica), «usted» siempre conjuga los verbos en 3ª persona singular."
+          },
+          {
+            q: "¿Por qué aparece «le» en «A usted ... le hablo de frente»?",
+            options: ["Por error", "Por la duplicación obligatoria del objeto indirecto tónico ('a usted')", "Por ser leísmo de cosa", "Por ser plural"],
+            ans: 1,
+            exp: "Cuando el objeto indirecto aparece explicitado al inicio («a usted»), debe duplicarse con «le»."
+          },
+          {
+            q: "¿Qué función pragmática cumple el uso de «usted» en esta canción?",
+            options: ["Adulación servil", "Establecer distancia crítica y firmeza frente al poder o la imposición", "Hablar con un niño pequeño", "Pedir un favor doméstico"],
+            ans: 1,
+            exp: "El «usted» funciona aquí como barrera ética y tono de enfrentamiento sereno."
+          },
+          {
+            q: "¿Qué álbum de 1975 incluye «A usted»?",
+            options: ["...Para piel de manzana (1975)", "Mediterráneo (1971)", "Utopía (1992)", "Dedicado a Antonio Machado (1969)"],
+            ans: 0,
+            exp: "Forma parte del repertorio de «...Para piel de manzana» (1975)."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 0, // 0 = Biografía introductora
+      bioViewMode: true,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item bio-btn ${State.bioViewMode ? 'active' : ''}" onclick="openBiographyView()">
+          <span class="nav-num">📖</span>
+          <span><strong>Biografía e Introducción</strong></span>
+        </button>
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.bioViewMode && !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function openBiographyView() {
+      State.bioViewMode = true;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = 0;
+      StudyTracker.recordVisit(0);
+      renderSidebar();
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      breadcrumbEl.textContent = `Introducción • Biografía y Obra de Joan Manuel Serrat`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:var(--secondary-border);">Introducción al Manual • Lectura Conjunta</span>
+            <h2 class="module-title">Joan Manuel Serrat (Barcelona, 1943): Vida y Obra</h2>
+            <p class="module-lead">Una introducción panorámica pensada para leer en conjunto con los alumnos antes de recorrer las 22 unidades y sus quizzes de comprensión.</p>
+          </header>
+
+          <section class="section-card reading-card">
+            <h3>Quién es Joan Manuel Serrat</h3>
+            <p><strong>Joan Manuel Serrat i Teresa</strong> nació en el barrio de <strong>Poble-sec, Barcelona</strong>, el 27 de diciembre de 1943. Hijo de un padre catalán y una madre aragonesa, creció entre el catalán y el español, una doble raíz lingüística que marcó toda su carrera. Antes de dedicarse por completo a la música, estudió Ingeniería Técnica Agrícola y aprendió a tocar la guitarra de forma autodidacta.</p>
+            <p>A mediados de los años sesenta comenzó a destacar dentro de la <em>Nova Cançó</em> catalana y, poco después, inició también su discografía en español. Su obra unió la canción popular mediterránea con la gran poesía ibérica y latinoamericana, musicalizando a autores como <strong>Antonio Machado</strong>, <strong>Miguel Hernández</strong>, <strong>Mario Benedetti</strong> y <strong>León Felipe</strong>.</p>
+            <p>Su compromiso cívico contra la dictadura franquista y su cercanía afectiva con América Latina —especialmente durante su exilio en México— lo convirtieron en una de las voces más respetadas y queridas del mundo hispánico. Se despidió de los escenarios en diciembre de 2022 tras casi seis décadas de trayectoria.</p>
+            <div style="margin-top:0.5rem; display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+              ${audioBtn('Joan Manuel Serrat nació en Barcelona en 1943. Creció entre el catalán y el español, musicalizó a poetas como Antonio Machado y Miguel Hernández, y se convirtió en una figura esencial de la canción de autor hispánica con clásicos como Mediterráneo, Aquellas pequeñas cosas y Esos locos bajitos.')}
+              <a href="https://jmserrat.com/" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Visitar el sitio oficial de Joan Manuel Serrat">🌐 Sitio oficial: jmserrat.com ↗</a>
+              <a href="https://es.wikipedia.org/wiki/Joan_Manuel_Serrat" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Biografía de Joan Manuel Serrat en Wikipedia">📖 Wikipedia: Serrat ↗</a>
+              <a href="https://es.wikipedia.org/wiki/Antonio_Machado" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Biografía de Antonio Machado en Wikipedia">📖 Wikipedia: Antonio Machado ↗</a>
+              <a href="https://es.wikipedia.org/wiki/Miguel_Hern%C3%A1ndez" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Biografía de Miguel Hernández en Wikipedia">📖 Wikipedia: Miguel Hernández ↗</a>
+              <a href="https://es.wikipedia.org/wiki/Mario_Benedetti" target="_blank" rel="noopener noreferrer" class="song-link-btn" title="Biografía de Mario Benedetti en Wikipedia">📖 Wikipedia: Mario Benedetti ↗</a>
+            </div>
+          </section>
+
+          <section class="section-card reading-card">
+            <h3>Por qué este repertorio: gramática, semántica, prosodia y trascendencia social</h3>
+            <p>Trabajar en el aula con el cruce entre <strong>Joan Manuel Serrat</strong> y los poetas <strong>Miguel Hernández</strong>, <strong>Antonio Machado</strong> y <strong>Mario Benedetti</strong> —y, sobre todo, con las canciones interpretadas por Serrat— ofrece un laboratorio lingüístico y cultural difícil de igualar. La canción de autor actúa como puente entre la literatura canónica y la lengua viva: la música fija la memoria, el ritmo ordena la sintaxis y la voz sostiene la densidad ética del poema.</p>
+            <p>En el plano <strong>gramatical</strong>, estas piezas permiten observar en contexto real mecanismos que a menudo se enseñan de forma aislada: la alternancia modal entre indicativo y subjuntivo (en cláusulas concesivas, finales o temporales), las perífrasis verbales aspectuales (<em>seguir + gerundio</em>, <em>dejar de + infinitivo</em>, <em>haber de + infinitivo</em>), la concordancia de pronombres y la economía de los marcadores discursivos. Para estudiantes brasileños, además, funcionan como antídoto contra el <em>portuñol</em> fosilizado al contrastar falsos amigos y regímenes preposicionales en situaciones comunicativas memorables.</p>
+            <p>En el plano <strong>semántico</strong>, el diálogo entre Serrat, Machado, Hernández y Benedetti despliega capas de sentido que van de lo literal a lo simbólico: el mar como archivo afectivo, el horizonte como utopía móvil, el yugo como marca de clase o el sur como afirmación histórica. La metáfora, la metonimia, la ironía y la polisemia se vuelven tangibles porque el oyente las reconstruye a partir de contrastes culturales y pragmáticos.</p>
+            <p>En el plano <strong>prosódico</strong>, la interpretación vocal de Serrat funciona como una partitura de pronunciación y entonación: el acento léxico, los grupos fónicos, las pausas respiratorias, la sinalefa, el alargamiento expresivo y el cambio de registro entre el susurro íntimo y la denuncia pública entrenan el oído y la dicción mucho más allá de una lectura mecánica.</p>
+            <p>Finalmente, el uso del español en estas canciones permite que un mensaje poético y social <strong>trascienda</strong> su coyuntura inmediata. Al encarnar el dolor, la memoria, la dignidad y la esperanza en fórmulas rítmicas compartidas —desde la España de posguerra hasta la cartografía afectiva y política de América Latina—, el idioma deja de ser un mero vehículo informativo para convertirse en memoria colectiva y conciencia crítica.</p>
+            <div style="margin-top:0.5rem;">
+              ${audioBtn('El cruce entre Joan Manuel Serrat y los poetas Miguel Hernández, Antonio Machado y Mario Benedetti permite estudiar el español en su dimensión gramatical, semántica y prosódica. La canción convierte la sintaxis, la metáfora y la entonación en memoria viva, haciendo que un mensaje poético y social trascienda su tiempo.')}
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Etapas Principales de su Obra</h3>
+            <div class="bio-timeline">
+              <div class="bio-timeline-item"><strong>1965–1969 — Inicios y Antonio Machado:</strong> Comienza en la <em>Nova Cançó</em> y en 1969 publica <em>Dedicado a Antonio Machado, poeta</em> (con <em>Cantares</em>) y el clásico <em>Penélope</em>.</div>
+              <div class="bio-timeline-item"><strong>1970–1972 — La cumbre lírica y Miguel Hernández:</strong> Lanza <em>Fiesta</em> (1970), el álbum fundamental <em>Mediterráneo</em> (1971, con <em>Pueblo blanco</em> y <em>Aquellas pequeñas cosas</em>) y su disco dedicado a <em>Miguel Hernández</em> (1972, con <em>Para la libertad</em>).</div>
+              <div class="bio-timeline-item"><strong>1975–1981 — Crónica social y madurez:</strong> Con <em>...Para piel de manzana</em> (1975, <em>Caminito de la obra</em>) y <em>En tránsito</em> (1981, <em>Esos locos bajitos</em> y <em>Hoy puede ser un gran día</em>), consolida su mirada tierna y crítica sobre la vida cotidiana.</div>
+              <div class="bio-timeline-item"><strong>1984–1992 — Sátira política y conciencia global:</strong> Publica <em>Algo personal</em> (1984) y <em>Utopía</em> (1992, con <em>Disculpe el señor</em>), uniendo la ironía con la denuncia social.</div>
+              <div class="bio-timeline-item"><strong>2022 — Despedida de los escenarios:</strong> Cierra casi sesenta años de giras por España y América con su último concierto en Barcelona.</div>
+            </div>
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" disabled>← Inicio</button>
+            <button type="button" class="btn-nav btn-complete" onclick="selectModule(1)">Comenzar Unidad 1: «Mediterráneo» →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function selectModule(id) {
+      State.bioViewMode = false;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card ${s.cardClass || ''}">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            ${mod.id === 1
+              ? `<button type="button" class="btn-nav" onclick="openBiographyView()">← Biografía e Introducción</button>`
+              : `<button type="button" class="btn-nav" onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>`}
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.bioViewMode = false;
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Obra de Joan Manuel Serrat</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.bioViewMode = false;
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 22 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="openBiographyView()">📖 Ver Biografía</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Joan Manuel Serrat</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 22 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
