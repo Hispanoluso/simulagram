@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: El Cine de Juan José Campanella (Biografía + 6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Cinematográfico, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Rioplatense */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 345px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #b91c1c, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-item.bio-btn {
+      background: rgba(3, 105, 161, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.45rem;
+    }
+    .nav-item.bio-btn.active { background: #0369a1; border-color: #7dd3fc; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card.reading-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f5ec 100%);
+      border-left: 5px solid var(--accent);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .section-card.reading-card h3::before {
+      background: var(--accent);
+    }
+
+    .section-card p { margin-bottom: 0.9rem; text-align: justify; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.45rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Timeline for Biography */
+    .bio-timeline {
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .bio-timeline-item {
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+    .bio-timeline-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+    }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">JJC</div>
+        <div class="brand-text">
+          <h1>Juan José Campanella</h1>
+          <span>Biografía • Resúmenes • 6 Ejes • Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar película, tema o escena..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ Índice</button>
+        <span class="breadcrumb" id="breadcrumb">Introducción • Biografía y Obra</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-AR" selected>Río de la Plata (es-AR)</option>
+            <option value="es-ES">España (es-ES)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_campanella_local_v2';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 0;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        if (State.currentId === 0) openBiographyView();
+        else renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-AR',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES CON RESÚMENES COMPLETOS PARA LECTURA EN CLASE
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: Memoria, Pasión y Justicia («El secreto de sus ojos»)" },
+      { id: 2, title: "Eje 2: Familia, Pertenencia y Afecto («El hijo de la novia»)" },
+      { id: 3, title: "Eje 3: Crítica Social, Crisis y Solidaridad («Luna de Avellaneda»)" },
+      { id: 4, title: "Eje 4: Nostalgia, Amistad y Fracaso («El mismo amor, la misma lluvia»)" },
+      { id: 5, title: "Eje 5: Vejez, Oficio e Identidad («El cuento de las comadrejas»)" },
+      { id: 6, title: "Eje 6: Animación, Imaginación y Lenguaje Audiovisual («Metegol»)" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "«El secreto de sus ojos» (2009): La Pasión Inmutable",
+        keywords: "secreto de sus ojos 2009 oscar pasion sandoval esposito darin francella",
+        lead: "Análisis del célebre monólogo sobre la pasión como motor irrenunciable de la conducta humana, el paso del tiempo y la búsqueda de justicia.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "1.1 Resumen completo para leer en clase",
+            html: `
+              <p>Estrenada en <strong>2009</strong> y ganadora del <strong>Óscar a la Mejor Película en Lengua Extranjera</strong> en 2010, <strong><em>El secreto de sus ojos</em></strong> sigue a Benjamín Espósito (Ricardo Darín), un funcionario judicial jubilado que decide escribir una novela sobre un crimen que lo marcó veinticinco años atrás, en 1974.</p>
+              <p>Uno de los momentos más recordados del filme ocurre en un bar, cuando su leal amigo y asistente <strong>Pablo Sandoval</strong> (Guillermo Francella) explica por qué lograron identificar al asesino a través de unas fotografías antiguas: según Sandoval, una persona puede cambiar de cara, de casa, de familia, de novia o de religión, pero <strong>no puede cambiar de pasión</strong>. En la lengua, destaca la preposición fija <em>cambiar de</em> sin artículo y el coloquialismo rioplatense <em>el tipo</em> (en portugués: <em>o cara / o sujeito</em>).</p>
+            `
+          },
+          {
+            title: "1.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El tipo puede cambiar de todo: de cara, de casa, de familia, de novia, de religión, de Dios... pero hay una cosa que no puede cambiar, Benjamín: no puede cambiar de pasión.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El secreto de sus ojos</em> (2009) — Pablo Sandoval (Guillermo Francella) a Benjamín Espósito (Ricardo Darín)</span>
+                  ${audioBtn('El tipo puede cambiar de todo: de cara, de casa, de familia, de novia, de religión, de Dios. Pero hay una cosa que no puede cambiar, Benjamín: no puede cambiar de pasión.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.3 Análisis Cinematográfico, Temático y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>Elipsis y enumeración climática:</strong> «cambiar de cara, de casa, de familia...» construye un ritmo ascendente que prepara el golpe final («no puede cambiar de pasión»).</li>
+                <li><strong>Preposición de régimen «cambiar de»:</strong> Se emplea invariablemente <em>cambiar de + sustantivo</em> sin artículo.</li>
+                <li><strong>Léxico rioplatense:</strong> <em>«El tipo»</em> equivale en portugués brasileño coloquial a <em>o cara</em> o <em>o sujeito</em>.</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Expresión en el guion</th><th>Función / Contraste con PT-BR</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>El tipo</strong></td><td>Coloquialismo rioplatense para referirse a un hombre (PT: <em>o cara / o sujeito</em>).</td></tr>
+                    <tr><td><strong>Cambiar de casa / de religión</strong></td><td>Régimen preposicional fijo sin artículo (en PT: <em>mudar de casa / de religião</em>).</td></tr>
+                    <tr><td><strong>Hay una cosa que...</strong></td><td>Verbo existencial impersonal <em>haber</em> en singular (en PT suele usarse <em>tem uma coisa que</em>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué función cumple la enumeración «de cara, de casa, de familia, de novia, de religión»?",
+            options: ["Desviar la atención del espectador", "Crear tensión rítmica para resaltar la idea central de la pasión inmutable", "Explicar un trámite legal", "Describir un barrio porteño"],
+            ans: 1,
+            exp: "La gradación ascendente enfatiza que incluso los pilares identitarios pueden mutar, salvo la pasión."
+          },
+          {
+            q: "En español, ¿cómo se expresa correctamente «mudar de ideia» o «mudar de casa»?",
+            options: ["Cambiar la idea / cambiar la casa", "Cambiar de idea / cambiar de casa", "Cambiar en idea / cambiar en casa", "Cambiar por idea / cambiar por casa"],
+            ans: 1,
+            exp: "Con el sentido de sustituir algo por otro elemento de la misma categoría, se usa «cambiar de + sustantivo» sin artículo."
+          },
+          {
+            q: "¿Qué personaje pronuncia el célebre discurso sobre la pasión en el bar?",
+            options: ["Benjamín Espósito", "Pablo Sandoval", "Irene Menéndez Hastings", "Isidoro Gómez"],
+            ans: 1,
+            exp: "Es Pablo Sandoval (interpretado por Guillermo Francella), el leal amigo y asistente de Espósito."
+          },
+          {
+            q: "¿En qué año se estrenó «El secreto de sus ojos»?",
+            options: ["2001", "2004", "2009", "2013"],
+            ans: 2,
+            exp: "Estrenada en 2009, ganó el Óscar a la Mejor Película en Lengua Extranjera."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "«El secreto de sus ojos» (2009): El Plano Secuencia y la Mirada",
+        keywords: "secreto de sus ojos plano secuencia estadio huracan tiempo memoria",
+        lead: "La maestría técnica de Campanella al servicio del relato emocional: el inolvidable plano secuencia en el estadio de Huracán y el dilema de la palabra «TEMO».",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "2.1 Resumen completo para leer en clase",
+            html: `
+              <p>Toda la estructura narrativa de <strong><em>El secreto de sus ojos</em></strong> alterna dos planos temporales: el presente de <strong>1999</strong>, cuando Espósito revisita el caso en su novela, y el pasado de <strong>1974</strong>, donde se desarrolló la investigación. La película reflexiona sobre el peligro de permanecer atrapado en la nostalgia (<em>«quedarse congelado en una foto»</em>) sin animarse a vivir el presente.</p>
+              <p>En el plano audiovisual, su secuencia más admirada es el <strong>plano secuencia del estadio de Huracán</strong>: una toma continua sin cortes aparentes que desciende desde la ciudad nocturna hasta el interior de la tribuna llena, conectando la inmensidad urbana con la tensión íntima de la persecución del sospechoso entre la multitud.</p>
+            `
+          },
+          {
+            title: "2.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¿Cómo se hace para vivir una vida llena de nada?... Si uno vive mirando para atrás, se queda congelado en una foto.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Concepto central en <em>El secreto de sus ojos</em> (2009) — La memoria frente al presente</span>
+                  ${audioBtn('¿Cómo se hace para vivir una vida llena de nada? Si uno vive mirando para atrás, se queda congelado en una foto.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.3 Análisis de Lenguaje Audiovisual",
+            html: `
+              <ul>
+                <li><strong>El plano secuencia como metáfora:</strong> Pasa de lo colectivo (la multitud) a lo íntimo (la persecución) sin cortes.</li>
+                <li><strong>Impersonalidad con «uno» y «se»:</strong> Generalizan el conflicto existencial del protagonista.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué logra narrativamente el famoso plano secuencia del estadio de Huracán?",
+            options: ["Mostrar publicidad deportiva", "Conectar la inmensidad urbana con la tensión íntima de la persecución sin cortes", "Presentar a todos los actores secundarios", "Finalizar la película"],
+            ans: 1,
+            exp: "El movimiento continuo sumerge al espectador en la búsqueda y captura del sospechoso entre la multitud."
+          },
+          {
+            q: "En «¿Cómo se hace para vivir...?», ¿por qué lleva tilde «cómo»?",
+            options: ["Porque es palabra grave", "Porque es un interrogativo directo", "Por ser adverbio común", "Por influencia del inglés"],
+            ans: 1,
+            exp: "Todos los pronombres y adverbios interrogativos y exclamativos llevan tilde."
+          },
+          {
+            q: "¿Qué significa la expresión «quedarse congelado en una foto»?",
+            options: ["Tener mucho frío", "Permanecer atrapado en el pasado sin avanzar", "Trabajar de fotógrafo", "Olvidar los nombres"],
+            ans: 1,
+            exp: "Metáfora de la nostalgia paralizante que impide vivir el presente."
+          },
+          {
+            q: "¿Qué recurso estructural articula toda la película?",
+            options: ["Un relato estrictamente lineal", "Alternancia entre el presente (1999) y el pasado (1974)", "Un solo escenario cerrado", "Entrevistas documentales"],
+            ans: 1,
+            exp: "La película entrelaza la memoria de 1974 con la revisión que Espósito hace en 1999 al escribir su novela."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "«El hijo de la novia» (2001): Amor Filial y Segunda Oportunidad",
+        keywords: "hijo de la novia 2001 norma aleandro hector alterio darin familia",
+        lead: "Un retrato entrañable sobre el estrés cotidiano, la fragilidad de la memoria (el Alzheimer) y el valor de los gestos tardíos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "3.1 Resumen completo para leer en clase",
+            html: `
+              <p>Estrenada en <strong>2001</strong> y nominada al Óscar, <strong><em>El hijo de la novia</em></strong> narra la vida de <strong>Rafael Belvedere</strong> (Ricardo Darín), un hombre desbordado por la gestión del restaurante familiar, el estrés laboral y la falta de tiempo, que vive desconectado de su hija, de su pareja y de sus padres.</p>
+              <p>Todo cambia cuando su padre, <strong>Nino</strong> (Héctor Alterio), decide cumplir un viejo sueño: casarse por iglesia con su esposa <strong>Norma</strong> (Norma Aleandro), quien padece <strong>Alzheimer</strong> y vive en un geriátrico. A lo largo de los preparativos, Rafael comprende el valor de los gestos tardíos y la idea resumida en la expresión rioplatense <em>«a veces alcanza con estar»</em> (es decir, a veces basta con estar presente).</p>
+            `
+          },
+          {
+            title: "3.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Nino, la vida no te da un manual de instrucciones... uno hace lo que puede con lo que tiene, y a veces alcanza con estar.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El hijo de la novia</em> (2001) — Diálogo representativo de la ética afectiva de Nino y Rafael</span>
+                  ${audioBtn('Nino, la vida no te da un manual de instrucciones. Uno hace lo que puede con lo que tiene, y a veces alcanza con estar.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.3 Análisis Temático y Contraste PT × ES",
+            html: `
+              <ul>
+                <li><strong>El verbo «alcanzar» (= bastar / ser suficiente):</strong> Equivale en portugués a <em>às vezes basta estar presente</em>.</li>
+                <li><strong>Voseo y confianza:</strong> Refleja el afecto contenido típico de la clase media porteña.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa «a veces alcanza con estar» en español rioplatense?",
+            options: ["A veces hay que correr", "A veces basta / es suficiente con estar presente", "A veces hay que llegar primero", "A veces no es necesario hablar"],
+            ans: 1,
+            exp: "«Alcanzar con + infinitivo» expresa suficiencia ('basta con...')."
+          },
+          {
+            q: "¿Qué enfermedad afecta a Norma (la madre de Rafael) en «El hijo de la novia»?",
+            options: ["Alzheimer", "Asma", "Artritis", "Gripe crónica"],
+            ans: 0,
+            exp: "Norma sufre de Alzheimer, lo que desencadena el deseo de Nino de casarse por iglesia con ella."
+          },
+          {
+            q: "¿En qué año se estrenó «El hijo de la novia»?",
+            options: ["1995", "2001", "2009", "2019"],
+            ans: 1,
+            exp: "Fue estrenada en 2001 y nominada al Óscar a Mejor Película en Lengua Extranjera."
+          },
+          {
+            q: "¿Qué conflicto interior atraviesa Rafael Belvedere al inicio del filme?",
+            options: ["Aburrimiento por no tener trabajo", "Desborde laboral, falta de tiempo y desconexión con sus afectos", "Deseo de mudarse al campo", "Rechazo a la cocina italiana"],
+            ans: 1,
+            exp: "La gestión del restaurante y el estrés lo han alejado de su familia, su hija y su pareja."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "«El hijo de la novia» (2001): El Humor como Refugio",
+        keywords: "hijo de la novia humor ironia portena restaurante",
+        lead: "Cómo Campanella equilibra el drama más doloroso con la comedia costumbrista para evitar el melodrama excesivo.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "4.1 Resumen completo para leer en clase",
+            html: `
+              <p>Una de las virtudes más celebradas del cine de Campanella es su capacidad para equilibrar el drama más doloroso con el <strong>humor costumbrista</strong>: la risa alivia la tensión y humaniza a los personajes, evitando caer en un melodrama excesivo.</p>
+              <p>En el diálogo analizado se aprecian rasgos muy característicos del <strong>voseo rioplatense</strong>: los verbos <em>¿Sabés?</em> y <em>no querés</em> (donde desaparece la diptongación <em>e→ie</em> porque la sílaba tónica se desplaza a la terminación <em>-és</em>) y el pronombre <strong><em>a vos mismo</em></strong> tras preposición (en lugar de <em>a ti</em>). También destaca el régimen verbal <em>fallarle a alguien</em> (decepcionar o fallar con alguien).</p>
+            `
+          },
+          {
+            title: "4.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¿Sabés cuál es el problema, Rafael? Que vos no querés fallarle a nadie, y por eso te estás fallando a vos mismo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El hijo de la novia</em> (2001) — Voseo y diagnóstico afectivo</span>
+                  ${audioBtn('¿Sabés cuál es el problema, Rafael? Que vos no querés fallarle a nadie, y por eso te estás fallando a vos mismo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.3 Análisis Morfológico del Voseo",
+            html: `
+              <ul>
+                <li><strong>Verbos en voseo:</strong> <em>«¿Sabés...?»</em> y <em>«no querés»</em> sin diptongación en presente de indicativo.</li>
+                <li><strong>Complemento «a vos mismo»:</strong> Tras preposición en Argentina y Uruguay se usa <em>vos</em>.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué ocurre con la diptongación (e→ie) en el voseo rioplatense «vos querés»?",
+            options: ["Se mantiene como 'vos quiéres'", "Desaparece porque la sílaba tónica pasa a la terminación (-és)", "Se convierte en 'vos quiris'", "Se elimina el verbo"],
+            ans: 1,
+            exp: "Al desplazarse el acento prosódico a la última sílaba (-és), no hay diptongación en la raíz: «querés»."
+          },
+          {
+            q: "En el Río de la Plata, tras una preposición como «a» o «para», ¿qué pronombre corresponde al «vos»?",
+            options: ["Ti", "Vos", "Tú", "Sí"],
+            ans: 1,
+            exp: "En las zonas de voseo se dice «a vos», «para vos», «con vos»."
+          },
+          {
+            q: "¿Qué papel juega el humor en el cine de Campanella?",
+            options: ["Resta seriedad a la historia", "Alivia la tensión dramática y humaniza a los personajes", "Solo sirve para las escenas finales", "Imita el cine mudo"],
+            ans: 1,
+            exp: "La alternancia entre risa y emoción es la firma estética de Campanella."
+          },
+          {
+            q: "El verbo «fallarle a alguien» equivale en portugués a:",
+            options: ["Falar com alguém", "Decepcionar / falhar com alguém", "Ligar para alguém", "Esperar alguém"],
+            ans: 1,
+            exp: "«Fallarle a alguien» rige objeto indirecto («le») y significa decepcionar o no cumplir con esa persona."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "«Luna de Avellaneda» (2004): El Club de Barrio y la Resistencia",
+        keywords: "luna de avellaneda 2004 club barrio crisis solidaridad darin",
+        lead: "Alegoría de la Argentina post-crisis de 2001: un club social y deportivo a punto de convertirse en casino lucha por defender su identidad comunitaria.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "5.1 Resumen completo para leer en clase",
+            html: `
+              <p>Ambientada en el clima de la <strong>crisis económica y social de 2001 en Argentina</strong>, <strong><em>Luna de Avellaneda</em></strong> (2004) narra la lucha de un grupo de socios encabezado por Román Maldonado (Ricardo Darín) para salvar a un histórico <strong>club de barrio</strong> endeudado.</p>
+              <p>La disyuntiva central enfrenta dos modelos de sociedad: vender el edificio para convertirlo en un <strong>casino</strong> rentable o defenderlo como espacio de encuentro y solidaridad. La frase <em>«Si lo vendemos, nos vendemos a nosotros mismos»</em> ejemplifica una <strong>oración condicional de Tipo 1</strong> (real o posible: <em>si + presente de indicativo</em>), acompañada del refuerzo reflexivo <em>a nosotros mismos</em>.</p>
+            `
+          },
+          {
+            title: "5.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Este club no es un negocio, es el lugar donde aprendimos a compartir... Si lo vendemos, nos vendemos a nosotros mismos.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>Luna de Avellaneda</em> (2004) — Román Maldonado y los socios del club</span>
+                  ${audioBtn('Este club no es un negocio, es el lugar donde aprendimos a compartir. Si lo vendemos, nos vendemos a nosotros mismos.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.3 Análisis de la Oración Condicional",
+            html: `
+              <ul>
+                <li><strong>Condicional Tipo 1 (Real/Posible):</strong> <em>«Si lo vendemos, nos vendemos...»</em></li>
+                <li><strong>Léxico comunitario:</strong> El <em>club de barrio</em> representa el tejido social solidario.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tipo de oración condicional es «Si lo vendemos, nos vendemos a nosotros mismos»?",
+            options: ["Tipo 1: Real o posible (Si + presente de indicativo)", "Tipo 2: Irreal en el presente", "Tipo 3: Irreal en el pasado", "Subordinada final"],
+            ans: 0,
+            exp: "Presenta una consecuencia directa ante una decisión actual o inmediata."
+          },
+          {
+            q: "¿En qué quiere transformar un grupo de socios el club «Luna de Avellaneda»?",
+            options: ["En un hospital", "En un casino", "En una universidad", "En un museo"],
+            ans: 1,
+            exp: "El conflicto central enfrenta la preservación del club social contra la venta para instalar un casino."
+          },
+          {
+            q: "¿A qué contexto histórico remite simbólicamente la película?",
+            options: ["La crisis económica y social de 2001 en Argentina", "La Revolución Industrial", "La Edad Media", "El siglo XVIII"],
+            ans: 0,
+            exp: "Refleja la lucha de la clase media y las instituciones barriales tras la crisis de 2001."
+          },
+          {
+            q: "¿Qué significa «a nosotros mismos»?",
+            options: ["A otros vecinos", "Refuerzo reflexivo de la primera persona plural", "A nadie", "A los turistas"],
+            ans: 1,
+            exp: "El adjetivo «mismos» intensifica el valor reflexivo del pronombre «nos»."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«Luna de Avellaneda» (2004): Nostalgia vs. Renovación",
+        keywords: "luna de avellaneda nostalgia utopias futuro pasado",
+        lead: "Un filme honesto que evita idealizar ciegamente el pasado: ¿cómo defender los valores comunitarios sin quedar anclados en el ayer?",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "6.1 Resumen completo para leer en clase",
+            html: `
+              <p>Más allá de la nostalgia, <strong><em>Luna de Avellaneda</em></strong> advierte que recordar las fiestas gloriosas de antes no basta si no existe voluntad real de <strong>renovar el presente</strong>. El filme invita a reconstruir la comunidad con valores compartidos adaptados al nuevo tiempo.</p>
+              <p>En la lengua cotidiana, destacan tres expresiones fundamentales: la perífrasis impersonal obligativa <strong><em>hay que ver</em></strong>, el verbo comodín rioplatense <strong><em>armar</em></strong> (organizar o montar una fiesta/proyecto) y el falso amigo <strong><em>todavía</em></strong> (que en español significa <em>aún / ainda</em>, nunca <em>sin embargo</em>).</p>
+            `
+          },
+          {
+            title: "6.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «No alcanza con recordar las fiestas de antes; hay que ver si todavía nos quedan ganas de armar una nueva.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>Luna de Avellaneda</em> (2004) — Reflexión sobre el futuro colectivo</span>
+                  ${audioBtn('No alcanza con recordar las fiestas de antes; hay que ver si todavía nos quedan ganas de armar una nueva.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.3 Análisis Léxico y Coloquialismos",
+            html: `
+              <ul>
+                <li><strong>«Armar» (una fiesta / un proyecto):</strong> Organizar, montar o crear.</li>
+                <li><strong>«Todavía» vs. «Aún»:</strong> Significa <em>ainda</em> en portugués.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa el adverbio «todavía» en español?",
+            options: ["Sin embargo (porém)", "Aún (ainda)", "Nunca", "A veces"],
+            ans: 1,
+            exp: "Falso amigo fundamental PT×ES: «todavía» = 'ainda'; 'porém' en español es «sin embargo» o «pero»."
+          },
+          {
+            q: "¿Qué significa el verbo coloquial rioplatense «armar» en «armar una fiesta»?",
+            options: ["Destruir", "Organizar / montar", "Cancelar", "Pintar"],
+            ans: 1,
+            exp: "«Armar» es muy usado en el Cono Sur para significar organizar o construir algo."
+          },
+          {
+            q: "¿Qué postura adopta la película frente a la nostalgia?",
+            options: ["Propone vivir solo en el pasado", "Advierte que la memoria no basta si no hay voluntad de renovar el presente", "Niega que el pasado haya existido", "Critica toda amistad"],
+            ans: 1,
+            exp: "El cierre sugiere reconstruir desde valores compartidos adaptados al nuevo tiempo."
+          },
+          {
+            q: "En «hay que ver», la perífrasis «hay que + infinitivo» expresa:",
+            options: ["Una obligación o necesidad impersonal", "Un deseo pasado", "Una pregunta retórica", "Un permiso"],
+            ans: 0,
+            exp: "«Hay que + infinitivo» indica necesidad u obligación general sin sujeto explícito."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "«El mismo amor, la misma lluvia» (1999): Dieciocho Años de Historia",
+        keywords: "mismo amor misma lluvia 1999 darin soledad villamil amistad tiempo",
+        lead: "La historia de Jorge Pellegrini y Laura a través de casi dos décadas de la Argentina reciente: la vocación literaria, el desencanto y el amor a destiempo.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "7.1 Resumen completo para leer en clase",
+            html: `
+              <p>Estrenada en <strong>1999</strong>, <strong><em>El mismo amor, la misma lluvia</em></strong> marcó la primera gran colaboración entre <strong>Ricardo Darín y Soledad Villamil</strong> bajo la dirección de Campanella. La película recorre casi dos décadas de la historia argentina reciente a través de los encuentros y desencuentros entre Jorge Pellegrini (un escritor lleno de ideales juveniles) y Laura, con la lluvia como motivo cíclico.</p>
+              <p>En la lengua, el fragmento destaca dos falsos amigos muy importantes para hablantes de portugués: <strong><em>sitio</em></strong> (lugar o espacio, no 'chácara') y <strong><em>distinto</em></strong> (diferente, no 'elegante'). Además, el verbo <em>vuelve</em> (de <em>volver</em>) ilustra la irregularidad de diptongación <strong>o → ue</strong> en presente de indicativo.</p>
+            `
+          },
+          {
+            title: "7.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Uno siempre vuelve a los viejos sitios donde amó la vida... pero a veces la lluvia nos encuentra distintos.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El mismo amor, la misma lluvia</em> (1999) — El paso del tiempo y el reencuentro</span>
+                  ${audioBtn('Uno siempre vuelve a los viejos sitios donde amó la vida, pero a veces la lluvia nos encuentra distintos.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.3 Análisis de Falsos Amigos («Sitio» y «Distinto»)",
+            html: `
+              <ul>
+                <li><strong>«Sitio»:</strong> Significa <em>lugar, espacio</em>.</li>
+                <li><strong>«Distinto»:</strong> Significa <em>diferente</em>.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué significa «sitio» en español?",
+            options: ["Chácara o quinta rural", "Lugar o espacio", "Calle estrecha", "Banco de plaza"],
+            ans: 1,
+            exp: "«Sitio» = lugar o espacio (en PT 'sítio' rural = «finca / granja»)."
+          },
+          {
+            q: "¿Qué significa el adjetivo «distinto» en español?",
+            options: ["Elegante y refinado", "Diferente", "Antiguo", "Lejano"],
+            ans: 1,
+            exp: "«Distinto» equivale a 'diferente'; 'elegante' es «distinguido»."
+          },
+          {
+            q: "¿Quiénes protagonizan «El mismo amor, la misma lluvia»?",
+            options: ["Ricardo Darín y Soledad Villamil", "Guillermo Francella y Norma Aleandro", "Héctor Alterio y Graciela Borges", "Luis Brandoni y Mercedes Morán"],
+            ans: 0,
+            exp: "Es la primera gran colaboración de Darín y Villamil bajo la dirección de Campanella."
+          },
+          {
+            q: "El verbo «vuelve» presenta la irregularidad de diptongación:",
+            options: ["E → IE", "O → UE", "E → I", "U → UE"],
+            ans: 1,
+            exp: "«Volver» diptonga la o tónica en ue: vuelvo, vuelves, vuelve..."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "«El mismo amor, la misma lluvia» (1999): Idealismo vs. Cinismo",
+        keywords: "mismo amor lluvia idealismo cinismo periodismo literatura",
+        lead: "Cómo el cambio de oficio del protagonista (de escritor de cuentos a redactor de una revista frívola) refleja la renuncia a los propios sueños.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "8.1 Resumen completo para leer en clase",
+            html: `
+              <p>A lo largo de la película, el protagonista pasa de ser un joven apasionado por escribir cuentos a trabajar como redactor en una revista frívola, reflejando el paso del idealismo al cinismo. Sin embargo, la lluvia regresa siempre como símbolo de lo que aún permanece vivo en su interior.</p>
+              <p>En la gramática, la frase <em>«No es que <strong>haya dejado</strong> de creer en los cuentos»</em> reúne dos estructuras esenciales: el <strong>pretérito perfecto de subjuntivo</strong> (<em>haya + participio</em>, activado por la negación <em>no es que</em>) y la perífrasis terminativa <strong><em>dejar de + infinitivo</em></strong> (abandonar o interrumpir una acción). Por último, <em>me olvidé de</em> equivale a <em>no recordé</em>.</p>
+            `
+          },
+          {
+            title: "8.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «No es que haya dejado de creer en los cuentos; es que me olvidé de cómo se escribían.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El mismo amor, la misma lluvia</em> (1999) — Alternancia modal y autocrítica</span>
+                  ${audioBtn('No es que haya dejado de creer en los cuentos; es que me olvidé de cómo se escribían.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.3 Análisis del Subjuntivo Compuesto",
+            html: `
+              <ul>
+                <li><strong>«No es que haya dejado...»:</strong> Pretérito perfecto de subjuntivo.</li>
+                <li><strong>«Dejar de + infinitivo»:</strong> Perífrasis terminativa (PT: <em>parar de</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué tiempo y modo verbal es «haya dejado»?",
+            options: ["Pretérito perfecto de subjuntivo", "Pretérito imperfecto de indicativo", "Condicional simple", "Futuro compuesto"],
+            ans: 0,
+            exp: "Se forma con el presente de subjuntivo de «haber» («haya») + participio («dejado»)."
+          },
+          {
+            q: "¿Qué indica la perífrasis «dejar de creer»?",
+            options: ["Comenzar a creer", "Interrumpir o abandonar la creencia", "Volver a creer", "Creer con fuerza"],
+            ans: 1,
+            exp: "«Dejar de + infinitivo» expresa el cese de un estado o hábito."
+          },
+          {
+            q: "La expresión «me olvidé de» es sinónima de:",
+            options: ["Recordé", "Olvidé (no recordé)", "Aprendí", "Prometí"],
+            ans: 1,
+            exp: "En español existen «olvidar algo» y el pronominal «olvidarse de algo»."
+          },
+          {
+            q: "¿Qué símbolo transversal da título a la película?",
+            options: ["El viento", "La lluvia", "La nieve", "El fuego"],
+            ans: 1,
+            exp: "La lluvia aparece como motivo cíclico en los momentos clave de la historia de Jorge y Laura."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "«El cuento de las comadrejas» (2019): Gloria Pasada y Cine Clásico",
+        keywords: "cuento de las comadrejas 2019 graciela borges oscar martinez cine clasico",
+        lead: "Homenaje brillante a la época dorada del cine argentino y remake de 'Los muchachos de antes no usaban arsénico': ingenio, ironía y dignidad en la vejez.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "9.1 Resumen completo para leer en clase",
+            html: `
+              <p>Estrenada en <strong>2019</strong>, <strong><em>El cuento de las comadrejas</em></strong> es una sofisticada comedia negra y remake de la clásica película argentina <em>Los muchachos de antes no usaban arsénico</em> (1976). Protagonizada por <strong>Graciela Borges</strong> (en el papel de la diva del cine Mara Ordaz), junto a Oscar Martínez, Luis Brandoni y Marcos Mundstock, cuenta la historia de cuatro artistas veteranos que viven en una vieja mansión y deben defender su hogar frente a dos jóvenes especuladores inmobiliarios.</p>
+              <p>En el plano gramatical, la oración <em>«el que <strong>venga</strong> a comprarnos la memoria»</em> emplea el <strong>presente de subjuntivo</strong> porque alude a un referente inespecífico y futuro. Además, la locución <em>llevarse una sorpresa</em> significa experimentar algo inesperado.</p>
+            `
+          },
+          {
+            title: "9.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En esta casa todavía se actúa con elegancia... y el que venga a comprarnos la memoria se va a llevar una sorpresa.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El cuento de las comadrejas</em> (2019) — La mansión de la actriz Mara Ordaz</span>
+                  ${audioBtn('En esta casa todavía se actúa con elegancia, y el que venga a comprarnos la memoria se va a llevar una sorpresa.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.3 Análisis de Estructuras",
+            html: `
+              <ul>
+                <li><strong>«El que venga» (Subjuntivo en relativa inespecífica):</strong> Referente eventual o desconocido.</li>
+                <li><strong>Comedia negra:</strong> Talento teatral para defender el hogar y la memoria.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué está en subjuntivo «venga» en «el que venga a comprarnos la memoria»?",
+            options: ["Porque alude a un referente inespecífico y futuro", "Porque es una orden", "Por ser pasado", "Por error"],
+            ans: 0,
+            exp: "Las oraciones de relativo con antecedente desconocido o eventual exigen modo subjuntivo."
+          },
+          {
+            q: "¿De qué película clásica argentina es remake «El cuento de las comadrejas»?",
+            options: ["Esperando la carroza", "Los muchachos de antes no usaban arsénico", "La historia oficial", "Nueve reinas"],
+            ans: 1,
+            exp: "Reinterpreta la comedia negra de José Martínez Suárez de 1976."
+          },
+          {
+            q: "¿Quién interpreta a la diva del cine Mara Ordaz?",
+            options: ["Graciela Borges", "Soledad Villamil", "Norma Aleandro", "Natalia Oreiro"],
+            ans: 0,
+            exp: "Graciela Borges protagoniza el filme junto a Oscar Martínez, Luis Brandoni y Marcos Mundstock."
+          },
+          {
+            q: "La expresión «llevarse una sorpresa» significa:",
+            options: ["Dar un regalo", "Recibir o experimentar algo inesperado", "Robar un objeto", "Viajar lejos"],
+            ans: 1,
+            exp: "«Llevarse una sorpresa» equivale a sorprenderse ante un resultado imprevisto."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "«El cuento de las comadrejas» (2019): Duelos Verbales",
+        keywords: "cuento de las comadrejas dialogos humor negro ironia",
+        lead: "La esgrima verbal como motor de la comedia inteligente: dobles sentidos, citas cinematográficas y personajes que se niegan a ser subestimados.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "10.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong><em>El cuento de las comadrejas</em></strong>, los personajes veteranos demuestran que la edad no equivale a ser <em>ingenuo</em> (cándido o fácil de engañar), sino a haber acumulado experiencia para anticipar engaños repetidos.</p>
+              <p>En el excerto aparece el <strong>infinitivo compuesto</strong> <strong><em>haber visto</em></strong> (<em>haber</em> + el participio irregular <strong><em>visto</em></strong>, nunca *vido), utilizado para expresar una acción o experiencia acumulada antes del momento presente. La metáfora <em>«haber visto la misma película demasiadas veces»</em> une el oficio cinematográfico con la lucidez de la madurez.</p>
+            `
+          },
+          {
+            title: "10.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Ser viejo no significa ser ingenuo; significa haber visto la misma película demasiadas veces.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>El cuento de las comadrejas</em> (2019) — Ingenio y experiencia</span>
+                  ${audioBtn('Ser viejo no significa ser ingenuo; significa haber visto la misma película demasiadas veces.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.3 Análisis de Infinitivo Compuesto",
+            html: `
+              <ul>
+                <li><strong>«Haber visto»:</strong> Infinitivo compuesto con participio irregular.</li>
+                <li><strong>Metáfora metacinematográfica:</strong> La vida como guion ya conocido.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué forma no personal es «haber visto»?",
+            options: ["Gerundio simple", "Infinitivo compuesto", "Participio pasado", "Imperativo"],
+            ans: 1,
+            exp: "«Haber + participio» constituye el infinitivo compuesto en español."
+          },
+          {
+            q: "¿Qué significa «ingenuo»?",
+            options: ["Astuto", "Cándido, inocente, fácil de engañar", "Viejo", "Enojado"],
+            ans: 1,
+            exp: "Una persona ingenua carece de malicia o desconfianza."
+          },
+          {
+            q: "¿Cuál es el participio irregular del verbo «ver»?",
+            options: ["Vido", "Visto", "Veído", "Vendo"],
+            ans: 1,
+            exp: "El único participio correcto de «ver» es «visto»."
+          },
+          {
+            q: "La frase «haber visto la misma película demasiadas veces» alude a:",
+            options: ["Trabajar en un cine", "Tener experiencia para anticipar engaños repetidos", "No tener televisor", "Preferir la radio"],
+            ans: 1,
+            exp: "Es una metáfora sobre la lucidez que aporta la experiencia."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "«Metegol» (2013): La Imaginación y el Trabajo en Equipo",
+        keywords: "metegol 2013 animacion futbol trabajo en equipo amigos",
+        lead: "La incursión de Campanella en el cine de animación 3D: cómo los jugadores de un metegol (futbolín / pebolim) enseñan lealtad, coraje y humor.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "11.1 Resumen completo para leer en clase",
+            html: `
+              <p>Estrenada en <strong>2013</strong>, <strong><em>Metegol</em></strong> fue la primera gran producción animada 3D de Juan José Campanella (inspirada en un cuento de Roberto Fontanarrosa). Los muñecos de un juego de mesa cobran vida para ayudar a Amadeo a defender su pueblo, celebrando la amistad, la lealtad y el <strong>trabajo en equipo</strong>.</p>
+              <p>A nivel léxico, el propio título es un excelente ejemplo de variación pan-hispánica: en Argentina y Uruguay se llama <strong><em>metegol</em></strong>, en España <strong><em>futbolín</em></strong> y en Brasil <strong><em>pebolim</em></strong> o <em>totó</em>. En la sintaxis, la frase <em>«no hay rival que nos <strong>frene</strong>»</em> usa subjuntivo porque el antecedente está negado (<em>no hay rival</em>).</p>
+            `
+          },
+          {
+            title: "11.2 Escena y Diálogo Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «¡No somos de plástico, somos de madera y de hierro! Y cuando jugamos juntos, no hay rival que nos frene.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Película: <em>Metegol</em> (2013) — Capi y el equipo del metegol</span>
+                  ${audioBtn('No somos de plástico, somos de madera y de hierro. Y cuando jugamos juntos, no hay rival que nos frene.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.3 Análisis Léxico Pan-Hispánico",
+            html: `
+              <ul>
+                <li><strong>Variación léxica del juego:</strong> <em>Metegol</em> (AR/UY), <em>futbolín</em> (ES), <em>pebolim / totó</em> (PT-BR).</li>
+                <li><strong>«No hay rival que nos frene» (Subjuntivo):</strong> Relativa con antecedente negado.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cómo se llama el «metegol» argentino en España y en Brasil?",
+            options: ["Futbolín (ES) y pebolim / totó (PT-BR)", "Pelota (ES) y trave (PT-BR)", "Tablero (ES) y xadrez (PT-BR)", "Billar (ES) y sinuca (PT-BR)"],
+            ans: 0,
+            exp: "El nombre del juego varía ampliamente entre países hispánicos."
+          },
+          {
+            q: "¿Por qué está en subjuntivo «frene» en «no hay rival que nos frene»?",
+            options: ["Por ir en una relativa cuyo antecedente está negado ('no hay rival')", "Por ser pasado", "Por ser una pregunta", "Por rima"],
+            ans: 0,
+            exp: "Cuando el antecedente es inexistente o negado (nadie, ningún, no hay), la relativa lleva subjuntivo."
+          },
+          {
+            q: "¿En qué año se estrenó «Metegol»?",
+            options: ["2004", "2009", "2013", "2020"],
+            ans: 2,
+            exp: "Estrenada en 2013, fue la primera gran producción animada 3D de Campanella."
+          },
+          {
+            q: "¿Qué valor central transmiten los personajes del metegol?",
+            options: ["El individualismo extremo", "La solidaridad y el trabajo en equipo", "La indiferencia", "La codicia"],
+            ans: 1,
+            exp: "Al igual que en sus filmes de acción real, Campanella celebra la amistad y la acción colectiva."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "El Estilo Campanella: Síntesis del Lenguaje Humanista",
+        keywords: "estilo campanella guion actuacion emocion humor cierre",
+        lead: "Cierre del manual con las constantes autorales que unen toda su filmografía: guiones afilados, dirección de actores, humor rioplatense y defensa de los vínculos humanos.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "12.1 Resumen completo para leer en clase",
+            html: `
+              <p>Al recorrer la obra de Juan José Campanella desde 1999 hasta la actualidad, aparecen cuatro rasgos inconfundibles: el equilibrio entre <strong>humor costumbrista y emoción humana</strong>, el rigor narrativo de sus guiones (donde el diálogo suena natural gracias al voseo, las pausas y los silencios), la revisión constante de la memoria y la elección de <strong>bares, restaurantes y clubes de barrio</strong> como refugios comunitarios.</p>
+              <p>Su colaborador más emblemático ha sido el actor argentino <strong>Ricardo Darín</strong>, protagonista de cuatro de sus largometrajes más recordados: <em>El mismo amor, la misma lluvia</em> (1999), <em>El hijo de la novia</em> (2001), <em>Luna de Avellaneda</em> (2004) y <em>El secreto de sus ojos</em> (2009, ganadora del <strong>Óscar a la Mejor Película en Lengua Extranjera</strong> en 2010).</p>
+            `
+          },
+          {
+            title: "12.2 Rasgos Distintivos de su Filmografía",
+            html: `
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Rasgo Autoral</th><th>Manifestación en las Películas</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Humor + Emoción</strong></td><td>Transición orgánica entre la réplica irónica y el nudo en la garganta (<em>El hijo de la novia, Luna de Avellaneda</em>).</td></tr>
+                    <tr><td><strong>Diálogos naturales</strong></td><td>Uso preciso del voseo porteño, pausas, silencios y sobrentendidos culturales.</td></tr>
+                    <tr><td><strong>Memoria e identidad</strong></td><td>Personajes que revisitan su pasado para decidir quiénes quieren ser en el presente (<em>El secreto de sus ojos</em>).</td></tr>
+                    <tr><td><strong>Espacio comunitario</strong></td><td>Bares, restaurantes, clubes de barrio y casonas como refugios de humanidad frente a la crisis.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cuál de estas características define mejor el estilo de Juan José Campanella?",
+            options: ["Cine puramente abstracto sin diálogos", "Equilibrio entre humor costumbrista, emoción humana y rigor narrativo", "Exclusivamente cine de terror", "Negación de la cultura local"],
+            ans: 1,
+            exp: "Campanella combina guiones muy trabajados, humor cercano y una profunda empatía hacia sus personajes."
+          },
+          {
+            q: "¿Qué espacio físico suele funcionar en sus películas como refugio comunitario?",
+            options: ["Aeropuertos internacionales", "Bares, restaurantes y clubes de barrio", "Estaciones espaciales", "Desiertos"],
+            ans: 1,
+            exp: "Los espacios cotidianos compartidos son el corazón afectivo de su filmografía."
+          },
+          {
+            q: "¿Qué actor argentino ha sido su colaborador más emblemático en cuatro largometrajes?",
+            options: ["Ricardo Darín", "Gael García Bernal", "Javier Bardem", "Benicio del Toro"],
+            ans: 0,
+            exp: "Ricardo Darín protagonizó «El mismo amor, la misma lluvia», «El hijo de la novia», «Luna de Avellaneda» y «El secreto de sus ojos»."
+          },
+          {
+            q: "¿Qué premio internacional ganó «El secreto de sus ojos» en 2010?",
+            options: ["Palma de Oro", "Óscar a la Mejor Película en Lengua Extranjera", "León de Oro", "Oso de Plata"],
+            ans: 1,
+            exp: "Obtuvo el Óscar en la ceremonia de marzo de 2010."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 0, // 0 = Biografía introductora
+      bioViewMode: true,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item bio-btn ${State.bioViewMode ? 'active' : ''}" onclick="openBiographyView()">
+          <span class="nav-num">📖</span>
+          <span><strong>Biografía e Introducción</strong></span>
+        </button>
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.bioViewMode && !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function openBiographyView() {
+      State.bioViewMode = true;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = 0;
+      StudyTracker.recordVisit(0);
+      renderSidebar();
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      breadcrumbEl.textContent = `Introducción • Biografía y Obra de Juan José Campanella`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:var(--secondary-border);">Introducción al Manual • Lectura Conjunta</span>
+            <h2 class="module-title">Juan José Campanella (Buenos Aires, 1959): Vida y Obra</h2>
+            <p class="module-lead">Una introducción panorámica pensada para leer en conjunto con los alumnos antes de recorrer las 12 unidades y sus quizzes de comprensión.</p>
+          </header>
+
+          <section class="section-card reading-card">
+            <h3>Quién es Juan José Campanella</h3>
+            <p><strong>Juan José Campanella</strong> nació en <strong>Buenos Aires, Argentina</strong>, el 19 de julio de 1959. Comenzó estudios de ingeniería antes de dedicarse al cine y formarse en la Universidad de Nueva York (NYU), donde adquirió un sólido dominio de la narrativa audiovisual y la dirección de actores. También ha dirigido episodios de reconocidas series de televisión en Estados Unidos y en Argentina.</p>
+            <p>Su filmografía argentina se caracteriza por una mezcla inconfundible de <strong>humor costumbrista, rigor narrativo y profunda emoción humana</strong>. Junto al actor <strong>Ricardo Darín</strong> y a guionistas como Fernando Castets y Eduardo Sacheri, retrató los bares, restaurantes y clubes de barrio como refugios comunitarios frente a las crisis.</p>
+            <p>En <strong>2010</strong>, su película <strong><em>El secreto de sus ojos</em></strong> (2009) ganó el <strong>Óscar a la Mejor Película en Lengua Extranjera</strong>, consolidándolo como uno de los directores hispanoamericanos más influyentes del siglo XXI.</p>
+            <div style="margin-top:0.5rem;">
+              ${audioBtn('Juan José Campanella nació en Buenos Aires en 1959. Formado entre Argentina y Nueva York, se convirtió en uno de los directores más queridos del cine hispanoamericano gracias a películas como El hijo de la novia, Luna de Avellaneda y El secreto de sus ojos, ganadora del Óscar en 2010.')}
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Etapas Principales de su Filmografía</h3>
+            <div class="bio-timeline">
+              <div class="bio-timeline-item"><strong>1999 — El inicio de la dupla con Darín:</strong> Estrena <em>El mismo amor, la misma lluvia</em>, junto a Ricardo Darín y Soledad Villamil.</div>
+              <div class="bio-timeline-item"><strong>2001 — Consagración internacional:</strong> <em>El hijo de la novia</em> es nominada al Óscar y emociona a audiencias de todo el mundo con su retrato de la familia porteña.</div>
+              <div class="bio-timeline-item"><strong>2004 — Crítica social y comunidad:</strong> <em>Luna de Avellaneda</em> reflexiona sobre la crisis de 2001 y la defensa solidaria de un club de barrio.</div>
+              <div class="bio-timeline-item"><strong>2009–2010 — El Óscar:</strong> Con <em>El secreto de sus ojos</em> (basada en la novela de Eduardo Sacheri), obtiene el Óscar a la Mejor Película en Lengua Extranjera.</div>
+              <div class="bio-timeline-item"><strong>2013–2019 — Animación y comedia clásica:</strong> Dirige la película animada 3D <em>Metegol</em> (2013) y la comedia negra <em>El cuento de las comadrejas</em> (2019).</div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Cómo usar este manual con los alumnos</h3>
+            <ul>
+              <li><strong>1. Lectura del resumen completo:</strong> Cada unidad abre con un recuadro destacado (<em>«Resumen completo para leer en clase»</em>) con la trama, los personajes y los recursos lingüísticos necesarios para responder el quiz.</li>
+              <li><strong>2. Audio y oralidad rioplatense:</strong> El acento por defecto es <code>es-AR</code>; usa el botón <em>Escuchar</em> en la presentación y en los diálogos para trabajar el voseo y la entonación.</li>
+              <li><strong>3. Análisis y Quiz interactivo:</strong> Tras la lectura, revisa el análisis y responde las 4 preguntas de comprensión con corrección comentada inmediata.</li>
+            </ul>
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" disabled>← Inicio</button>
+            <button type="button" class="btn-nav btn-complete" onclick="selectModule(1)">Comenzar Unidad 1: «El secreto de sus ojos» →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function selectModule(id) {
+      State.bioViewMode = false;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card ${s.cardClass || ''}">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            ${mod.id === 1
+              ? `<button type="button" class="btn-nav" onclick="openBiographyView()">← Biografía e Introducción</button>`
+              : `<button type="button" class="btn-nav" onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>`}
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.bioViewMode = false;
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: El Cine de Campanella</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.bioViewMode = false;
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="openBiographyView()">📖 Ver Biografía</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Juan José Campanella</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
