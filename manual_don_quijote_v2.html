@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual Interactivo: Don Quijote de la Mancha (Biografía + 6 Ejes • 12 Unidades)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (Editorial Siglo de Oro, Marfil & Terracota)
+       ========================================================================== */
+    :root {
+      --bg-app: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe9;
+      --bg-sidebar: #141e30;
+      --bg-sidebar-hover: #1e2d47;
+      --bg-sidebar-active: #b91c1c;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #94a3b8;
+      --text-sidebar: #e2e8f0;
+      --primary: #b91c1c;        /* Terracota / Carmesí */
+      --primary-light: #fef2f2;
+      --primary-border: #fecaca;
+      --secondary: #0369a1;      /* Azul Cervantes */
+      --secondary-light: #f0f9ff;
+      --secondary-border: #bae6fd;
+      --accent: #d97706;         /* Ámbar / Pergamino */
+      --accent-light: #fffbeb;
+      --accent-border: #fde68a;
+      --success: #15803d;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --border: #e5dfd5;
+      --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(20, 30, 48, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: 'Merriweather', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar-width: 345px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR NAVIGATION */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: linear-gradient(180deg, #0f172a 0%, #141e30 100%);
+      color: var(--text-sidebar);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 50;
+      transition: transform 0.3s ease;
+      border-right: 1px solid #1e293b;
+    }
+
+    .sidebar-header {
+      padding: 1.1rem 1.15rem 0.9rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .brand-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, #b91c1c, #d97706);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.05rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: 0.71rem; color: #cbd5e1; display: block; margin-top: 2px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .progress-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .progress-meta {
+      display: flex; justify-content: space-between;
+      font-size: 0.69rem; color: #cbd5e1; margin-bottom: 0.28rem; font-weight: 600;
+    }
+
+    .progress-track {
+      height: 5px; background: #334155; border-radius: 999px; overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #f59e0b);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    .progress-fill.quiz-fill {
+      background: linear-gradient(90deg, #10b981, #22c55e);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .reset-btn {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #cbd5e1;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: rgba(3, 105, 161, 0.45); color: #fff; border-color: #38bdf8; }
+
+    .search-box { position: relative; }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.5rem 0.75rem 0.5rem 2.05rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: var(--radius-sm);
+      color: #fff;
+      font-size: 0.81rem;
+      font-family: var(--font-sans);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus { border-color: #f59e0b; }
+
+    .search-box svg {
+      position: absolute; left: 0.65rem; top: 50%;
+      transform: translateY(-50%); width: 14px; height: 14px; color: #94a3b8;
+    }
+
+    .nav-list {
+      flex: 1; overflow-y: auto; padding: 0.45rem 0.6rem 1.8rem;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 6px; }
+    .nav-list::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+
+    .nav-axis-header {
+      font-size: 0.67rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #fbbf24;
+      padding: 0.85rem 0.5rem 0.35rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 0.3rem;
+    }
+
+    .nav-axis-header:first-child { padding-top: 0.3rem; }
+
+    .nav-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      width: 100%; text-align: left; background: transparent; border: none;
+      color: var(--text-sidebar); padding: 0.5rem 0.6rem;
+      border-radius: var(--radius-sm); cursor: pointer;
+      font-size: 0.79rem; font-family: var(--font-sans); line-height: 1.32;
+      transition: background 0.15s, color 0.15s; margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg-sidebar-hover); }
+    .nav-item.active { background: var(--bg-sidebar-active); color: #fff; font-weight: 700; }
+
+    .nav-item.bio-btn {
+      background: rgba(3, 105, 161, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      margin-bottom: 0.45rem;
+    }
+    .nav-item.bio-btn.active { background: #0369a1; border-color: #7dd3fc; }
+
+    .nav-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 22px; height: 22px; border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.69rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+
+    .nav-item.active .nav-num { background: rgba(0, 0, 0, 0.28); }
+    .nav-status { margin-left: auto; font-size: 0.75rem; color: #4ade80; flex-shrink: 0; }
+
+    /* MAIN CONTENT AREA & TOP CONTROL BAR */
+    .main-wrapper {
+      flex: 1; margin-left: var(--sidebar-width);
+      display: flex; flex-direction: column; min-width: 0;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.4rem;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.75rem;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 0.7rem; }
+
+    .menu-toggle {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 0.42rem 0.65rem;
+      cursor: pointer; color: var(--text-main); font-weight: 700; font-family: var(--font-sans);
+    }
+
+    .breadcrumb { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .audio-controls {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: var(--bg-surface); padding: 0.3rem 0.65rem;
+      border-radius: 999px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-controls label {
+      font-size: 0.73rem; font-weight: 700; color: var(--text-muted);
+      display: flex; align-items: center; gap: 0.25rem;
+    }
+
+    .audio-controls select, .speed-btn, .print-btn, .simulado-btn {
+      font-size: 0.73rem; padding: 0.25rem 0.55rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-app);
+      color: var(--text-main); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .speed-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .simulado-btn { background: var(--purple-light); color: var(--purple); border-color: var(--purple-border); }
+    .simulado-btn:hover { background: var(--purple); color: #fff; }
+    .print-btn:hover { background: #1e293b; color: #fff; border-color: #1e293b; }
+
+    .content-container {
+      max-width: 1000px; width: 100%; margin: 0 auto; padding: 1.9rem 1.5rem 4rem;
+    }
+
+    .module-header {
+      margin-bottom: 1.85rem; padding-bottom: 1.2rem; border-bottom: 2px solid var(--border);
+    }
+
+    .module-badge {
+      display: inline-block; background: var(--secondary-light); color: var(--secondary);
+      border: 1px solid var(--secondary-border); font-size: 0.72rem; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+
+    .module-title {
+      font-family: var(--font-serif); font-size: 1.85rem; color: #0f172a;
+      line-height: 1.28; margin-bottom: 0.5rem;
+    }
+
+    .module-lead { font-size: 1.01rem; color: var(--text-muted); }
+
+    .section-card {
+      background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.5rem;
+      margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+    }
+
+    .section-card h3 {
+      font-size: 1.15rem; color: #0f172a; margin-bottom: 0.85rem;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 800;
+    }
+
+    .section-card h3::before {
+      content: ""; display: inline-block; width: 4px; height: 1.15em;
+      background: var(--primary); border-radius: 2px; flex-shrink: 0;
+    }
+
+    .section-card.reading-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f5ec 100%);
+      border-left: 5px solid var(--accent);
+      border-color: var(--accent-border);
+      border-left-color: var(--accent);
+    }
+
+    .section-card.reading-card h3::before {
+      background: var(--accent);
+    }
+
+    .section-card p { margin-bottom: 0.9rem; text-align: justify; }
+    .section-card ul { padding-left: 1.3rem; margin-bottom: 0.9rem; }
+    .section-card li { margin-bottom: 0.45rem; }
+
+    .excerpt-box {
+      background: linear-gradient(135deg, #fdfbf7 0%, #f5f0e6 100%);
+      border-left: 4px solid var(--secondary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 1.2rem 1.4rem;
+      margin: 1rem 0 1.25rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #0f172a;
+      position: relative;
+    }
+
+    .excerpt-lines {
+      font-size: 1.03rem;
+      line-height: 1.75;
+      margin-bottom: 0.65rem;
+    }
+
+    .excerpt-meta {
+      font-family: var(--font-sans);
+      font-style: normal;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 0.5rem;
+    }
+
+    .table-wrapper {
+      overflow-x: auto; margin: 1rem 0;
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.89rem; text-align: left; }
+
+    th {
+      background: var(--bg-subtle); color: #0f172a; font-weight: 700;
+      padding: 0.68rem 0.85rem; border-bottom: 2px solid var(--border);
+    }
+
+    th.col-es { background: var(--primary-light); color: var(--primary); }
+    td { padding: 0.62rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fcfbf9; }
+
+    .speak-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem;
+      background: var(--primary-light); color: var(--primary);
+      border: 1px solid var(--primary-border); border-radius: 999px;
+      padding: 0.18rem 0.55rem; font-size: 0.72rem; font-weight: 700;
+      font-family: var(--font-sans); cursor: pointer; transition: all 0.15s;
+      vertical-align: middle; margin-left: 0.3rem; flex-shrink: 0;
+    }
+
+    .speak-btn:hover { background: var(--primary); color: #fff; }
+    .speak-btn.speaking { background: #15803d; color: #fff; border-color: #15803d; }
+
+    .quiz-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3efe9 100%);
+      border: 2px solid #cbd5e1; border-radius: var(--radius-lg);
+      padding: 1.5rem; margin-top: 2rem;
+    }
+
+    .quiz-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    .quiz-header h3 { font-size: 1.15rem; color: #0f172a; display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+
+    .quiz-item {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1.1rem; margin-bottom: 1rem;
+    }
+
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; color: #0f172a; }
+
+    .quiz-options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem;
+    }
+
+    .quiz-opt {
+      text-align: left; padding: 0.6rem 0.85rem; border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm); background: #fff; cursor: pointer;
+      font-size: 0.87rem; font-family: var(--font-sans); transition: all 0.15s;
+    }
+
+    .quiz-opt:hover:not(:disabled) { border-color: var(--secondary); background: var(--secondary-light); }
+    .quiz-opt.correct { background: var(--success-light); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--primary-light); border-color: var(--primary); color: var(--primary); text-decoration: line-through; }
+
+    .quiz-feedback {
+      margin-top: 0.75rem; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm);
+      font-size: 0.86rem; display: none;
+    }
+
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: var(--success-light); color: #14532d; border: 1px solid var(--success-border); }
+    .quiz-feedback.err { background: var(--primary-light); color: #7f1d1d; border: 1px solid var(--primary-border); }
+
+    .module-footer-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+      gap: 1rem; flex-wrap: wrap;
+    }
+
+    .btn-nav {
+      padding: 0.7rem 1.2rem; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: #fff; color: var(--text-main);
+      font-weight: 700; font-family: var(--font-sans); cursor: pointer;
+      font-size: 0.88rem; transition: all 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-complete { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-complete:hover { background: #166534 !important; }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 40; }
+
+    /* PDF Modal */
+    .pdf-modal-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(15, 23, 42, 0.68); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 1.25rem;
+    }
+    .pdf-modal-overlay.hidden { display: none !important; }
+    .pdf-modal-card {
+      background: #fff; width: 100%; max-width: 480px; border-radius: var(--radius-lg);
+      padding: 1.85rem 1.75rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .pdf-modal-title { font-family: var(--font-serif); font-size: 1.3rem; color: #0f172a; margin-bottom: 0.3rem; }
+    .pdf-modal-subtitle { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 1.2rem; }
+    .auth-name-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .auth-field { margin-bottom: 0.9rem; }
+    .auth-field label { display: block; font-size: 0.8rem; font-weight: 700; color: #1e293b; margin-bottom: 0.3rem; }
+    .auth-field input {
+      width: 100%; padding: 0.65rem 0.85rem; border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-sm); font-size: 0.92rem; outline: none;
+    }
+    .pdf-modal-actions { display: flex; gap: 0.65rem; justify-content: flex-end; margin-top: 0.6rem; }
+
+    /* Session Bar */
+    .user-session-bar {
+      display: flex; align-items: center; gap: 0.45rem;
+      background: #0f172a; color: #fff; padding: 0.28rem 0.65rem;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 600; flex-wrap: wrap;
+    }
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.14); padding: 0.12rem 0.45rem;
+      border-radius: 999px; font-family: var(--font-mono); font-size: 0.71rem; color: #fde68a;
+    }
+    .topbar-action-btn {
+      font-size: 0.72rem; padding: 0.24rem 0.58rem; border-radius: 999px;
+      border: 1px solid var(--border); cursor: pointer; font-weight: 700;
+      font-family: var(--font-sans); transition: all 0.15s;
+    }
+    .btn-pdf-export { background: #dcfce7; color: #166534; border-color: #86efac; }
+
+    /* Timeline for Biography */
+    .bio-timeline {
+      border-left: 3px solid var(--secondary);
+      padding-left: 1.2rem;
+      margin: 1rem 0;
+    }
+    .bio-timeline-item {
+      margin-bottom: 0.85rem;
+      position: relative;
+    }
+    .bio-timeline-item::before {
+      content: "";
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      position: absolute;
+      left: -1.6rem;
+      top: 0.45rem;
+    }
+
+    #printableReportContainer { display: none; }
+
+    @media (max-width: 960px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-overlay.open { display: block; }
+      .main-wrapper { margin-left: 0; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 0.35rem; }
+      .module-title { font-size: 1.5rem; }
+    }
+
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .pdf-modal-overlay, .sidebar, .sidebar-overlay, .topbar, .speak-btn, .quiz-card, .module-footer-nav { display: none !important; }
+      body.printing-session-report .main-wrapper { display: none !important; }
+      body.printing-session-report #printableReportContainer { display: block !important; width: 100% !important; padding: 0 !important; }
+      .main-wrapper { margin-left: 0 !important; }
+      .content-container { max-width: 100% !important; padding: 0 !important; }
+      .section-card, .excerpt-box { break-inside: avoid; box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Identification Modal -->
+  <div class="pdf-modal-overlay hidden" id="pdfIdentModal" role="dialog" aria-modal="true">
+    <div class="pdf-modal-card">
+      <h2 class="pdf-modal-title">📄 Identificación para el Informe PDF</h2>
+      <p class="pdf-modal-subtitle">Introduce tu <strong>Nombre</strong> y <strong>Apellido</strong> para generar el comprobante oficial de estudio con fecha, hora de inicio, duración y resultados.</p>
+      <form onsubmit="confirmPdfIdentification(event)">
+        <div class="auth-name-grid">
+          <div class="auth-field">
+            <label for="pdfFirstName">Nombre *</label>
+            <input type="text" id="pdfFirstName" required placeholder="Ej: Claudio" />
+          </div>
+          <div class="auth-field">
+            <label for="pdfLastName">Apellido *</label>
+            <input type="text" id="pdfLastName" required placeholder="Ej: Budnikar" />
+          </div>
+        </div>
+        <div class="pdf-modal-actions">
+          <button type="button" class="btn-nav" onclick="closePdfIdentModal()">Cancelar</button>
+          <button type="submit" class="btn-nav btn-complete">Generar PDF Ahora →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="printableReportContainer"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="brand">
+        <div class="brand-icon">DQ</div>
+        <div class="brand-text">
+          <h1>Don Quijote de la Mancha</h1>
+          <span>Biografía • Resúmenes • 6 Ejes • Quizzes</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Estudiadas</span>
+            <span id="progressText">0 / 12</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <div class="progress-box">
+          <div class="progress-meta">
+            <span>Aciertos Quiz</span>
+            <span id="quizScoreText">0 / 48</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill quiz-fill" id="quizScoreFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="reset-btn" onclick="openSessionManagerView()">📊 Mi Sesión</button>
+        <button type="button" class="reset-btn" onclick="openSimuladoGlobal()">🎲 Simulacro Global</button>
+      </div>
+
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Buscar capítulo, tema o recurso..." />
+      </div>
+    </div>
+
+    <nav class="nav-list" id="navList"></nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle">☰ Índice</button>
+        <span class="breadcrumb" id="breadcrumb">Introducción • Biografía de Cervantes y Obra</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="audio-controls">
+          <label for="voiceSelect">🔊 Acento:</label>
+          <select id="voiceSelect">
+            <option value="es-ES" selected>España (es-ES)</option>
+            <option value="es-AR">Río de la Plata (es-AR)</option>
+            <option value="es-MX">México / LatAm (es-MX)</option>
+          </select>
+          <button class="speed-btn active" id="speedNormal" data-rate="1.0">1.0x</button>
+          <button class="speed-btn" id="speedSlow" data-rate="0.75">0.75x</button>
+        </div>
+        <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">🎯 Simulacro</button>
+        <button type="button" class="print-btn" onclick="printCurrentModuleOnly()">🖨️ Ficha</button>
+        <div class="user-session-bar">
+          <span>⏱️ Activo:</span>
+          <span class="timer-pill" id="sessionTimerDisplay">00:00</span>
+          <button type="button" class="topbar-action-btn btn-pdf-export" onclick="requestPdfReportGeneration()">📄 PDF</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-container" id="contentContainer"></main>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOCAL STORAGE & SESSION TRACKER
+       ========================================================================== */
+    const STORAGE_KEY = 'manual_quijote_local_v2';
+
+    function formatDateES(iso) { return iso ? new Date(iso).toLocaleDateString('es-ES') : '—'; }
+    function formatTimeES(iso) { return iso ? new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—'; }
+    function formatDuration(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+      return h > 0 ? `${h}h ${m}m ${r}s` : `${String(m).padStart(2,'0')}m ${String(r).padStart(2,'0')}s`;
+    }
+
+    const StudyTracker = {
+      sessionStartIso: null,
+      sessionStartMs: null,
+      data: { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] },
+
+      load() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (saved) this.data = { ...this.data, ...saved };
+        } catch(e) {}
+      },
+      save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.data)); } catch(e) {} },
+      init() {
+        this.load();
+        this.sessionStartIso = new Date().toISOString();
+        this.sessionStartMs = Date.now();
+        State.currentId = this.data.currentId || 0;
+        State.completed = [...this.data.completed];
+        State.quizCorrect = { ...this.data.quizCorrect };
+        renderSidebar();
+        if (State.currentId === 0) openBiographyView();
+        else renderModule(State.currentId);
+        setInterval(() => {
+          const el = document.getElementById('sessionTimerDisplay');
+          if (!el) return;
+          const s = Math.floor((Date.now() - this.sessionStartMs) / 1000);
+          el.textContent = `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+        }, 1000);
+      },
+      recordVisit(id) {
+        this.data.currentId = id;
+        if (!this.data.visited.includes(id)) this.data.visited.push(id);
+        this.save();
+      },
+      recordQuizAttempt(modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp) {
+        const key = `${modId}-${qIdx}`;
+        if (isCorrect) this.data.quizCorrect[key] = true;
+        const idx = this.data.quizHistory.findIndex(h => h.key === key);
+        const entry = { key, modId, modTitle, qIdx, qText, chosenOpt, correctOpt, isCorrect, exp };
+        if (idx >= 0) this.data.quizHistory[idx] = entry;
+        else this.data.quizHistory.push(entry);
+        this.save();
+      }
+    };
+
+    /* ==========================================================================
+       2. WEB SPEECH API AUDIO ENGINE
+       ========================================================================== */
+    const AudioEngine = {
+      rate: 1.0,
+      lang: 'es-ES',
+      voices: [],
+      init() {
+        if (!('speechSynthesis' in window)) return;
+        const load = () => { this.voices = window.speechSynthesis.getVoices(); };
+        load();
+        window.speechSynthesis.onvoiceschanged = load;
+      },
+      speak(text, btn = null) {
+        if (!('speechSynthesis' in window)) return alert('Tu navegador no soporta síntesis de voz nativa.');
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn.speaking').forEach(b => b.classList.remove('speaking'));
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = this.lang;
+        u.rate = this.rate;
+        const v = this.voices.find(x => x.lang.toLowerCase().includes(this.lang.toLowerCase())) || this.voices.find(x => x.lang.startsWith('es'));
+        if (v) u.voice = v;
+        if (btn) {
+          btn.classList.add('speaking');
+          u.onend = () => btn.classList.remove('speaking');
+          u.onerror = () => btn.classList.remove('speaking');
+        }
+        window.speechSynthesis.speak(u);
+      }
+    };
+    AudioEngine.init();
+
+    function audioBtn(text, label = 'Escuchar', mini = false) {
+      const safe = text.replace(/"/g, '&quot;').replace(/'/g, "\\'");
+      return `<button type="button" class="speak-btn ${mini ? 'mini' : ''}" onclick="AudioEngine.speak('${safe}', this)">🔊 ${label}</button>`;
+    }
+
+    /* ==========================================================================
+       3. CURRICULUM: 6 EJES • 12 UNIDADES CON RESÚMENES COMPLETOS PARA LECTURA EN CLASE
+       ========================================================================== */
+    const AXES = [
+      { id: 1, title: "Eje 1: Génesis del Héroe y Parodia Caballeresca (Parte I, 1605)" },
+      { id: 2, title: "Eje 2: Realidad frente a Ficción y Perspectivismo" },
+      { id: 3, title: "Eje 3: Relatos Interpolados y Estructura Narrativa" },
+      { id: 4, title: "Eje 4: Metaficción y Autoría en la Segunda Parte (1615)" },
+      { id: 5, title: "Eje 5: La Cueva de Montesinos y la Indecidibilidad" },
+      { id: 6, title: "Eje 6: Sancho Gobernador, Desengaño y Legado Moderno" }
+    ];
+
+    const MODULES = [
+      /* ==================== EJE 1 ==================== */
+      {
+        id: 1, axis: 1,
+        title: "El Íncipit y la Locura Lectora (Parte I, Cap. I)",
+        keywords: "incipit lugar de la mancha alonso quijano locura libros caballerias",
+        lead: "Cómo las primeras líneas de la novela fundan la ironía narrativa moderna, la indeterminación geográfica y la parodia de los libros de caballerías.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "1.1 Resumen completo para leer en clase",
+            html: `
+              <p>El primer capítulo de la Primera Parte (<strong>1605</strong>) abre con una de las frases más famosas de la literatura universal. En lugar de precisar el pueblo exacto donde vive el protagonista, el narrador afirma <em>«de cuyo nombre <strong>no quiero acordarme</strong>»</em>: no se trata de un olvido involuntario, sino de una decisión deliberada que inaugura la ironía narrativa y el control consciente sobre la ficción.</p>
+              <p>El protagonista es un hidalgo pobre de unos cincuenta años que se obsesiona con leer <strong>libros de caballerías</strong> hasta perder el juicio y decidir convertirse él mismo en caballero andante. En el texto aparecen tres elementos lingüísticos clave: el relativo posesivo <strong><em>cuyo</em></strong> (concuerda con <em>nombre</em>), el arcaísmo temporal <strong><em>no ha mucho tiempo</em></strong> (equivalente hoy a <em>no hace mucho tiempo</em>) y el vocabulario del Siglo de Oro, como <strong><em>rocín</em></strong> (caballo de trabajo viejo y flaco).</p>
+            `
+          },
+          {
+            title: "1.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo I (1605) — Miguel de Cervantes</span>
+                  ${audioBtn('En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "1.3 Análisis Literario y Lingüístico",
+            html: `
+              <ul>
+                <li><strong>El relativo posesivo «cuyo»:</strong> <em>«de cuyo nombre no quiero acordarme»</em> concuerda en género y número con <em>nombre</em>.</li>
+                <li><strong>Voluntad narrativa («no quiero acordarme»):</strong> Elección literaria consciente del narrador.</li>
+                <li><strong>Léxico del Siglo de Oro:</strong> <em>hidalgo</em>, <em>adarga</em> (escudo de cuero), <em>rocín</em> (caballo de trabajo viejo y flaco).</li>
+              </ul>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th class="col-es">Giro cervantino</th><th>Equivalente / Contraste PT-BR</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>No quiero acordarme</strong></td><td><em>Acordarse de</em> = lembrar-se de (falso amigo; en PT <em>acordar</em> = <em>despertar</em>).</td></tr>
+                    <tr><td><strong>No ha mucho tiempo</strong></td><td>Forma arcaica del impersonal <em>haber</em> (= <em>no hace mucho tiempo</em>).</td></tr>
+                    <tr><td><strong>De cuyo nombre</strong></td><td>Relativo posesivo (= <em>de cujo nome</em>).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué matiz introduce el narrador al decir «no quiero acordarme» en lugar de «no me acuerdo»?",
+            options: ["Indica amnesia involuntaria", "Demuestra una decisión deliberada y el control irónico del narrador sobre el relato", "Señala un error de imprenta", "Niega conocer España"],
+            ans: 1,
+            exp: "El verbo «querer» subraya que la omisión del topónimo es una elección literaria consciente del narrador."
+          },
+          {
+            q: "¿A qué categoría gramatical pertenece «cuyo» en «de cuyo nombre»?",
+            options: ["Adverbio de lugar", "Pronombre relativo posesivo", "Preposición", "Interjección"],
+            ans: 1,
+            exp: "«Cuyo/a/os/as» indica posesión y concuerda con el sustantivo siguiente («nombre»)."
+          },
+          {
+            q: "¿Cuál es el significado de «rocín» en el texto?",
+            options: ["Un caballo de batalla joven y veloz", "Un caballo de trabajo viejo y flaco", "Una armadura metálica", "Un tipo de molino"],
+            ans: 1,
+            exp: "De «rocín» deriva irónicamente «Rocinante» (el que era rocín antes que otros caballos)."
+          },
+          {
+            q: "En el español actual, la expresión temporal «no ha mucho tiempo» equivale a:",
+            options: ["No hace mucho tiempo", "Hace siglos", "En el futuro", "Nunca más"],
+            ans: 0,
+            exp: "El verbo impersonal «haber» se usaba en el Siglo de Oro para indicar tiempo transcurrido."
+          }
+        ]
+      },
+      {
+        id: 2, axis: 1,
+        title: "El Bautismo de Rocinante y Dulcinea (Parte I, Cap. I)",
+        keywords: "rocinante dulcinea aldonza lorenzo nombre parodia caballeria",
+        lead: "El poder del lenguaje para transformar la realidad: cómo Alonso Quijano renombra su entorno para adecuarlo al ideal caballeresco.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "2.1 Resumen completo para leer en clase",
+            html: `
+              <p>Antes de salir en busca de aventuras, Alonso Quijano comprende que todo caballero andante necesita un nombre sonoro, un caballo ilustre y una dama a quien dedicar sus victorias. Pasa días enteros imaginando nombres: la rápida enumeración verbal <em>«formó, borró y quitó, añadió, deshizo y tornó a hacer»</em> refleja su meticulosidad obsesiva.</p>
+              <p>Así bautiza a su viejo caballo como <strong>Rocinante</strong> (de <em>rocín</em> + <em>antes</em>: 'antes y primero de todos los rocines del mundo') y transforma en su mente a una labradora vecina, <strong>Aldonza Lorenzo</strong>, en la noble <strong>Dulcinea del Toboso</strong>. En la lengua destaca la perífrasis iterativa clásica <strong><em>tornó a hacer</em></strong>, equivalente hoy a <em>volvió a hacer</em>.</p>
+            `
+          },
+          {
+            title: "2.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Y así, después de muchos nombres que formó, borró y quitó, añadió, deshizo y tornó a hacer en su memoria e imaginación, al fin le vino a llamar Rocinante.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo I (1605)</span>
+                  ${audioBtn('Y así, después de muchos nombres que formó, borró y quitó, añadió, deshizo y tornó a hacer en su memoria e imaginación, al fin le vino a llamar Rocinante.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "2.3 Análisis Estilístico",
+            html: `
+              <ul>
+                <li><strong>Asíndeton y acumulación verbal:</strong> Imita el ritmo obsesivo de la mente del protagonista.</li>
+                <li><strong>Perífrasis iterativa «tornó a hacer»:</strong> Equivale al moderno <em>volvió a hacer</em>.</li>
+                <li><strong>Ironía onomástica:</strong> Rocinante y Dulcinea del Toboso.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué expresa la perífrasis «tornó a hacer» en el español del Siglo de Oro?",
+            options: ["Obligación", "Repetición (equivalente a «volvió a hacer»)", "Duda", "Inicio absoluto"],
+            ans: 1,
+            exp: "«Tornar a + infinitivo» era el equivalente literario de la perífrasis «volver a + infinitivo»."
+          },
+          {
+            q: "¿Quién es la mujer real que don Quijote idealiza bajo el nombre de Dulcinea del Toboso?",
+            options: ["Maritornes", "Aldonza Lorenzo", "Dorotea", "Marcela"],
+            ans: 1,
+            exp: "Aldonza Lorenzo es una labradora vecina a quien don Quijote transfigura en dama cortesana."
+          },
+          {
+            q: "¿Por qué la enumeración «formó, borró y quitó, añadió, deshizo...» refuerza el retrato del personaje?",
+            options: ["Porque muestra su indiferencia", "Porque refleja su meticulosidad obsesiva al inventar un mundo verbal", "Porque narra una batalla", "Porque describe un paisaje"],
+            ans: 1,
+            exp: "El ritmo acelerado traduce la exaltación imaginativa de Alonso Quijano."
+          },
+          {
+            q: "¿Cuál es la raíz léxica del nombre «Rocinante»?",
+            options: ["Roca + gigante", "Rocín + antes", "Rosa + brillante", "Rey + andante"],
+            ans: 1,
+            exp: "Según el texto, significa 'antes y primero de todos los rocines del mundo'."
+          }
+        ]
+      },
+
+      /* ==================== EJE 2 ==================== */
+      {
+        id: 3, axis: 2,
+        title: "Los Molinos de Viento (Parte I, Cap. VIII)",
+        keywords: "molinos de viento gigantes realidad ficcion sancho panza",
+        lead: "La escena más célebre de la literatura universal: el choque frontal entre la interpretación libresca del caballero y el sentido común empírico del escudero.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "3.1 Resumen completo para leer en clase",
+            html: `
+              <p>En la llanura manchega, don Quijote y su escudero Sancho Panza divisan treinta o cuarenta <strong>molinos de viento</strong>. Mientras Sancho ve objetos materiales reales con aspas movidas por el viento (<strong>empirismo práctico</strong>), don Quijote ve gigantes monstruosos (<strong>idealismo libresco</strong>) y se lanza a atacarlos pese a las advertencias de su compañero.</p>
+              <p>Tras ser derribado por un aspa, don Quijote culpa al <strong>sabio encantador Frestón</strong> de haber transformado a los gigantes en molinos para arrebatarle la gloria. En el plano lingüístico, el diálogo destaca la fórmula de respeto <strong><em>vuestra merced</em></strong> (de la cual nació el pronombre actual <em>usted</em>) y la conjunción adversativa excluyente <strong><em>sino</em></strong> en <em>«no son gigantes, sino molinos de viento»</em>.</p>
+            `
+          },
+          {
+            title: "3.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Mire vuestra merced —respondió Sancho— que aquellos que allí se parecen no son gigantes, sino molinos de viento, y lo que en ellos parecen brazos son las aspas, que, volteadas del viento, hacen andar la piedra del molino.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo VIII (1605)</span>
+                  ${audioBtn('Mire vuestra merced, respondió Sancho, que aquellos que allí se parecen no son gigantes, sino molinos de viento, y lo que en ellos parecen brazos son las aspas, que, volteadas del viento, hacen andar la piedra del molino.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "3.3 Análisis Pragmático y Sintáctico",
+            html: `
+              <ul>
+                <li><strong>Tratamiento «vuestra merced»:</strong> Origen del pronombre moderno <em>usted</em>.</li>
+                <li><strong>Conjunción adversativa «sino»:</strong> «no son gigantes, <em>sino</em> molinos de viento».</li>
+                <li><strong>El «sabio Frestón»:</strong> Coartada mágica ante el choque con la realidad.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué pronombre actual deriva directamente de la fórmula de tratamiento «vuestra merced»?",
+            options: ["Tú", "Vosotros", "Usted", "Vos"],
+            ans: 2,
+            exp: "«Vuestra merced» evolucionó fonéticamente hasta convertirse en «usted»."
+          },
+          {
+            q: "¿Por qué se usa «sino» y no «pero» en «no son gigantes, sino molinos de viento»?",
+            options: ["Porque es una pregunta", "Porque excluye el primer elemento negado y lo sustituye por el correcto", "Porque es un arcaísmo", "Por rima"],
+            ans: 1,
+            exp: "«No A, sino B» corrige o reemplaza una afirmación previa negada."
+          },
+          {
+            q: "¿A quién culpa don Quijote de haber convertido los gigantes en molinos?",
+            options: ["A Sancho Panza", "Al sabio encantador Frestón", "A Dulcinea", "Al cura del pueblo"],
+            ans: 1,
+            exp: "La figura del encantador explica cualquier discrepancia entre la fantasía y los hechos."
+          },
+          {
+            q: "¿Qué contraste encarna el diálogo entre don Quijote y Sancho en este capítulo?",
+            options: ["Joven vs. anciano", "Idealismo libresco vs. empirismo práctico", "Ciudad vs. mar", "Prosa vs. verso"],
+            ans: 1,
+            exp: "Sancho percibe los objetos materiales tal como son; don Quijote los interpreta a través de sus lecturas."
+          }
+        ]
+      },
+      {
+        id: 4, axis: 2,
+        title: "El Baciyelmo y el Perspectivismo (Parte I, Cap. XXI y XLV)",
+        keywords: "baciyelmo yelmo mambrino bacia barbero perspectivismo",
+        lead: "Un simple objeto cotidiano —la bacía de un barbero— sirve a Cervantes para formular el perspectivismo lingüístico y epistemológico.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "4.1 Resumen completo para leer en clase",
+            html: `
+              <p>Cuando un barbero cruza bajo la lluvia con su brillante bacía de latón puesta en la cabeza para no mojarse, don Quijote la toma por el legendario <strong>yelmo de Mambrino</strong>. La disputa sobre qué es realmente ese objeto da lugar a uno de los conceptos más modernos de la novela: el <strong>perspectivismo</strong> (<em>«a otro le parecerá otra cosa»</em>), es decir, la idea de que la realidad admite múltiples puntos de vista.</p>
+              <p>Para negociar un acuerdo entre ambas visiones, Sancho inventa el neologismo <strong><em>baciyelmo</em></strong> (fusión de <em>bacía</em> y <em>yelmo</em>). En el excerto destaca además la <strong>duplicación obligatoria del objeto indirecto</strong> en español (<em>a ti <strong>te</strong> parece</em>, <em><strong>me</strong> parece a mí</em>, <em>a otro <strong>le</strong> parecerá</em>).</p>
+            `
+          },
+          {
+            title: "4.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Eso que a ti te parece bacía de barbero me parece a mí el yelmo de Mambrino, y a otro le parecerá otra cosa.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo XXV (1605)</span>
+                  ${audioBtn('Eso que a ti te parece bacía de barbero me parece a mí el yelmo de Mambrino, y a otro le parecerá otra cosa.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "4.3 Análisis Filosófico y Gramatical",
+            html: `
+              <ul>
+                <li><strong>Duplicación del Objeto Indirecto:</strong> <em>«a ti te parece»</em>, <em>«me parece a mí»</em>, <em>«a otro le parecerá»</em>.</li>
+                <li><strong>Neologismo «baciyelmo»:</strong> Síntesis irónica entre realidad y ficción.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué estructura sintáctica destaca en «a ti te parece», «me parece a mí» y «a otro le parecerá»?",
+            options: ["Voz pasiva perifrástica", "Duplicación obligatoria del objeto indirecto", "Oración impersonal", "Gerundio de posterioridad"],
+            ans: 1,
+            exp: "En español, cuando el objeto indirecto aparece explicitado en forma tónica, debe duplicarse con el pronombre átono (te, me, le)."
+          },
+          {
+            q: "¿Qué significa el neologismo «baciyelmo» creado por Sancho?",
+            options: ["Un tipo de espada", "La síntesis irónica entre la bacía de barbero y el yelmo de Mambrino", "Un escudo de madera", "Una bota de cuero"],
+            ans: 1,
+            exp: "El término resume el pacto pragmático entre dos visiones distintas del mismo objeto."
+          },
+          {
+            q: "¿Qué concepto literario moderno se anticipa en «a otro le parecerá otra cosa»?",
+            options: ["El neoclasicismo", "El perspectivismo (pluralidad de puntos de vista)", "El costumbrismo rígido", "La épica medieval"],
+            ans: 1,
+            exp: "Cervantes relativiza la verdad única e introduce la subjetividad del observador."
+          },
+          {
+            q: "¿En qué tiempo verbal está «parecerá»?",
+            options: ["Presente", "Futuro simple de indicativo", "Condicional", "Imperfecto"],
+            ans: 1,
+            exp: "Expresa aquí posibilidad o conjetura sobre un tercero."
+          }
+        ]
+      },
+
+      /* ==================== EJE 3 ==================== */
+      {
+        id: 5, axis: 3,
+        title: "El Discurso de Marcela (Parte I, Cap. XIV)",
+        keywords: "marcela crisostomo libertad mujer siglo de oro",
+        lead: "Una defensa radical de la autonomía femenina en plena España del siglo XVII: la pastora Marcela rechaza la culpa que le atribuyen por no corresponder al amor de Grisóstomo.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "5.1 Resumen completo para leer en clase",
+            html: `
+              <p>Durante el entierro del pastor Grisóstomo —quien murió desesperado por un amor no correspondido—, la joven <strong>Marcela</strong> aparece en lo alto de una peña para defender su inocencia ante los hombres que la acusan. Con un discurso lógico y valiente, Marcela reivindica su <strong>libre albedrío</strong>: afirma que la mujer tiene libertad para elegir su vida y que no es responsable del deseo no correspondido de un hombre.</p>
+              <p>En el excerto se repite estratégicamente la palabra <strong><em>libre</em></strong> (<em>«Yo nací libre», «vivir libre», «libre entendimiento»</em>) y aparece el giro clásico <em>«no gusto de sujetarme»</em> (no me agrada someterme). Al escucharla, don Quijote reconoce la justicia de sus palabras, la defiende y prohíbe que nadie la persiga.</p>
+            `
+          },
+          {
+            title: "5.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Yo nací libre, y para poder vivir libre escogí la soledad de los campos... Tengo libre entendimiento y no gusto de sujetarme.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo XIV (1605) — Discurso de Marcela</span>
+                  ${audioBtn('Yo nací libre, y para poder vivir libre escogí la soledad de los campos. Tengo libre entendimiento y no gusto de sujetarme.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "5.3 Análisis Retórico",
+            html: `
+              <ul>
+                <li><strong>Poliptoton y repetición de «libre»:</strong> Vertebra todo el alegato de Marcela.</li>
+                <li><strong>Argumentación forense:</strong> Desarma los tópicos patriarcales de la novela pastoril.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Cuál es la tesis central del discurso de la pastora Marcela?",
+            options: ["Que las mujeres deben casarse jóvenes", "Que la mujer tiene libertad para elegir su vida y no es responsable del deseo no correspondido de un hombre", "Que el campo es peligroso", "Que la poesía es inútil"],
+            ans: 1,
+            exp: "Marcela reivindica su libre albedrío y refuta la acusación de haber causado la muerte de Grisóstomo."
+          },
+          {
+            q: "¿Qué término se repite estratégicamente en el excerto para afirmar su autonomía?",
+            options: ["Soledad", "Libre", "Campos", "Gusto"],
+            ans: 1,
+            exp: "«Yo nací libre», «vivir libre», «libre entendimiento»."
+          },
+          {
+            q: "¿Qué significa «no gusto de sujetarme»?",
+            options: ["No me agrada someterme ni perder mi libertad", "No tengo apetito", "No me gusta leer", "No quiero viajar"],
+            ans: 0,
+            exp: "«Gustar de + infinitivo» equivale a 'disfrutar o preferir hacer algo'."
+          },
+          {
+            q: "¿Cuál es la reacción de don Quijote al terminar Marcela su discurso?",
+            options: ["La arresta", "La defiende y prohíbe que la persigan", "La ignora", "Se burla de ella"],
+            ans: 1,
+            exp: "Don Quijote reconoce la razón de Marcela y amenaza con castigar a quien la moleste."
+          }
+        ]
+      },
+      {
+        id: 6, axis: 3,
+        title: "«El curioso impertinente» (Parte I, Cap. XXXIII–XXXV)",
+        keywords: "curioso impertinente novela interpolada anselmo lotario camila",
+        lead: "La célebre novela intercalada en la venta: una advertencia psicológica sobre la obsesión por poner a prueba lo que ya funciona.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "6.1 Resumen completo para leer en clase",
+            html: `
+              <p><strong><em>El curioso impertinente</em></strong> es una novela corta intercalada en la Primera Parte del <em>Quijote</em>. Cuenta la historia de <strong>Anselmo</strong>, un hombre felizmente casado que, dominado por una obsesión absurda, pide a su mejor amigo <strong>Lotario</strong> que intente seducir a su esposa <strong>Camila</strong> para comprobar si su fidelidad es indestructible.</p>
+              <p>A pesar de los consejos de Lotario, Anselmo insiste y termina provocando la ruina de los tres personajes. Este relato intercalado funciona como espejo temático del propio don Quijote: ambos destruyen su paz por empeñarse en probar ideales absolutos sobre la vida real. En el excerto, el <strong>artículo neutro <em>lo</em></strong> contrapone en simetría dos categorías abstractas: <em>«lo imposible»</em> frente a <em>«lo posible»</em>.</p>
+            `
+          },
+          {
+            title: "6.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Aquel que busca lo imposible, con razón le niegan lo posible.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte I, Capítulo XXXIII (1605) — Consejo de Lotario a Anselmo</span>
+                  ${audioBtn('Aquel que busca lo imposible, con razón le niegan lo posible.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "6.3 Análisis Estructural",
+            html: `
+              <ul>
+                <li><strong>Artículo neutro «lo» en simetría:</strong> <em>«lo imposible»</em> frente a <em>«lo posible»</em>.</li>
+                <li><strong>Función del relato intercalado:</strong> Espejo dramático de la obsesión quijotesca.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué error trágico comete Anselmo en «El curioso impertinente»?",
+            options: ["Abandona sus libros", "Pide a su amigo Lotario que intente seducir a su esposa Camila para probar su fidelidad", "Se va a la guerra", "Pierde su fortuna en el mar"],
+            ans: 1,
+            exp: "La curiosidad irracional y desconfiada desencadena la ruina de los tres personajes."
+          },
+          {
+            q: "¿Qué recurso gramatical contrasta los conceptos «lo imposible» y «lo posible»?",
+            options: ["Artículo neutro 'lo' + adjetivo", "Superlativo absoluto", "Gerundio compuesto", "Pretérito anterior"],
+            ans: 0,
+            exp: "El artículo neutro «lo» eleva ambos adjetivos a categorías filosóficas abstractas."
+          },
+          {
+            q: "¿Qué función cumple esta novela interpolada dentro del Quijote?",
+            options: ["Rellenar páginas sin relación", "Dialogar temáticamente con la obsesión de probar ideales absolutos", "Presentar a Sancho Panza", "Narrar el final de Dulcinea"],
+            ans: 1,
+            exp: "Al igual que don Quijote, Anselmo destruye su paz por imponer un experimento idealista a la vida real."
+          },
+          {
+            q: "¿Cómo se traduce «con razón» en portugués?",
+            options: ["Sem motivo", "Com razão / justificadamente", "Por engano", "De repente"],
+            ans: 1,
+            exp: "Indica justicia o fundamento lógico en una consecuencia."
+          }
+        ]
+      },
+
+      /* ==================== EJE 4 ==================== */
+      {
+        id: 7, axis: 4,
+        title: "Cide Hamete Benengeli y el Manuscrito Encontrado (Parte I y II)",
+        keywords: "cide hamete benengeli metaficcion autor arabe traductor",
+        lead: "El ingenioso juego de espejos autoriales: Cervantes se presenta como «padrastro» del relato y atribuye la historia a un cronista arábigo inventado.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "7.1 Resumen completo para leer en clase",
+            html: `
+              <p>Para cuestionar la objetividad de toda historia escrita, Cervantes inventa un ingenioso juego de mediaciones narrativas: afirma que no es el autor original del relato, sino que encontró en Toledo un manuscrito en árabe escrito por el historiador ficticio <strong>Cide Hamete Benengeli</strong> y mandó traducirlo a un morisco antes de entregarlo al lector.</p>
+              <p>En la <strong>Segunda Parte (1615)</strong>, este juego da un salto extraordinario hacia la <strong>metaficción</strong>: el bachiller <strong>Sansón Carrasco</strong> informa a don Quijote y a Sancho de que sus aventuras de la Primera Parte ya circulan impresas por toda España, de modo que los propios personajes saben que existen dentro de un libro.</p>
+            `
+          },
+          {
+            title: "7.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «En esta segunda parte, los personajes ya saben que existen como personajes de un libro impreso.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis crítica de <em>Don Quijote</em>, Parte II (1615) — Autoconciencia literaria y metaficción</span>
+                  ${audioBtn('En esta segunda parte, los personajes ya saben que existen como personajes de un libro impreso.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "7.3 Análisis de la Metaficción",
+            html: `
+              <ul>
+                <li><strong>Niveles narrativos:</strong> Cide Hamete Benengeli → traductor morisco → «segundo autor» (Cervantes) → lector.</li>
+                <li><strong>Discusión de la Parte I dentro de la Parte II:</strong> Rompe la frontera entre ficción y realidad.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Quién es el supuesto autor original del manuscrito del Quijote según el juego narrativo de Cervantes?",
+            options: ["Alonso Fernández de Avellaneda", "Cide Hamete Benengeli", "Sansón Carrasco", "El cura Pero Pérez"],
+            ans: 1,
+            exp: "Cervantes atribuye el manuscrito árabe al historiador ficticio Cide Hamete Benengeli."
+          },
+          {
+            q: "¿Qué innovación literaria extraordinaria introduce la Segunda Parte (1615)?",
+            options: ["Se escribe en verso", "Los propios personajes leen y discuten la fama de la Primera Parte publicada", "Desaparece Sancho Panza", "Ocurre en América"],
+            ans: 1,
+            exp: "Es uno de los primeros y más brillantes ejemplos de metaficción en la novela occidental."
+          },
+          {
+            q: "¿Qué bachiller de Salamanca pone al corriente a don Quijote sobre la publicación de su libro?",
+            options: ["Sansón Carrasco", "Maese Nicolás", "Vivaldo", "Ginesillo de Pasamonte"],
+            ans: 0,
+            exp: "Sansón Carrasco comenta la recepción y las erratas de la Primera Parte."
+          },
+          {
+            q: "¿Qué efecto produce interponer un traductor entre el autor y el lector?",
+            options: ["Aumenta la desconfianza irónica sobre la objetividad de toda historia escrita", "Elimina el humor", "Simplifica la lectura", "Convierte el texto en diccionario"],
+            ans: 0,
+            exp: "Cuestiona la verdad histórica absoluta al mostrar que todo relato pasa por filtros y mediaciones."
+          }
+        ]
+      },
+      {
+        id: 8, axis: 4,
+        title: "El Apócrifo de Avellaneda (Parte II, Cap. LIX)",
+        keywords: "avellaneda apocrifo segunda parte metaficcion zaragoza barcelona",
+        lead: "Cómo Cervantes convirtió la publicación pirata de 1614 en un recurso artístico genial: don Quijote lee el libro apócrifo y cambia de ruta para desmentirlo.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "8.1 Resumen completo para leer en clase",
+            html: `
+              <p>En <strong>1614</strong> —un año antes de que saliera la auténtica Segunda Parte de Cervantes— apareció una continuación pirata o apócrifa firmada bajo el seudónimo de <strong>Alonso Fernández de Avellaneda</strong>. En vez de responder solo en el prólogo, Cervantes incorporó el libro pirata dentro de su propia novela.</p>
+              <p>Como el falso Quijote de Avellaneda había viajado a <strong>Zaragoza</strong>, el auténtico don Quijote decide cambiar de ruta y dirigirse a <strong>Barcelona</strong> para «sacar a la plaza del mundo» (hacer pública y evidente ante todos) la mentira del impostor. En Barcelona conocerá el mar y visitará una imprenta real.</p>
+            `
+          },
+          {
+            title: "8.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Por el mismo caso no pondré los pies en Zaragoza, y así sacaré a la plaza del mundo la mentira de ese historiador moderno.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte II, Capítulo LIX (1615) — Respuesta al Quijote apócrifo</span>
+                  ${audioBtn('Por el mismo caso no pondré los pies en Zaragoza, y así sacaré a la plaza del mundo la mentira de ese historiador moderno.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "8.3 Análisis Histórico y Literario",
+            html: `
+              <ul>
+                <li><strong>Cambio de itinerario:</strong> Abandona Zaragoza y toma rumbo a Barcelona.</li>
+                <li><strong>La imprenta en Barcelona:</strong> El héroe ve físicamente cómo se fabrica el libro.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Por qué decide don Quijote no ir a Zaragoza en la Segunda Parte?",
+            options: ["Por mal tiempo", "Para desmentir al Quijote apócrifo de Avellaneda, que había viajado a esa ciudad", "Por miedo a los molinos", "Por orden de Sancho"],
+            ans: 1,
+            exp: "Cervantes transforma el ataque editorial externo en una decisión interna del personaje."
+          },
+          {
+            q: "¿Qué ciudad reemplaza a Zaragoza como destino final en la ruta del auténtico Quijote?",
+            options: ["Sevilla", "Barcelona", "Valencia", "Granada"],
+            ans: 1,
+            exp: "En Barcelona, don Quijote conoce el mar y es derrotado por el Caballero de la Blanca Luna."
+          },
+          {
+            q: "¿Qué significa la expresión «sacar a la plaza del mundo»?",
+            options: ["Construir un mercado", "Hacer público y evidente ante todos", "Esconder un secreto", "Viajar en barco"],
+            ans: 1,
+            exp: "Equivale a denunciar abiertamente la falsedad ante el público."
+          },
+          {
+            q: "¿En qué año se publicó el Quijote apócrifo firmado por Avellaneda?",
+            options: ["1605", "1614", "1615", "1625"],
+            ans: 1,
+            exp: "Apareció en 1614, un año antes de la auténtica Segunda Parte cervantina (1615)."
+          }
+        ]
+      },
+
+      /* ==================== EJE 5 ==================== */
+      {
+        id: 9, axis: 5,
+        title: "La Cueva de Montesinos (Parte II, Cap. XXII–XXIII)",
+        keywords: "cueva de montesinos sueno vigilia indecidibilidad verdad",
+        lead: "El episodio más enigmático de la novela: un descenso onírico donde ni el héroe, ni el narrador, ni el lector pueden decidir con certeza qué ocurrió realmente.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "9.1 Resumen completo para leer en clase",
+            html: `
+              <p>Atado con una cuerda, don Quijote desciende a la profunda <strong>Cueva de Montesinos</strong>. Cuando Sancho y el primo lo sacan poco más de <strong>una hora</strong> después, el caballero afirma haber pasado <strong>tres días y tres noches</strong> en un mundo subterráneo lleno de visiones fantásticas y de una Dulcinea encantada.</p>
+              <p>Esta distorsión temporal crea la famosa <strong>indecidibilidad</strong> del episodio: Cide Hamete Benengeli confiesa no poder averiguar si lo relatado es <em>apócrifo</em> (falso o inventado) o verdadero, y deja la decisión al lector (<em>«juzga lo que te <strong>pareciere</strong>»</em>). En el español actual, el futuro de subjuntivo arcaico <em>pareciere</em> se reemplaza por el presente de subjuntivo <strong><em>te parezca</em></strong>.</p>
+            `
+          },
+          {
+            title: "9.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «No me es posible averiguar si este suceso de la cueva es apócrifo o verdadero; tú, lector, pues eres prudente, juzga lo que te pareciere.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Síntesis del aviso de Cide Hamete en <em>Don Quijote</em>, Parte II, Cap. XXIV (1615)</span>
+                  ${audioBtn('No me es posible averiguar si este suceso de la cueva es apócrifo o verdadero; tú, lector, pues eres prudente, juzga lo que te pareciere.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "9.3 Análisis de la Indecidibilidad",
+            html: `
+              <ul>
+                <li><strong>El lector como árbitro:</strong> El narrador suspende su autoridad y transfiere el juicio al lector.</li>
+                <li><strong>Futuro de subjuntivo («pareciere»):</strong> Hoy se sustituye por el presente de subjuntivo (<em>te parezca</em>).</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué hace el narrador Cide Hamete ante el relato de la Cueva de Montesinos?",
+            options: ["Jura que es 100% literal", "Declara no poder verificar si es verdadero o falso y deja el juicio al lector", "Elimina el capítulo", "Afirma que Sancho lo inventó"],
+            ans: 1,
+            exp: "Se inaugura la indecidibilidad narrativa moderna: el lector debe interpretar."
+          },
+          {
+            q: "¿Qué forma verbal arcaica aparece en «lo que te pareciere» y cuál es su equivalente actual?",
+            options: ["Futuro de subjuntivo → hoy: «te parezca» (presente de subjuntivo)", "Condicional → hoy: «parecería»", "Imperativo → hoy: «parece»", "Gerundio → hoy: «pareciendo»"],
+            ans: 0,
+            exp: "El futuro de subjuntivo desapareció de la lengua viva y fue reemplazado por el presente de subjuntivo."
+          },
+          {
+            q: "¿Cuánto tiempo dice don Quijote haber pasado en la cueva frente a lo que mide Sancho desde fuera?",
+            options: ["Dos segundos frente a diez años", "Tres días y tres noches frente a poco más de una hora", "Un mes frente a un año", "Lo mismo ambos"],
+            ans: 1,
+            exp: "Esta distorsión temporal refuerza la ambigüedad entre sueño y realidad."
+          },
+          {
+            q: "¿Qué significa «apócrifo»?",
+            options: ["Auténtico y oficial", "Falso, supuesto o no auténtico", "Breve", "Poético"],
+            ans: 1,
+            exp: "Se aplica tanto a textos de autoría dudosa como a relatos inventados."
+          }
+        ]
+      },
+      {
+        id: 10, axis: 5,
+        title: "Borges y «Pierre Menard, autor del Quijote»",
+        keywords: "borges pierre menard intertextualidad quijote lectura",
+        lead: "La proyección contemporánea del Quijote: cómo un mismo texto escrito en siglos distintos cambia de significado gracias a la memoria del lector.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "10.1 Resumen completo para leer en clase",
+            html: `
+              <p>En su célebre cuento incluido en <strong><em>Ficciones</em></strong> (<strong>1944</strong>), el escritor argentino <strong>Jorge Luis Borges</strong> imagina a un autor francés del siglo XX, <strong>Pierre Menard</strong>, que no se propone copiar el <em>Quijote</em> ni escribir una versión moderna, sino producir unas páginas que coincidan palabra por palabra con las de Cervantes.</p>
+              <p>Al comparar ambos textos —<strong>verbalmente idénticos</strong>, es decir, con exactamente las mismas palabras—, Borges demuestra que el segundo es «casi infinitamente más rico» porque el <strong>significado de un texto depende del contexto histórico y del acto de lectura</strong>. De este modo, prolonga la gran lección cervantina de la Segunda Parte: leer es siempre reescribir.</p>
+            `
+          },
+          {
+            title: "10.2 Excerto Crítico",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «El texto de Cervantes y el de Menard son verbalmente idénticos, pero el segundo es casi infinitamente más rico.»
+                </div>
+                <div class="excerpt-meta">
+                  <span>Jorge Luis Borges — <em>Pierre Menard, autor del Quijote</em> (<em>Ficciones</em>, 1944)</span>
+                  ${audioBtn('El texto de Cervantes y el de Menard son verbalmente idénticos, pero el segundo es casi infinitamente más rico.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "10.3 Análisis de la Recepción",
+            html: `
+              <ul>
+                <li><strong>El sentido desborda la letra fija:</strong> Una misma frase cambia de resonancia entre los siglos XVII y XX.</li>
+                <li><strong>Herencia cervantina:</strong> Leer es un acto creativo de interpretación.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué demuestra Borges al comparar el texto idéntico de Cervantes y el de Pierre Menard?",
+            options: ["Que ambos copiaron de un tercero", "Que el significado de un texto depende del contexto histórico y del acto de lectura", "Que la gramática cambia cada semana", "Que Cervantes no escribió el Quijote"],
+            ans: 1,
+            exp: "Las mismas palabras adquieren sentidos distintos según la época en que se enuncian y leen."
+          },
+          {
+            q: "¿En qué libro fundamental de Borges aparece «Pierre Menard, autor del Quijote»?",
+            options: ["El Aleph", "Ficciones (1944)", "Inquisiciones", "Obra poética"],
+            ans: 1,
+            exp: "Es uno de los cuentos clave de «Ficciones»."
+          },
+          {
+            q: "¿Qué relación mantiene Pierre Menard con la Segunda Parte del Quijote?",
+            options: ["Ninguna", "Continúa el juego de autorías, reescrituras y capas interpretativas abierto por Cervantes", "Niega la existencia de Sancho", "Resuelve el misterio de la cueva"],
+            ans: 1,
+            exp: "Ambos exploran la naturaleza abierta e inestable de la autoría."
+          },
+          {
+            q: "La expresión «verbalmente idénticos» significa que:",
+            options: ["Tienen exactamente las mismas palabras", "Se leen en voz alta", "Están en idiomas distintos", "Son resúmenes"],
+            ans: 0,
+            exp: "Aunque las palabras coinciden letra por letra, su carga semántica varía."
+          }
+        ]
+      },
+
+      /* ==================== EJE 6 ==================== */
+      {
+        id: 11, axis: 6,
+        title: "Los Consejos a Sancho Gobernador (Parte II, Cap. XLII)",
+        keywords: "sancho gobernador insula barataria consejos justicia humildad",
+        lead: "La quijotización de Sancho: el escudero que sueña con riqueza descubre la prudencia política y la justicia compasiva en la Ínsula Barataria.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "11.1 Resumen completo para leer en clase",
+            html: `
+              <p>En la Segunda Parte, unos duques burlones nombran a Sancho Panza gobernador de la ficticia <strong>Ínsula Barataria</strong>. Antes de partir, don Quijote le entrega una serie de consejos morales llenos de humanismo, donde recupera el precepto socrático-délfico de <strong><em>«conocerte a ti mismo»</em></strong> como base de la humildad y del buen gobierno.</p>
+              <p>Pese a que todo nació como una broma, Sancho demuestra durante su mandato <strong>prudencia, equidad y astucia práctica</strong>, dictando sentencias justas antes de renunciar al poder para conservar su libertad. En el plano gramatical destaca la perífrasis obligativa solemne <strong><em>has de + infinitivo</em></strong> (equivalente a <em>tienes que / debes</em>).</p>
+            `
+          },
+          {
+            title: "11.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Primeramente, ¡oh hijo!, has de temer a Dios; porque en el temerle está la sabiduría, y siendo sabio no podrás errar en nada. Lo segundo, has de poner los ojos en quién eres, procurando conocerte a ti mismo.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte II, Capítulo XLII (1615)</span>
+                  ${audioBtn('Primeramente, oh hijo, has de temer a Dios; porque en el temerle está la sabiduría, y siendo sabio no podrás errar en nada. Lo segundo, has de poner los ojos en quién eres, procurando conocerte a ti mismo.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "11.3 Análisis de la Perífrasis Obligativa y el Humanismo",
+            html: `
+              <ul>
+                <li><strong>«Has de + infinitivo»:</strong> Perífrasis de obligación culta y solemne.</li>
+                <li><strong>«Conocerte a ti mismo»:</strong> Precepto socrático-délfico aplicado a la política.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué expresa la perífrasis «has de temer» / «has de poner» en el discurso de don Quijote?",
+            options: ["Duda", "Obligación o deber moral (equivalente a «tienes que»)", "Posibilidad remota", "Deseo pasado"],
+            ans: 1,
+            exp: "«Haber de + infinitivo» tiene valor obligativo y tono elevado."
+          },
+          {
+            q: "¿Cómo se llama el supuesto territorio insular que gobierna Sancho en la Segunda Parte?",
+            options: ["Ínsula Barataria", "Ínsula de Oro", "La Mancha Alta", "Toboso del Mar"],
+            ans: 0,
+            exp: "Es una burla preparada por los duques, pero Sancho demuestra un sentido común admirable."
+          },
+          {
+            q: "¿Qué tradición filosófica clásica resuena en «procurando conocerte a ti mismo»?",
+            options: ["El precepto délfico / socrático", "El positivismo", "El marxismo", "El futurismo"],
+            ans: 0,
+            exp: "El autoconocimiento es la base ética de la templanza y la justicia."
+          },
+          {
+            q: "¿Qué demuestra Sancho Panza durante su breve gobierno?",
+            options: ["Codicia y crueldad", "Prudencia, equidad y astucia práctica", "Cobardía extrema", "Desprecio por los pobres"],
+            ans: 1,
+            exp: "Sancho dicta sentencias justas y termina renunciando al poder para conservar su libertad."
+          }
+        ]
+      },
+      {
+        id: 12, axis: 6,
+        title: "El Desengaño y la Muerte de Alonso Quijano (Parte II, Cap. LXXIV)",
+        keywords: "muerte alonso quijano desengano testamento cierre novela",
+        lead: "El retorno final a la cordura: la despedida más conmovedora de la literatura española y la definitiva reconciliación entre razón y ensueño.",
+        sections: [
+          {
+            cardClass: "reading-card",
+            title: "12.1 Resumen completo para leer en clase",
+            html: `
+              <p>Tras ser derrotado en la playa de Barcelona por el Caballero de la Blanca Luna, don Quijote regresa a su aldea y cae enfermo. En su lecho de muerte, despierta con la mente clara, repudia los libros de caballerías y pide morir con su nombre verdadero: <strong>Alonso Quijano el Bueno</strong>.</p>
+              <p>Su célebre despedida se apoya en la oposición verbal <strong><em>fui / soy</em></strong> (el pretérito indefinido cierra la locura pasada; el presente afirma su lucidez actual) y conserva el arcaísmo <strong><em>agora</em></strong> (= <em>ahora</em>). Mientras Alonso vuelve a la cordura, Sancho llora pidiéndole que no muera y salga a buscar nuevas aventuras: es la culminación de la <strong>quijotización de Sancho</strong>.</p>
+            `
+          },
+          {
+            title: "12.2 Excerto Representativo",
+            html: `
+              <div class="excerpt-box">
+                <div class="excerpt-lines">
+                  «Yo fui loco, y ya soy cuerdo; fui don Quijote de la Mancha, y soy agora, como he dicho, Alonso Quijano el Bueno.»
+                </div>
+                <div class="excerpt-meta">
+                  <span><em>Don Quijote de la Mancha</em>, Parte II, Capítulo LXXIV (1615)</span>
+                  ${audioBtn('Yo fui loco, y ya soy cuerdo; fui don Quijote de la Mancha, y soy agora, como he dicho, Alonso Quijano el Bueno.')}
+                </div>
+              </div>
+            `
+          },
+          {
+            title: "12.3 Análisis del Contraste Temporal",
+            html: `
+              <ul>
+                <li><strong>Oposición «fui / soy»:</strong> El pretérito indefinido cierra la fantasía pasada; el presente inaugura la serenidad final.</li>
+                <li><strong>La quijotización de Sancho:</strong> El escudero interioriza el idealismo de su señor.</li>
+              </ul>
+            `
+          }
+        ],
+        quiz: [
+          {
+            q: "¿Qué oposición verbal estructura la despedida de Alonso Quijano?",
+            options: ["Futuro vs. condicional", "Pretérito indefinido («fui») vs. presente («soy»)", "Imperfecto vs. pluscuamperfecto", "Subjuntivo vs. imperativo"],
+            ans: 1,
+            exp: "«Fui loco / ya soy cuerdo» marca la frontera definitiva entre la fantasía pasada y la lucidez presente."
+          },
+          {
+            q: "¿Qué arcaísmo del Siglo de Oro aparece en «y soy agora»?",
+            options: ["Agora (= ahora)", "Fui", "Cuerdo", "Dicho"],
+            ans: 0,
+            exp: "En el siglo XVII coexistían «agora» y «ahora»."
+          },
+          {
+            q: "¿Qué fenómeno psicológico-literario muestra el llanto de Sancho al pedirle que no muera y siga buscando aventuras?",
+            options: ["La quijotización de Sancho", "El odio hacia su amo", "La indiferencia", "El olvido"],
+            ans: 0,
+            exp: "Sancho ha interiorizado el idealismo de su señor en el preciso instante en que este vuelve a la realidad."
+          },
+          {
+            q: "¿Con qué apelativo desea morir Alonso Quijano?",
+            options: ["El Caballero de los Leones", "Alonso Quijano el Bueno", "El Amadís", "El Gobernador"],
+            ans: 1,
+            exp: "El título final subraya su bondad humana más allá de la ficción caballeresca."
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       4. STATE MANAGEMENT & RENDERING
+       ========================================================================== */
+    const State = {
+      currentId: 0, // 0 = Biografía introductora
+      bioViewMode: true,
+      simuladoMode: false,
+      sessionViewMode: false,
+      simuladoQuestions: [],
+      completed: [],
+      quizCorrect: {},
+      searchQuery: '',
+
+      save() {
+        StudyTracker.data.currentId = this.currentId;
+        StudyTracker.data.completed = [...this.completed];
+        StudyTracker.data.quizCorrect = { ...this.quizCorrect };
+        StudyTracker.save();
+      },
+      toggleComplete(id) {
+        if (this.completed.includes(id)) this.completed = this.completed.filter(x => x !== id);
+        else this.completed.push(id);
+        this.save();
+        renderSidebar();
+        renderModule(this.currentId);
+      },
+      recordQuiz(modId, qIdx, isCorrect) {
+        if (isCorrect) {
+          this.quizCorrect[`${modId}-${qIdx}`] = true;
+          this.save();
+          updateProgress();
+        }
+      },
+      resetAll() {
+        if (!confirm('¿Deseas reiniciar todo el progreso y las respuestas?')) return;
+        this.completed = [];
+        this.quizCorrect = {};
+        StudyTracker.data = { currentId: 0, visited: [0], completed: [], quizCorrect: {}, quizHistory: [] };
+        StudyTracker.save();
+        renderSidebar();
+        openSessionManagerView();
+      }
+    };
+
+    const navListEl = document.getElementById('navList');
+    const contentEl = document.getElementById('contentContainer');
+    const breadcrumbEl = document.getElementById('breadcrumb');
+    const progressTextEl = document.getElementById('progressText');
+    const progressFillEl = document.getElementById('progressFill');
+    const quizScoreTextEl = document.getElementById('quizScoreText');
+    const quizScoreFillEl = document.getElementById('quizScoreFill');
+    const searchInputEl = document.getElementById('searchInput');
+    const sidebarEl = document.getElementById('sidebar');
+    const overlayEl = document.getElementById('sidebarOverlay');
+
+    function updateProgress() {
+      const total = MODULES.length;
+      const done = State.completed.length;
+      progressTextEl.textContent = `${done} / ${total}`;
+      progressFillEl.style.width = `${(done / total) * 100}%`;
+
+      const totalQ = MODULES.reduce((a, m) => a + m.quiz.length, 0);
+      const okQ = Object.keys(State.quizCorrect).length;
+      quizScoreTextEl.textContent = `${okQ} / ${totalQ}`;
+      quizScoreFillEl.style.width = `${(okQ / totalQ) * 100}%`;
+    }
+
+    function renderSidebar() {
+      updateProgress();
+      const q = State.searchQuery.trim().toLowerCase();
+      const filtered = MODULES.filter(m =>
+        m.title.toLowerCase().includes(q) || m.keywords.toLowerCase().includes(q) || String(m.id) === q
+      );
+
+      let html = `
+        <button class="nav-item bio-btn ${State.bioViewMode ? 'active' : ''}" onclick="openBiographyView()">
+          <span class="nav-num">📖</span>
+          <span><strong>Biografía e Introducción</strong></span>
+        </button>
+        <button class="nav-item ${State.sessionViewMode ? 'active' : ''}" style="background:${State.sessionViewMode ? '#d97706' : 'rgba(217,119,6,0.18)'}; border:1px solid rgba(251,191,36,0.35); margin-bottom:0.6rem;" onclick="openSessionManagerView()">
+          <span class="nav-num">📋</span>
+          <span><strong>Mi Sesión e Informe PDF</strong></span>
+        </button>
+      `;
+
+      AXES.forEach(ax => {
+        const mods = filtered.filter(m => m.axis === ax.id);
+        if (mods.length) {
+          html += `<div class="nav-axis-header">${ax.title}</div>`;
+          html += mods.map(m => {
+            const active = !State.bioViewMode && !State.simuladoMode && !State.sessionViewMode && m.id === State.currentId;
+            const done = State.completed.includes(m.id);
+            return `
+              <button class="nav-item ${active ? 'active' : ''}" onclick="selectModule(${m.id})">
+                <span class="nav-num">${m.id}</span>
+                <span>${m.title}</span>
+                ${done ? '<span class="nav-status">✓</span>' : ''}
+              </button>
+            `;
+          }).join('');
+        }
+      });
+      navListEl.innerHTML = html;
+    }
+
+    function openBiographyView() {
+      State.bioViewMode = true;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = 0;
+      StudyTracker.recordVisit(0);
+      renderSidebar();
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      breadcrumbEl.textContent = `Introducción • Biografía de Miguel de Cervantes y Obra`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--secondary-light); color:var(--secondary); border-color:var(--secondary-border);">Introducción al Manual • Lectura Conjunta</span>
+            <h2 class="module-title">Miguel de Cervantes (1547–1616) y Don Quijote de la Mancha</h2>
+            <p class="module-lead">Una introducción panorámica pensada para leer en conjunto con los alumnos antes de recorrer las 12 unidades y sus quizzes de comprensión.</p>
+          </header>
+
+          <section class="section-card reading-card">
+            <h3>Quién fue Miguel de Cervantes</h3>
+            <p><strong>Miguel de Cervantes Saavedra</strong> nació en <strong>Alcalá de Henares</strong> en 1547 y murió en <strong>Madrid</strong> en abril de <strong>1616</strong>. Su vida estuvo marcada por la aventura, la guerra y la adversidad: combatió en la batalla de Lepanto (1571), donde perdió la movilidad de la mano izquierda, pasó cinco años cautivo en Argel y sufrió dificultades económicas y prisión en España.</p>
+            <p>De esa experiencia vital profunda y de su amor por la lectura nació la novela moderna: <strong><em>El ingenioso hidalgo don Quijote de la Mancha</em></strong>, publicada en dos partes (<strong>1605</strong> y <strong>1615</strong>). Lo que comenzó como una parodia humorística de los libros de caballerías se convirtió en una exploración universal de la imaginación, la libertad, el perspectivismo y la amistad entre don Quijote y Sancho Panza.</p>
+            <div style="margin-top:0.5rem;">
+              ${audioBtn('Miguel de Cervantes nació en Alcalá de Henares en 1547 y murió en Madrid en 1616. Tras una vida de aventuras, guerras y cautiverio, publicó las dos partes de Don Quijote de la Mancha en 1605 y 1615, fundando la novela moderna.')}
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Etapas Clave de su Vida y de la Obra</h3>
+            <div class="bio-timeline">
+              <div class="bio-timeline-item"><strong>1547–1580 — Juventud, Lepanto y cautiverio:</strong> Nace en Alcalá de Henares, combate en Lepanto (1571) y permanece cautivo en Argel durante cinco años.</div>
+              <div class="bio-timeline-item"><strong>1605 — Primera Parte del Quijote:</strong> Presenta la locura lectora de Alonso Quijano, los molinos de viento, el baciyelmo, el discurso de Marcela y relatos interpolados como <em>El curioso impertinente</em>.</div>
+              <div class="bio-timeline-item"><strong>1614 — El Quijote apócrifo:</strong> Aparece una continuación pirata firmada por Alonso Fernández de Avellaneda, que Cervantes refutará dentro de su propia ficción.</div>
+              <div class="bio-timeline-item"><strong>1615 — Segunda Parte del Quijote:</strong> Introduce la metaficción (los personajes saben que son famosos en un libro), la Cueva de Montesinos, el gobierno de Sancho en Barataria y la muerte de Alonso Quijano el Bueno.</div>
+              <div class="bio-timeline-item"><strong>1944 — Herencia moderna (Borges):</strong> Jorge Luis Borges publica <em>Pierre Menard, autor del Quijote</em>, demostrando que leer es siempre reescribir.</div>
+            </div>
+          </section>
+
+          <section class="section-card">
+            <h3>Cómo usar este manual con los alumnos</h3>
+            <ul>
+              <li><strong>1. Lectura del resumen completo:</strong> Cada unidad abre con un recuadro destacado (<em>«Resumen completo para leer en clase»</em>) con la trama, los personajes y las claves lingüísticas necesarias para responder el quiz.</li>
+              <li><strong>2. Audio y oralidad:</strong> Usa el botón <em>Escuchar</em> en la presentación y en los excertos para trabajar la lectura expresiva del español clásico y moderno.</li>
+              <li><strong>3. Análisis y Quiz interactivo:</strong> Tras leer, revisa los contrastes y responde las 4 preguntas de comprensión con corrección comentada inmediata.</li>
+            </ul>
+          </section>
+
+          <nav class="module-footer-nav">
+            <button type="button" class="btn-nav" disabled>← Inicio</button>
+            <button type="button" class="btn-nav btn-complete" onclick="selectModule(1)">Comenzar Unidad 1: El Íncipit →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function selectModule(id) {
+      State.bioViewMode = false;
+      State.simuladoMode = false;
+      State.sessionViewMode = false;
+      State.currentId = id;
+      StudyTracker.recordVisit(id);
+      renderSidebar();
+      renderModule(id);
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderModule(id) {
+      const mod = MODULES.find(m => m.id === id) || MODULES[0];
+      const ax = AXES.find(a => a.id === mod.axis);
+      const isDone = State.completed.includes(mod.id);
+      breadcrumbEl.textContent = `${ax ? ax.title : ''} • Unidad ${mod.id} de ${MODULES.length}`;
+
+      const sectionsHtml = mod.sections.map(s => `
+        <section class="section-card ${s.cardClass || ''}">
+          <h3>${s.title}</h3>
+          ${s.html}
+        </section>
+      `).join('');
+
+      const quizHtml = mod.quiz.map((qItem, qIdx) => `
+        <div class="quiz-item" id="quiz-item-${mod.id}-${qIdx}">
+          <div class="quiz-q">${qIdx + 1}. ${qItem.q}</div>
+          <div class="quiz-options">
+            ${qItem.options.map((opt, oIdx) => `
+              <button type="button" class="quiz-opt" onclick="checkAnswer(${mod.id}, ${qIdx}, ${oIdx})">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="quiz-feedback" id="quiz-fb-${mod.id}-${qIdx}"></div>
+        </div>
+      `).join('');
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge">${ax ? ax.title : ''} • Unidad ${mod.id}</span>
+            <h2 class="module-title">${mod.title}</h2>
+            <p class="module-lead">${mod.lead}</p>
+          </header>
+
+          ${sectionsHtml}
+
+          <section class="quiz-card">
+            <div class="quiz-header">
+              <h3>🎯 Quiz de Comprensión y Análisis (Unidad ${mod.id})</h3>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Corrección comentada inmediata</span>
+            </div>
+            ${quizHtml}
+          </section>
+
+          <nav class="module-footer-nav">
+            ${mod.id === 1
+              ? `<button type="button" class="btn-nav" onclick="openBiographyView()">← Biografía e Introducción</button>`
+              : `<button type="button" class="btn-nav" onclick="selectModule(${mod.id - 1})">← Unidad Anterior</button>`}
+            <button type="button" class="btn-nav btn-complete" onclick="State.toggleComplete(${mod.id})">
+              ${isDone ? '✓ Unidad Concluida (Desmarcar)' : '✓ Marcar Unidad como Concluida'}
+            </button>
+            <button type="button" class="btn-nav" ${mod.id === MODULES.length ? 'disabled' : ''} onclick="selectModule(${mod.id + 1})">Siguiente Unidad →</button>
+          </nav>
+        </article>
+      `;
+    }
+
+    function checkAnswer(modId, qIdx, chosenIdx) {
+      const mod = MODULES.find(m => m.id === modId);
+      const qData = mod.quiz[qIdx];
+      const box = document.getElementById(`quiz-item-${modId}-${qIdx}`);
+      const fb = document.getElementById(`quiz-fb-${modId}-${qIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(modId, qIdx, ok);
+      StudyTracker.recordQuizAttempt(modId, mod.title, qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSimuladoGlobal() {
+      State.bioViewMode = false;
+      State.simuladoMode = true;
+      State.sessionViewMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Simulacro Global • 10 preguntas aleatorias`;
+      const pool = [];
+      MODULES.forEach(m => m.quiz.forEach((q, idx) => pool.push({ modId: m.id, modTitle: m.title, qIdx: idx, ...q })));
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      State.simuladoQuestions = pool.slice(0, 10);
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:var(--purple-light); color:var(--purple); border-color:var(--purple-border);">Evaluación Integrada</span>
+            <h2 class="module-title">Simulacro Global: Don Quijote de la Mancha</h2>
+            <p class="module-lead">10 preguntas sorteadas de los 6 ejes temáticos del manual.</p>
+          </header>
+          <section class="quiz-card" style="margin-top:0;">
+            <div class="quiz-header">
+              <h3>🎲 Batería Aleatoria</h3>
+              <button type="button" class="simulado-btn" onclick="openSimuladoGlobal()">↻ Sortear nuevas 10</button>
+            </div>
+            ${State.simuladoQuestions.map((item, sIdx) => `
+              <div class="quiz-item" id="sim-item-${sIdx}">
+                <div style="font-size:0.74rem; font-weight:700; color:var(--secondary); margin-bottom:0.35rem;">Unidad ${item.modId}: ${item.modTitle}</div>
+                <div class="quiz-q">${sIdx + 1}. ${item.q}</div>
+                <div class="quiz-options">
+                  ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" onclick="checkSimAnswer(${sIdx}, ${oIdx})">${opt}</button>`).join('')}
+                </div>
+                <div class="quiz-feedback" id="sim-fb-${sIdx}"></div>
+              </div>
+            `).join('')}
+          </section>
+        </article>
+      `;
+    }
+
+    function checkSimAnswer(sIdx, chosenIdx) {
+      const qData = State.simuladoQuestions[sIdx];
+      const box = document.getElementById(`sim-item-${sIdx}`);
+      const fb = document.getElementById(`sim-fb-${sIdx}`);
+      box.querySelectorAll('.quiz-opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === qData.ans) b.classList.add('correct');
+        else if (i === chosenIdx) b.classList.add('wrong');
+      });
+      const ok = chosenIdx === qData.ans;
+      State.recordQuiz(qData.modId, qData.qIdx, ok);
+      StudyTracker.recordQuizAttempt(qData.modId, qData.modTitle, qData.qIdx, qData.q, qData.options[chosenIdx], qData.options[qData.ans], ok, qData.exp);
+      fb.className = `quiz-feedback show ${ok ? 'ok' : 'err'}`;
+      fb.innerHTML = `<strong>${ok ? '¡Excelente!' : 'Atención:'}</strong> ${qData.exp}`;
+    }
+
+    function openSessionManagerView() {
+      State.bioViewMode = false;
+      State.sessionViewMode = true;
+      State.simuladoMode = false;
+      renderSidebar();
+      breadcrumbEl.textContent = `Mi Sesión e Informe PDF`;
+      const hist = StudyTracker.data.quizHistory || [];
+      const okCount = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((okCount / hist.length) * 100) : 0;
+
+      contentEl.innerHTML = `
+        <article>
+          <header class="module-header">
+            <span class="module-badge" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">Seguimiento Autónomo</span>
+            <h2 class="module-title">Progreso de Estudio e Informe en PDF</h2>
+            <p class="module-lead">Revisa tu avance, reinicia el progreso o exporta tu comprobante oficial en PDF.</p>
+          </header>
+          <section class="section-card">
+            <h3>Resumen Actual</h3>
+            <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Aciertos en quizzes:</strong> ${okCount} / ${hist.length} (${pct}%)</p>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:1rem;">
+              <button type="button" class="btn-nav btn-complete" onclick="requestPdfReportGeneration()">📄 Identificarme y Generar PDF</button>
+              <button type="button" class="btn-nav" onclick="State.resetAll()">🗑️ Reiniciar Todo</button>
+              <button type="button" class="btn-nav" onclick="openBiographyView()">📖 Ver Biografía</button>
+            </div>
+          </section>
+        </article>
+      `;
+    }
+
+    function printCurrentModuleOnly() {
+      document.body.classList.remove('printing-session-report');
+      window.print();
+    }
+
+    function requestPdfReportGeneration() {
+      document.getElementById('pdfIdentModal').classList.remove('hidden');
+    }
+
+    function closePdfIdentModal() {
+      document.getElementById('pdfIdentModal').classList.add('hidden');
+    }
+
+    function confirmPdfIdentification(e) {
+      e.preventDefault();
+      const f = document.getElementById('pdfFirstName').value.trim();
+      const l = document.getElementById('pdfLastName').value.trim();
+      if (!f || !l) return;
+      closePdfIdentModal();
+      const hist = StudyTracker.data.quizHistory || [];
+      const ok = hist.filter(h => h.isCorrect).length;
+      const pct = hist.length ? Math.round((ok / hist.length) * 100) : 0;
+      const endIso = new Date().toISOString();
+      const sec = Math.floor((Date.now() - StudyTracker.sessionStartMs) / 1000);
+
+      document.getElementById('printableReportContainer').innerHTML = `
+        <div style="font-family:Arial, sans-serif; color:#0f172a; max-width:800px; margin:0 auto;">
+          <h1 style="border-bottom:3px solid #b91c1c; padding-bottom:8px;">Informe de Estudio: Don Quijote de la Mancha</h1>
+          <p><strong>Estudiante:</strong> ${f} ${l}<br>
+             <strong>Fecha:</strong> ${formatDateES(StudyTracker.sessionStartIso)} | <strong>Inicio:</strong> ${formatTimeES(StudyTracker.sessionStartIso)} | <strong>Fin:</strong> ${formatTimeES(endIso)} | <strong>Duración:</strong> ${formatDuration(sec)}</p>
+          <p><strong>Unidades concluidas:</strong> ${State.completed.length} / 12 &nbsp;|&nbsp; <strong>Rendimiento en Quizzes:</strong> ${ok} / ${hist.length} (${pct}%)</p>
+        </div>
+      `;
+      document.body.classList.add('printing-session-report');
+      setTimeout(() => { window.print(); document.body.classList.remove('printing-session-report'); }, 150);
+    }
+
+    searchInputEl.addEventListener('input', e => { State.searchQuery = e.target.value; renderSidebar(); });
+    document.getElementById('voiceSelect').addEventListener('change', e => { AudioEngine.lang = e.target.value; });
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        AudioEngine.rate = parseFloat(btn.dataset.rate);
+      });
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      sidebarEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
+    overlayEl.addEventListener('click', () => {
+      sidebarEl.classList.remove('open');
+      overlayEl.classList.remove('open');
+    });
+
+    StudyTracker.init();
+  </script>
+</body>
+</html>
